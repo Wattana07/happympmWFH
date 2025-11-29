@@ -97,7 +97,7 @@ const About = ({ language = "th", t, setCurrentPage, setLanguage, setSocialActiv
                   setLangDropdownOpen(!langDropdownOpen);
                 }}
               >
-                {language === "th" ? "TH" : "EN"} ▾
+                {language === "th" ? "TH" : language === "en" ? "EN" : language === "id" ? "ID" : language === "ms" ? "MS" : language === "ar" ? "AR" : "EN"} ▾
               </button>
               {langDropdownOpen && (
                 <div 
@@ -123,6 +123,36 @@ const About = ({ language = "th", t, setCurrentPage, setLanguage, setSocialActiv
                     }}
                   >
                     {t.lang.en}
+                  </button>
+                  <button
+                    className="lang-dropdown-item"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      setLanguage("id");
+                      setLangDropdownOpen(false);
+                    }}
+                  >
+                    {t.lang.id}
+                  </button>
+                  <button
+                    className="lang-dropdown-item"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      setLanguage("ms");
+                      setLangDropdownOpen(false);
+                    }}
+                  >
+                    {t.lang.ms}
+                  </button>
+                  <button
+                    className="lang-dropdown-item"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      setLanguage("ar");
+                      setLangDropdownOpen(false);
+                    }}
+                  >
+                    {t.lang.ar}
                   </button>
                 </div>
               )}
@@ -278,7 +308,7 @@ const About = ({ language = "th", t, setCurrentPage, setLanguage, setSocialActiv
                   setMobileLangDropdownOpen(!mobileLangDropdownOpen);
                 }}
               >
-                {language === "th" ? "TH" : "EN"} ▾
+                {language === "th" ? "TH" : language === "en" ? "EN" : language === "id" ? "ID" : language === "ms" ? "MS" : language === "ar" ? "AR" : "EN"} ▾
               </button>
               {mobileLangDropdownOpen && (
                 <div className="mobile-lang-dropdown-menu">
@@ -301,6 +331,36 @@ const About = ({ language = "th", t, setCurrentPage, setLanguage, setSocialActiv
                     }}
                   >
                     {t.lang.en}
+                  </button>
+                  <button
+                    className="mobile-lang-dropdown-item"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      setLanguage("id");
+                      setMobileLangDropdownOpen(false);
+                    }}
+                  >
+                    {t.lang.id}
+                  </button>
+                  <button
+                    className="mobile-lang-dropdown-item"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      setLanguage("ms");
+                      setMobileLangDropdownOpen(false);
+                    }}
+                  >
+                    {t.lang.ms}
+                  </button>
+                  <button
+                    className="mobile-lang-dropdown-item"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      setLanguage("ar");
+                      setMobileLangDropdownOpen(false);
+                    }}
+                  >
+                    {t.lang.ar}
                   </button>
                 </div>
               )}

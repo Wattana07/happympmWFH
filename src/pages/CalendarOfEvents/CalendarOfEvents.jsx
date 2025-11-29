@@ -2105,7 +2105,7 @@ const CalendarOfEvents = ({ language = "en", t, setCurrentPage, setLanguage, set
                               <span className="day-num">{day.getDate()}</span>
                               {hasEvent && (
                                 <div className="day-events">
-                                  {dayEvents.length > 0 && (
+                                  {dayEvents && dayEvents.length > 0 && (
                                     <div 
                                       className="day-event-item"
                                       style={{
@@ -2117,7 +2117,7 @@ const CalendarOfEvents = ({ language = "en", t, setCurrentPage, setLanguage, set
                                       {dayEvents[0].eventName || dayEvents[0].title}
                                     </div>
                                   )}
-                                  {dayEvents.length > 1 && (
+                                  {dayEvents && dayEvents.length > 1 && (
                                     <div className="day-event-item more">
                                       +{dayEvents.length - 1} more
                                     </div>

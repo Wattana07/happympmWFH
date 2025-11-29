@@ -37,7 +37,7 @@ const NavBar = ({ language, t, setCurrentPage, setLanguage, setBusinessToolId })
                   setLangDropdownOpen(!langDropdownOpen);
                 }}
               >
-                {language === "th" ? "TH" : "EN"} ▾
+                {language === "th" ? "TH" : language === "en" ? "EN" : language === "id" ? "ID" : language === "ms" ? "MS" : language === "ar" ? "AR" : "EN"} ▾
               </button>
               {langDropdownOpen && (
                 <div 
@@ -63,6 +63,36 @@ const NavBar = ({ language, t, setCurrentPage, setLanguage, setBusinessToolId })
                     }}
                   >
                     {t.lang.en}
+                  </button>
+                  <button
+                    className="lang-dropdown-item"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      setLanguage("id");
+                      setLangDropdownOpen(false);
+                    }}
+                  >
+                    {t.lang.id}
+                  </button>
+                  <button
+                    className="lang-dropdown-item"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      setLanguage("ms");
+                      setLangDropdownOpen(false);
+                    }}
+                  >
+                    {t.lang.ms}
+                  </button>
+                  <button
+                    className="lang-dropdown-item"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      setLanguage("ar");
+                      setLangDropdownOpen(false);
+                    }}
+                  >
+                    {t.lang.ar}
                   </button>
                 </div>
               )}
@@ -196,7 +226,7 @@ const NavBar = ({ language, t, setCurrentPage, setLanguage, setBusinessToolId })
                   setMobileLangDropdownOpen(!mobileLangDropdownOpen);
                 }}
               >
-                {language === "th" ? "TH" : "EN"} ▾
+                {language === "th" ? "TH" : language === "en" ? "EN" : language === "id" ? "ID" : language === "ms" ? "MS" : language === "ar" ? "AR" : "EN"} ▾
               </button>
               {mobileLangDropdownOpen && (
                 <div className="mobile-lang-dropdown-menu">
@@ -217,6 +247,33 @@ const NavBar = ({ language, t, setCurrentPage, setLanguage, setBusinessToolId })
                     }}
                   >
                     {t.lang.en}
+                  </button>
+                  <button
+                    className="mobile-lang-dropdown-item"
+                    onClick={() => {
+                      setLanguage("id");
+                      setMobileLangDropdownOpen(false);
+                    }}
+                  >
+                    {t.lang.id}
+                  </button>
+                  <button
+                    className="mobile-lang-dropdown-item"
+                    onClick={() => {
+                      setLanguage("ms");
+                      setMobileLangDropdownOpen(false);
+                    }}
+                  >
+                    {t.lang.ms}
+                  </button>
+                  <button
+                    className="mobile-lang-dropdown-item"
+                    onClick={() => {
+                      setLanguage("ar");
+                      setMobileLangDropdownOpen(false);
+                    }}
+                  >
+                    {t.lang.ar}
                   </button>
                 </div>
               )}

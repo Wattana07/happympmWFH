@@ -2,7 +2,7 @@ import React from "react";
 import "./businessTools.css";
 import { MdAssignmentTurnedIn, MdPublic, MdCalendarToday, MdPeople, MdMenuBook, MdCardTravel } from "react-icons/md";
 
-const BusinessTools = ({ language, t, setCurrentPage, setBusinessToolId }) => {
+const BusinessTools = ({ language, t, setCurrentPage, setBusinessToolId = () => {} }) => {
   const tools = [
     {
       id: 1,

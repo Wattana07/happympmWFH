@@ -14,6 +14,11 @@ import ExecutiveDetail from "./pages/ExecutiveDetail/ExecutiveDetail";
 import BusinessToolDetail from "./pages/BusinessToolDetail/BusinessToolDetail";
 import CalendarOfEvents from "./pages/CalendarOfEvents/CalendarOfEvents";
 import NewsArticleDetail from "./pages/NewsArticleDetail/NewsArticleDetail";
+import AllNews from "./pages/AllNews/AllNews";
+import JoinOurBusiness from "./pages/JoinOurBusiness/JoinOurBusiness";
+import JoinOurBusinessDetail from "./pages/JoinOurBusinessDetail/JoinOurBusinessDetail";
+import AllPromotions from "./pages/AllPromotions/AllPromotions";
+import PromotionDetail from "./pages/PromotionDetail/PromotionDetail";
 import Branches from "./pages/Branches/Branches";
 
 
@@ -22,7 +27,18 @@ function App() {
   const location = useLocation();
   const { page, id } = useParams();
   
-  const [language, setLanguage] = useState("en"); // 'th' or 'en'
+  // Load language from localStorage or default to 'en'
+  const [language, setLanguageState] = useState(() => {
+    const saved = localStorage.getItem('selectedLanguage');
+    return saved || 'en';
+  });
+  
+  // Wrapper function to save language to localStorage when it changes
+  const setLanguage = (lang) => {
+    setLanguageState(lang);
+    localStorage.setItem('selectedLanguage', lang);
+  };
+  
   const [langDropdownOpen, setLangDropdownOpen] = useState(false);
   const [mobileLangDropdownOpen, setMobileLangDropdownOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -30,6 +46,8 @@ function App() {
   const [socialActivityId, setSocialActivityId] = useState(1); // 1, 2, 3, or 4
   const [businessToolId, setBusinessToolId] = useState(1); // 1-5 for tools
   const [articleId, setArticleId] = useState(1); // 1-8 for articles
+  const [businessId, setBusinessId] = useState(1); // 1-8 for business opportunities
+  const [promotionId, setPromotionId] = useState(1); // 1-6 for promotions
   const [mobileProductOpen, setMobileProductOpen] = useState(false);
   const [mobileBusinessOpen, setMobileBusinessOpen] = useState(false);
   const [desktopProductOpen, setDesktopProductOpen] = useState(false);
@@ -52,8 +70,52 @@ function App() {
 
 
 
-  
   const t = translations[language];
+
+  // Update currentPage based on hash URL
+  useEffect(() => {
+    const hash = location.hash.replace('#', '');
+    
+    // Check if it's a detail page with ID (e.g., business-detail-1, promotion-detail-2)
+    if (hash.startsWith('business-detail-')) {
+      const id = parseInt(hash.replace('business-detail-', ''));
+      setBusinessId(id);
+      setCurrentPage('joinOurBusinessDetail');
+    } else if (hash.startsWith('promotion-detail-')) {
+      const id = parseInt(hash.replace('promotion-detail-', ''));
+      setPromotionId(id);
+      setCurrentPage('promotionDetail');
+    } else {
+      switch (hash) {
+        case 'all-news':
+          setCurrentPage('allNews');
+          break;
+        case 'all-promotions':
+          setCurrentPage('allPromotions');
+          break;
+        case 'join-our-business':
+          setCurrentPage('joinOurBusiness');
+          break;
+        case 'about':
+          setCurrentPage('about');
+          break;
+        case 'awards':
+          setCurrentPage('awardsDetail');
+          break;
+        case 'executive':
+          setCurrentPage('executiveDetail');
+          break;
+        case 'calendar-of-events':
+          setCurrentPage('calendarOfEvents');
+          break;
+        case 'branches':
+          setCurrentPage('branches');
+          break;
+        default:
+          setCurrentPage('home');
+      }
+    }
+  }, [location.hash]);
 
   const scrollToNext = () => {
     if (promotionsRowRef.current) {
@@ -574,7 +636,12 @@ function App() {
       {currentPage === "businessToolDetail" && <BusinessToolDetail toolId={businessToolId} language={language} t={t} setCurrentPage={setCurrentPage} setLanguage={setLanguage} setBusinessToolId={setBusinessToolId} />}
       {currentPage === "calendarOfEvents" && <CalendarOfEvents language={language} t={t} setCurrentPage={setCurrentPage} setLanguage={setLanguage} setBusinessToolId={setBusinessToolId} />}
       {currentPage === "newsArticleDetail" && <NewsArticleDetail articleId={articleId} language={language} t={t} setCurrentPage={setCurrentPage} setLanguage={setLanguage} setBusinessToolId={setBusinessToolId} setArticleId={setArticleId} />}
-      {currentPage === "branches" && <Branches language={language} t={t} setCurrentPage={setCurrentPage} setLanguage={setLanguage} />}
+      {currentPage === "allNews" && <AllNews language={language} t={t} setCurrentPage={setCurrentPage} setLanguage={setLanguage} setBusinessToolId={setBusinessToolId} setArticleId={setArticleId} />}
+      {currentPage === "allPromotions" && <AllPromotions language={language} t={t} setCurrentPage={setCurrentPage} setLanguage={setLanguage} />}
+      {currentPage === "joinOurBusinessDetail" && <JoinOurBusinessDetail businessId={businessId} language={language} t={t} setCurrentPage={setCurrentPage} setLanguage={setLanguage} />}
+      {currentPage === "promotionDetail" && <PromotionDetail promotionId={promotionId} language={language} t={t} setCurrentPage={setCurrentPage} setLanguage={setLanguage} />}
+      {currentPage === "joinOurBusiness" && <JoinOurBusiness language={language} t={t} setCurrentPage={setCurrentPage} setLanguage={setLanguage} setBusinessToolId={setBusinessToolId} />}
+      {currentPage === "branches" && <Branches language={language} t={t} setCurrentPage={setCurrentPage} setLanguage={setLanguage} setBusinessToolId={setBusinessToolId} />}
 
       {currentPage === "home" && (
       <>
@@ -599,7 +666,7 @@ function App() {
                   setLangDropdownOpen(!langDropdownOpen);
                 }}
               >
-                {language === "th" ? "TH" : "EN"} ▾
+                {language === "th" ? "TH" : language === "en" ? "EN" : language === "id" ? "ID" : language === "ms" ? "MS" : language === "ar" ? "AR" : "EN"} ▾
               </button>
               {langDropdownOpen && (
                 <div 
@@ -625,6 +692,36 @@ function App() {
                     }}
                   >
                     {t.lang.en}
+                  </button>
+                  <button
+                    className="lang-dropdown-item"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      setLanguage("id");
+                      setLangDropdownOpen(false);
+                    }}
+                  >
+                    {t.lang.id}
+                  </button>
+                  <button
+                    className="lang-dropdown-item"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      setLanguage("ms");
+                      setLangDropdownOpen(false);
+                    }}
+                  >
+                    {t.lang.ms}
+                  </button>
+                  <button
+                    className="lang-dropdown-item"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      setLanguage("ar");
+                      setLangDropdownOpen(false);
+                    }}
+                  >
+                    {t.lang.ar}
                   </button>
                 </div>
               )}
@@ -812,7 +909,7 @@ function App() {
                   setMobileLangDropdownOpen(!mobileLangDropdownOpen);
                 }}
               >
-                {language === "th" ? "TH" : "EN"} ▾
+                {language === "th" ? "TH" : language === "en" ? "EN" : language === "id" ? "ID" : language === "ms" ? "MS" : language === "ar" ? "AR" : "EN"} ▾
               </button>
               {mobileLangDropdownOpen && (
                 <div 
@@ -838,6 +935,36 @@ function App() {
                     }}
                   >
                     {t.lang.en}
+                  </button>
+                  <button
+                    className="mobile-lang-dropdown-item"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      setLanguage("id");
+                      setMobileLangDropdownOpen(false);
+                    }}
+                  >
+                    {t.lang.id}
+                  </button>
+                  <button
+                    className="mobile-lang-dropdown-item"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      setLanguage("ms");
+                      setMobileLangDropdownOpen(false);
+                    }}
+                  >
+                    {t.lang.ms}
+                  </button>
+                  <button
+                    className="mobile-lang-dropdown-item"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      setLanguage("ar");
+                      setMobileLangDropdownOpen(false);
+                    }}
+                  >
+                    {t.lang.ar}
                   </button>
                 </div>
               )}
@@ -1018,7 +1145,7 @@ function App() {
 
               <div className="product-card">
                 <div className="product-image">
-                  <img src="/products/cr-set.png" alt="CR Online Set" />
+                  <img src="/images/CR.png" alt="CR Online Set" />
                 </div>
                 <div className="product-name">CR Online Set</div>
               </div>
@@ -1026,7 +1153,7 @@ function App() {
               <div className="product-card">
                 <div className="product-image">
                   <img
-                    src="/products/agriculture.png"
+                    src="/images/happywash.png"
                     alt="Agriculture & Equipment"
                   />
                 </div>
@@ -1083,7 +1210,7 @@ function App() {
         <div className="container">
           <div className="promotions-header">
             <h2 className="promotions-title">{t.promotions.title}</h2>
-            <a href="#" className="promotions-view-all">{t.promotions.viewAll}</a>
+            <a href="#all-promotions" className="promotions-view-all">{t.promotions.viewAll}</a>
           </div>
 
           <div className="promotions-wrapper">
@@ -1151,6 +1278,38 @@ function App() {
                   <span className="promotion-card-overlay-text">{t.promotions.moreDetail}</span>
                 </div>
               </div>
+
+              {/* Card 5: Special Welcome Discount */}
+              <div className="promotion-card promotion-card-5">
+                <div className="promotion-card-image">
+                  <img src="/promotions/special-discount.jpg" alt="Special Welcome Discount" />
+                </div>
+                <div className="promotion-card-content">
+                  <div className="promotion-audience">{t.promotions.specialDiscount.audience}</div>
+                  <h3 className="promotion-title">{t.promotions.specialDiscount.title}</h3>
+                  <p className="promotion-description">{t.promotions.specialDiscount.description}</p>
+                  <div className="promotion-duration">{t.promotions.specialDiscount.duration}</div>
+                </div>
+                <div className="promotion-card-overlay">
+                  <span className="promotion-card-overlay-text">{t.promotions.moreDetail}</span>
+                </div>
+              </div>
+
+              {/* Card 6: Referral Rewards Program */}
+              <div className="promotion-card promotion-card-6">
+                <div className="promotion-card-image">
+                  <img src="/promotions/referral-program.jpg" alt="Referral Rewards Program" />
+                </div>
+                <div className="promotion-card-content">
+                  <div className="promotion-audience">{t.promotions.referralProgram.audience}</div>
+                  <h3 className="promotion-title">{t.promotions.referralProgram.title}</h3>
+                  <p className="promotion-description">{t.promotions.referralProgram.description}</p>
+                  <div className="promotion-duration">{t.promotions.referralProgram.duration}</div>
+                </div>
+                <div className="promotion-card-overlay">
+                  <span className="promotion-card-overlay-text">{t.promotions.moreDetail}</span>
+                </div>
+              </div>
             </div>
 
             {!promotionsScrolled && (
@@ -1203,7 +1362,7 @@ function App() {
               <h2 className="join-business-title">{t.joinBusiness.title}</h2>
               <p className="join-business-subtitle">{t.joinBusiness.subtitle}</p>
             </div>
-            <a href="#" className="join-business-view-all">{t.joinBusiness.viewAll}</a>
+            <a href="#join-our-business" className="join-business-view-all">{t.joinBusiness.viewAll}</a>
           </div>
 
           <div className="join-business-wrapper">
@@ -1324,7 +1483,7 @@ function App() {
       </section>
 
       {/* News & Articles Section */}
-      <div id="news-articles">
+      <div id="all-news">
         <NewsArticles language={language} t={t} setCurrentPage={setCurrentPage} setArticleId={setArticleId} />
       </div>
 

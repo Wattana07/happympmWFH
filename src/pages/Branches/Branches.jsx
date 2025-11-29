@@ -3,7 +3,7 @@ import "./branches.css";
 import NavBar from "../../components/NavBar/NavBar";
 import Footer from "../../components/Footer/Footer";
 
-const Branches = ({ language, t, setCurrentPage, setLanguage }) => {
+const Branches = ({ language, t, setCurrentPage, setLanguage, setBusinessToolId }) => {
   const [expandedRegion, setExpandedRegion] = useState("Bangkok");
 
   // Branch data organized by region
@@ -266,7 +266,7 @@ const Branches = ({ language, t, setCurrentPage, setLanguage }) => {
 
   return (
     <div className="branches-page">
-      <NavBar language={language} setLanguage={setLanguage} t={t} setCurrentPage={setCurrentPage} />
+      <NavBar language={language} setLanguage={setLanguage} t={t} setCurrentPage={setCurrentPage} setBusinessToolId={setBusinessToolId} />
       
       {/* Header */}
       <div className="branches-header">

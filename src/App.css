@@ -122,6 +122,11 @@ body {
   overflow: hidden;
 }
 
+[dir="rtl"] .lang-dropdown-menu {
+  right: auto;
+  left: 0;
+}
+
 .lang-dropdown-item {
   display: block;
   width: 100%;
@@ -448,6 +453,11 @@ body {
   padding: 4px;
   z-index: 300;
   overflow: hidden;
+}
+
+[dir="rtl"] .mobile-lang-dropdown-menu {
+  left: auto;
+  right: 0;
 }
 
 .mobile-lang-dropdown-item {
