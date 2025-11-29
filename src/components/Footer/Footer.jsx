@@ -3,7 +3,7 @@ import "./footer.css";
 import { FaTiktok, FaFacebook, FaYoutube } from "react-icons/fa";
 import { SiLine } from "react-icons/si";
 
-const Footer = ({ language, t }) => {
+const Footer = ({ language, t, setCurrentPage }) => {
   return (
     <footer className="footer">
       <div className="container">
@@ -21,7 +21,7 @@ const Footer = ({ language, t }) => {
           <div className="footer-section">
             <h4 className="footer-title">{t.footer.quickLinks}</h4>
             <ul className="footer-links">
-              <li><a href="#about">{t.footer.aboutCompany}</a></li>
+              <li><a href="#" onClick={(e) => { e.preventDefault(); setCurrentPage("about"); window.scrollTo({ top: 0, behavior: 'smooth' }); }}>{t.footer.aboutCompany}</a></li>
               <li><a href="#join-business">{t.joinBusiness.title}</a></li>
               <li><a href="#news-articles">{t.newsArticles.title}</a></li>
               <li><a href="#">{t.footer.faq}</a></li>
@@ -37,7 +37,7 @@ const Footer = ({ language, t }) => {
               <li><a href="#">{t.footer.terms}</a></li>
               <li><a href="#">{t.footer.faq}</a></li>
               <li><a href="#">{t.footer.contactSupport}</a></li>
-              <li><a href="#">{t.footer.branches}</a></li>
+              <li><a href="#" onClick={(e) => { e.preventDefault(); setCurrentPage("branches"); window.scrollTo({ top: 0, behavior: 'smooth' }); }}>{t.footer.branches}</a></li>
             </ul>
           </div>
 

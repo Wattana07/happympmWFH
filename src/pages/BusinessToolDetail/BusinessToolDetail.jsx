@@ -326,7 +326,7 @@ const BusinessToolDetail = ({ language = "en", t, setCurrentPage, setLanguage, s
       </main>
 
       {/* FOOTER */}
-      <Footer t={t} language={language} setLanguage={setLanguage} />
+      <Footer t={t} language={language} setLanguage={setLanguage} setCurrentPage={setCurrentPage} />
     </div>
   );
 };

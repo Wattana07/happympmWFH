@@ -279,18 +279,13 @@
 /* Responsive Design */
 @media (max-width: 1024px) {
   .branches-layout {
-    grid-template-columns: 150px 1fr;
+    grid-template-columns: 1fr;
     gap: 30px;
   }
 
-  .branches-grid {
-    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-  }
-}
-
-@media (max-width: 768px) {
-  .branches-layout {
-    grid-template-columns: 1fr;
+  .branches-sidebar {
+    order: -1;
+    margin-bottom: 5px;
   }
 
   .region-list {
@@ -301,58 +296,223 @@
 
   .region-btn {
     flex: 1;
-    min-width: calc(50% - 5px);
+    min-width: calc(25% - 8px);
+  }
+
+  .branches-grid {
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .branches-container {
+    padding: 30px 0;
+  }
+
+  .branches-layout {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .branches-sidebar {
+    order: -1;
+    position: relative;
+    top: 0;
+  }
+
+  .branches-sidebar h2 {
+    font-size: 0.9em;
+    margin-bottom: 10px;
+  }
+
+  .region-list {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .region-btn {
+    flex: 1;
+    min-width: calc(33.333% - 6px);
+    padding: 10px 8px;
+    font-size: 0.9em;
+  }
+
+  .region-header {
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 15px;
   }
 
   .region-header h2 {
-    font-size: 1.4em;
+    font-size: 1.3em;
+    margin: 0;
+  }
+
+  .branch-count {
+    font-size: 0.8em;
+    padding: 5px 10px;
   }
 
   .branches-grid {
     grid-template-columns: 1fr;
+    gap: 15px;
+  }
+
+  .branch-card-header {
+    padding: 15px;
+  }
+
+  .branch-card-body {
+    padding: 0 15px;
+    gap: 10px;
+  }
+
+  .branch-card-footer {
+    padding: 0 15px 15px 15px;
   }
 
   .branches-header h1 {
-    font-size: 1.8em;
+    font-size: 1.6em;
   }
 
   .branches-header {
-    padding: 40px 0;
+    padding: 35px 0;
   }
 }
 
 @media (max-width: 480px) {
+  .branches-container {
+    padding: 20px 0;
+  }
+
+  .branches-layout {
+    gap: 12px;
+  }
+
   .branches-header {
-    padding: 30px 0;
+    padding: 20px 0;
   }
 
   .branches-header h1 {
-    font-size: 1.4em;
+    font-size: 1.2em;
+    margin-bottom: 4px;
   }
 
   .branches-header p {
-    font-size: 0.9em;
+    font-size: 0.8em;
+  }
+
+  .branches-sidebar {
+    order: -1;
+    margin-bottom: 8px;
+  }
+
+  .branches-sidebar h2 {
+    font-size: 0.85em;
+    margin-bottom: 8px;
+    font-weight: 600;
+  }
+
+  .region-list {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 6px;
   }
 
   .region-btn {
-    min-width: 100%;
+    flex: 0 1 calc(50% - 3px);
+    min-width: calc(50% - 3px);
+    padding: 7px 6px;
+    font-size: 0.8em;
+    border-radius: 4px;
   }
 
   .region-header {
     flex-direction: column;
     align-items: flex-start;
-    gap: 8px;
-  }
-
-  .branch-card-body {
-    gap: 12px;
-  }
-
-  .branches-sidebar h2 {
+    gap: 4px;
+    padding-bottom: 10px;
     margin-bottom: 12px;
   }
 
-  .branches-layout {
-    gap: 20px;
+  .region-header h2 {
+    font-size: 1em;
+    margin: 0;
+  }
+
+  .region-header p {
+    font-size: 0.75em;
+    margin: 0;
+  }
+
+  .branches-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .branch-card {
+    border-radius: 6px;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+  }
+
+  .branch-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 2px 8px rgba(102, 126, 234, 0.15);
+  }
+
+  .branch-card-header {
+    padding: 12px;
+    gap: 10px;
+  }
+
+  .branch-logo {
+    font-size: 1.8em;
+    width: 36px;
+    height: 36px;
+  }
+
+  .branch-card-header h3 {
+    font-size: 0.95em;
+    margin: 0;
+    line-height: 1.2;
+  }
+
+  .branch-card-body {
+    padding: 0 12px;
+    gap: 8px;
+  }
+
+  .branch-info-item {
+    gap: 3px;
+  }
+
+  .branch-label {
+    font-size: 0.75em;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+  }
+
+  .branch-card-body p,
+  .branch-card-body a {
+    font-size: 0.8em;
+    margin: 0;
+  }
+
+  .branch-card-footer {
+    padding: 0 12px 12px 12px;
+    margin-top: 8px;
+  }
+
+  .btn-contact {
+    width: 100%;
+    padding: 10px;
+    font-size: 0.85em;
+  }
+
+  .map-link {
+    font-size: 0.8em;
   }
 }

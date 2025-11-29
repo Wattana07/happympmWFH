@@ -2786,7 +2786,7 @@ const CalendarOfEvents = ({ language = "en", t, setCurrentPage, setLanguage, set
           </div>
         </div>
       </section>
-      <Footer t={t} language={language} setLanguage={setLanguage} />
+      <Footer t={t} language={language} setLanguage={setLanguage} setCurrentPage={setCurrentPage} />
     </div>
   );
 };

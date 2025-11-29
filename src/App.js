@@ -14,6 +14,7 @@ import ExecutiveDetail from "./pages/ExecutiveDetail/ExecutiveDetail";
 import BusinessToolDetail from "./pages/BusinessToolDetail/BusinessToolDetail";
 import CalendarOfEvents from "./pages/CalendarOfEvents/CalendarOfEvents";
 import NewsArticleDetail from "./pages/NewsArticleDetail/NewsArticleDetail";
+import Branches from "./pages/Branches/Branches";
 
 
 function App() {
@@ -25,7 +26,7 @@ function App() {
   const [langDropdownOpen, setLangDropdownOpen] = useState(false);
   const [mobileLangDropdownOpen, setMobileLangDropdownOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [currentPage, setCurrentPage] = useState("home"); // 'home', 'about', 'awardsDetail', 'socialActivityDetail', 'executiveDetail', 'businessToolDetail', 'calendarOfEvents', 'newsArticleDetail'
+  const [currentPage, setCurrentPage] = useState("home"); // 'home', 'about', 'awardsDetail', 'socialActivityDetail', 'executiveDetail', 'businessToolDetail', 'calendarOfEvents', 'newsArticleDetail', 'branches'
   const [socialActivityId, setSocialActivityId] = useState(1); // 1, 2, 3, or 4
   const [businessToolId, setBusinessToolId] = useState(1); // 1-5 for tools
   const [articleId, setArticleId] = useState(1); // 1-8 for articles
@@ -532,6 +533,14 @@ function App() {
       const toolId = pathname.split("/").pop();
       setBusinessToolId(parseInt(toolId) || 1);
       setCurrentPage("businessToolDetail");
+    } else if (pathname === "/calendar-of-events") {
+      setCurrentPage("calendarOfEvents");
+    } else if (pathname.startsWith("/news-article/")) {
+      const articleId = pathname.split("/").pop();
+      setArticleId(parseInt(articleId) || 1);
+      setCurrentPage("newsArticleDetail");
+    } else if (pathname === "/branches") {
+      setCurrentPage("branches");
     }
   }, [location.pathname]);
 
@@ -551,6 +560,8 @@ function App() {
       navigate(`/business-tool/${businessToolId}`);
     } else if (currentPage === "calendarOfEvents") {
       navigate("/calendar-of-events");
+    } else if (currentPage === "branches") {
+      navigate("/branches");
     }
   }, [currentPage, socialActivityId, businessToolId, navigate]);
 
@@ -563,6 +574,7 @@ function App() {
       {currentPage === "businessToolDetail" && <BusinessToolDetail toolId={businessToolId} language={language} t={t} setCurrentPage={setCurrentPage} setLanguage={setLanguage} setBusinessToolId={setBusinessToolId} />}
       {currentPage === "calendarOfEvents" && <CalendarOfEvents language={language} t={t} setCurrentPage={setCurrentPage} setLanguage={setLanguage} setBusinessToolId={setBusinessToolId} />}
       {currentPage === "newsArticleDetail" && <NewsArticleDetail articleId={articleId} language={language} t={t} setCurrentPage={setCurrentPage} setLanguage={setLanguage} setBusinessToolId={setBusinessToolId} setArticleId={setArticleId} />}
+      {currentPage === "branches" && <Branches language={language} t={t} setCurrentPage={setCurrentPage} setLanguage={setLanguage} />}
 
       {currentPage === "home" && (
       <>
@@ -1323,11 +1335,11 @@ function App() {
 
       {/* Contact Us Section */}
       <div id="contact-us">
-        <ContactUs language={language} t={t} />
+        <ContactUs language={language} t={t} setCurrentPage={setCurrentPage} />
       </div>
 
       {/* Footer */}
-      <Footer language={language} t={t} />
+      <Footer language={language} t={t} setCurrentPage={setCurrentPage} />
 
       <button
         className="back-to-top"

@@ -355,7 +355,7 @@ const Branches = ({ language, t, setCurrentPage, setLanguage }) => {
         </div>
       </div>
 
-      <Footer language={language} t={t} />
+      <Footer language={language} t={t} setCurrentPage={setCurrentPage} />
     </div>
   );
 };

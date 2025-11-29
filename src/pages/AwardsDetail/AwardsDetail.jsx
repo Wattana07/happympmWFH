@@ -447,7 +447,7 @@ const AwardsDetail = ({ language = "th", t, setCurrentPage, setLanguage, setBusi
         </section>
       </main>
 
-      <Footer t={t} language={language} />
+      <Footer t={t} language={language} setCurrentPage={setCurrentPage} />
     </div>
   );
 };

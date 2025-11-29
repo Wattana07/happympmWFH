@@ -120,6 +120,10 @@ const NavBar = ({ language, t, setCurrentPage, setLanguage, setBusinessToolId })
                 {t.nav.news}
               </a>
 
+              <a href="#" className="nav-link" onClick={(e) => { e.preventDefault(); setCurrentPage("branches"); window.scrollTo({ top: 0, behavior: 'smooth' }); }}>
+                {t.nav.branches || "Branches"}
+              </a>
+
               <div 
                 className={`nav-dropdown ${desktopBusinessOpen ? "is-open" : ""}`}
                 onMouseEnter={() => {
@@ -255,6 +259,8 @@ const NavBar = ({ language, t, setCurrentPage, setLanguage, setBusinessToolId })
             </div>
 
             <button className="mobile-link" onClick={() => { closeMobileMenu(); sessionStorage.setItem("scrollToSection", "news-articles"); setCurrentPage("home"); }}>{t.mobile.newsArticles}</button>
+
+            <button className="mobile-link" onClick={() => { closeMobileMenu(); setCurrentPage("branches"); window.scrollTo({ top: 0, behavior: 'smooth' }); }}>{t.mobile.branches || "Branches"}</button>
 
             <div className="mobile-dropdown">
               <button

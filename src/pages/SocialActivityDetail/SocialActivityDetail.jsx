@@ -457,7 +457,7 @@ const SocialActivityDetail = ({ activity = 1, language = "th", t, setCurrentPage
         </section>
       </main>
 
-      <Footer t={t} language={language} />
+      <Footer t={t} language={language} setCurrentPage={setCurrentPage} />
     </div>
   );
 };

@@ -341,7 +341,7 @@ const NewsArticleDetail = ({ language = "en", t, setCurrentPage, setLanguage, se
         </div>
       </main>
 
-      <Footer t={t} language={language} setLanguage={setLanguage} />
+      <Footer t={t} language={language} setLanguage={setLanguage} setCurrentPage={setCurrentPage} />
     </div>
   );
 };

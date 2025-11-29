@@ -4,7 +4,7 @@ import { FiPhone, FiMail, FiClock, FiHeadphones } from "react-icons/fi";
 import { FaFacebook, FaYoutube, FaTiktok } from "react-icons/fa";
 import { SiLine } from "react-icons/si";
 
-const ContactUs = ({ language, t }) => {
+const ContactUs = ({ language, t, setCurrentPage }) => {
   const [formData, setFormData] = useState({
     firstName: "",
     lastName: "",
@@ -213,7 +213,7 @@ const ContactUs = ({ language, t }) => {
                 <h4>{t.contactUs.branches}</h4>
                 <div className="branch-box">
                   <h5>{t.contactUs.headOffice}</h5>
-                  <button className="btn-click">Click →</button>
+                  <button className="btn-click" onClick={() => { setCurrentPage("branches"); window.scrollTo({ top: 0, behavior: 'smooth' }); }}>Click →</button>
                 </div>
               </div>
             </div>
