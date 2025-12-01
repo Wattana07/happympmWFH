@@ -188,6 +188,197 @@
   font-size: 18px;
 }
 
+/* Promotion 1: Starter Package - Light Blue */
+.promotion-detail-page[data-promotion-id="1"] .promotion-detail-hero {
+  background: linear-gradient(135deg, #6B8FD4 0%, #87A8E8 100%);
+}
+
+.promotion-detail-page[data-promotion-id="1"] .detail-heading {
+  border-bottom-color: #6B8FD4;
+}
+
+.promotion-detail-page[data-promotion-id="1"] .check-icon {
+  color: #6B8FD4;
+}
+
+.promotion-detail-page[data-promotion-id="1"] .value-card {
+  background: linear-gradient(135deg, #6B8FD4 0%, #87A8E8 100%);
+}
+
+.promotion-detail-page[data-promotion-id="1"] .detail-cta-btn {
+  background: linear-gradient(135deg, #6B8FD4 0%, #87A8E8 100%);
+  box-shadow: 0 5px 20px rgba(107, 143, 212, 0.4);
+}
+
+.promotion-detail-page[data-promotion-id="1"] .detail-cta-btn:hover {
+  box-shadow: 0 10px 30px rgba(107, 143, 212, 0.6);
+}
+
+/* Promotion 2: Welcome Bonus - Light Beige/Yellow */
+.promotion-detail-page[data-promotion-id="2"] .promotion-detail-hero {
+  background: linear-gradient(135deg, #F7DFA0 0%, #F9E9B8 100%);
+  color: #3A3A3A;
+}
+
+.promotion-detail-page[data-promotion-id="2"] .promotion-detail-title,
+.promotion-detail-page[data-promotion-id="2"] .promotion-detail-audience {
+  color: #3A3A3A;
+}
+
+.promotion-detail-page[data-promotion-id="2"] .detail-heading {
+  border-bottom-color: #D4A860;
+}
+
+.promotion-detail-page[data-promotion-id="2"] .check-icon {
+  color: #D4A860;
+}
+
+.promotion-detail-page[data-promotion-id="2"] .value-card {
+  background: linear-gradient(135deg, #F7DFA0 0%, #F9E9B8 100%);
+  color: #3A3A3A;
+}
+
+.promotion-detail-page[data-promotion-id="2"] .detail-cta-btn {
+  background: linear-gradient(135deg, #D4A860 0%, #E0B870 100%);
+  box-shadow: 0 5px 20px rgba(212, 168, 96, 0.4);
+}
+
+.promotion-detail-page[data-promotion-id="2"] .detail-cta-btn:hover {
+  box-shadow: 0 10px 30px rgba(212, 168, 96, 0.6);
+}
+
+/* Promotion 3: Installment Plan - Light Pink */
+.promotion-detail-page[data-promotion-id="3"] .promotion-detail-hero {
+  background: linear-gradient(135deg, #F59D9F 0%, #F7B4B6 100%);
+  color: #4E2F2F;
+}
+
+.promotion-detail-page[data-promotion-id="3"] .promotion-detail-title,
+.promotion-detail-page[data-promotion-id="3"] .promotion-detail-audience {
+  color: #4E2F2F;
+}
+
+.promotion-detail-page[data-promotion-id="3"] .detail-heading {
+  border-bottom-color: #D97A7E;
+}
+
+.promotion-detail-page[data-promotion-id="3"] .check-icon {
+  color: #D97A7E;
+}
+
+.promotion-detail-page[data-promotion-id="3"] .value-card {
+  background: linear-gradient(135deg, #F59D9F 0%, #F7B4B6 100%);
+  color: #4E2F2F;
+}
+
+.promotion-detail-page[data-promotion-id="3"] .detail-cta-btn {
+  background: linear-gradient(135deg, #D97A7E 0%, #E09192 100%);
+  box-shadow: 0 5px 20px rgba(217, 122, 126, 0.4);
+}
+
+.promotion-detail-page[data-promotion-id="3"] .detail-cta-btn:hover {
+  box-shadow: 0 10px 30px rgba(217, 122, 126, 0.6);
+}
+
+/* Promotion 4: Fast Track - Light Blue */
+.promotion-detail-page[data-promotion-id="4"] .promotion-detail-hero {
+  background: linear-gradient(135deg, #D7E8FF 0%, #E5EFFF 100%);
+  color: #1B2F55;
+}
+
+.promotion-detail-page[data-promotion-id="4"] .promotion-detail-title,
+.promotion-detail-page[data-promotion-id="4"] .promotion-detail-audience {
+  color: #1B2F55;
+}
+
+.promotion-detail-page[data-promotion-id="4"] .detail-heading {
+  border-bottom-color: #7B9FD4;
+}
+
+.promotion-detail-page[data-promotion-id="4"] .check-icon {
+  color: #7B9FD4;
+}
+
+.promotion-detail-page[data-promotion-id="4"] .value-card {
+  background: linear-gradient(135deg, #D7E8FF 0%, #E5EFFF 100%);
+  color: #1B2F55;
+}
+
+.promotion-detail-page[data-promotion-id="4"] .detail-cta-btn {
+  background: linear-gradient(135deg, #7B9FD4 0%, #9BBEE8 100%);
+  box-shadow: 0 5px 20px rgba(123, 159, 212, 0.4);
+}
+
+.promotion-detail-page[data-promotion-id="4"] .detail-cta-btn:hover {
+  box-shadow: 0 10px 30px rgba(123, 159, 212, 0.6);
+}
+
+/* Promotion 5: Special Discount - Light Green/Teal */
+.promotion-detail-page[data-promotion-id="5"] .promotion-detail-hero {
+  background: linear-gradient(135deg, #9BD9C8 0%, #B3E5D9 100%);
+  color: #1B5E55;
+}
+
+.promotion-detail-page[data-promotion-id="5"] .promotion-detail-title,
+.promotion-detail-page[data-promotion-id="5"] .promotion-detail-audience {
+  color: #1B5E55;
+}
+
+.promotion-detail-page[data-promotion-id="5"] .detail-heading {
+  border-bottom-color: #4A9B8C;
+}
+
+.promotion-detail-page[data-promotion-id="5"] .check-icon {
+  color: #4A9B8C;
+}
+
+.promotion-detail-page[data-promotion-id="5"] .value-card {
+  background: linear-gradient(135deg, #9BD9C8 0%, #B3E5D9 100%);
+  color: #1B5E55;
+}
+
+.promotion-detail-page[data-promotion-id="5"] .detail-cta-btn {
+  background: linear-gradient(135deg, #4A9B8C 0%, #62B3A1 100%);
+  box-shadow: 0 5px 20px rgba(74, 155, 140, 0.4);
+}
+
+.promotion-detail-page[data-promotion-id="5"] .detail-cta-btn:hover {
+  box-shadow: 0 10px 30px rgba(74, 155, 140, 0.6);
+}
+
+/* Promotion 6: Referral Program - Light Orange/Gold */
+.promotion-detail-page[data-promotion-id="6"] .promotion-detail-hero {
+  background: linear-gradient(135deg, #FFC87C 0%, #FFD699 100%);
+  color: #5C3B1F;
+}
+
+.promotion-detail-page[data-promotion-id="6"] .promotion-detail-title,
+.promotion-detail-page[data-promotion-id="6"] .promotion-detail-audience {
+  color: #5C3B1F;
+}
+
+.promotion-detail-page[data-promotion-id="6"] .detail-heading {
+  border-bottom-color: #D9A75F;
+}
+
+.promotion-detail-page[data-promotion-id="6"] .check-icon {
+  color: #D9A75F;
+}
+
+.promotion-detail-page[data-promotion-id="6"] .value-card {
+  background: linear-gradient(135deg, #FFC87C 0%, #FFD699 100%);
+  color: #5C3B1F;
+}
+
+.promotion-detail-page[data-promotion-id="6"] .detail-cta-btn {
+  background: linear-gradient(135deg, #D9A75F 0%, #E5B877 100%);
+  box-shadow: 0 5px 20px rgba(217, 167, 95, 0.4);
+}
+
+.promotion-detail-page[data-promotion-id="6"] .detail-cta-btn:hover {
+  box-shadow: 0 10px 30px rgba(217, 167, 95, 0.6);
+}
+
 @media (max-width: 768px) {
   .promotion-detail-grid {
     grid-template-columns: 1fr;

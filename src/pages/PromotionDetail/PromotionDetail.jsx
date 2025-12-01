@@ -94,7 +94,7 @@ const PromotionDetail = ({ promotionId, language, t, setCurrentPage, setLanguage
   }
 
   return (
-    <div className="promotion-detail-page">
+    <div className="promotion-detail-page" data-promotion-id={promotionId}>
       <NavBar language={language} t={t} setCurrentPage={setCurrentPage} setLanguage={setLanguage} />
 
       <div className="promotion-detail-hero">
