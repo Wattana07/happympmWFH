@@ -91,6 +91,30 @@ export const translations = {
         availability: "พร้อมให้เข้าร่วมอย่างต่อเนื่อง",
         button: "ดูรายละเอียด →",
       },
+      card5: {
+        title: "สิทธิพิเศษสำหรับสมาชิก",
+        description: "เข้าถึงส่วนลดพิเศษ ของรางวัลการเดินทาง และสิทธิประโยชน์พิเศษสำหรับสมาชิก Happy MPM ที่ใช้งาน",
+        availability: "ตลอดปี 2025",
+        button: "ดูรายละเอียด →",
+      },
+      card6: {
+        title: "โอกาสการเป็นพันธมิตรทางธุรกิจ",
+        description: "เป็นพันธมิตรทางธุรกิจและใช้ประโยชน์จากทรัพยากร เครือข่าย และแบบจำลองธุรกิจที่ได้รับการพิสูจน์ของ Happy MPM เพื่อการเติบโตร่วมกัน",
+        availability: "พร้อมให้เข้าร่วมอย่างต่อเนื่อง",
+        button: "ดูรายละเอียด →",
+      },
+      card7: {
+        title: "โปรแกรมขยายตัวในภูมิภาค",
+        description: "สร้างความเป็นอยู่ของ Happy MPM ในภูมิภาคของคุณและเป็นผู้นำภูมิภาคด้วยการสนับสนุนที่ครอบคลุม",
+        availability: "พร้อมให้บริการ",
+        button: "ดูรายละเอียด →",
+      },
+      card8: {
+        title: "โปรแกรมสมาชิกระดับพรีเมียม",
+        description: "เข้าถึงสิทธิประโยชน์ระดับพรีเมียมพิเศษ รางวัลเพิ่มเติม และการสนับสนุนประเภท VIP สำหรับสมาชิก Happy MPM ที่อุทิศตัว",
+        availability: "พร้อมให้บริการ",
+        button: "ดูรายละเอียด →",
+      },
     },
     // Promotions Section
     promotions: {
@@ -359,6 +383,30 @@ export const translations = {
         title: "Business Growth Program",
         description: "Accelerate your business growth with comprehensive training, marketing support, and mentorship programs designed for success.",
         availability: "Ongoing",
+        button: "Details →",
+      },
+      card5: {
+        title: "Special Privileges for Members",
+        description: "Access exclusive discounts, travel rewards, and special benefits reserved for active Happy MPM members.",
+        availability: "Year-round 2025",
+        button: "Details →",
+      },
+      card6: {
+        title: "Partnership Opportunities",
+        description: "Become a business partner and leverage Happy MPM's resources, network, and proven business model for mutual growth.",
+        availability: "Ongoing",
+        button: "Details →",
+      },
+      card7: {
+        title: "Regional Expansion Program",
+        description: "Establish Happy MPM presence in your region and become the regional leader with comprehensive support.",
+        availability: "Available",
+        button: "Details →",
+      },
+      card8: {
+        title: "Premium Membership Program",
+        description: "Access exclusive premium benefits, additional rewards, and VIP support for dedicated Happy MPM members.",
+        availability: "Available",
         button: "Details →",
       },
     },
@@ -656,6 +704,30 @@ export const translations = {
         availability: "Berlangsung",
         button: "Detail →",
       },
+      card5: {
+        title: "Hak Istimewa Khusus untuk Anggota",
+        description: "Akses diskon eksklusif, hadiah perjalanan, dan manfaat khusus yang dicadangkan untuk anggota Happy MPM yang aktif.",
+        availability: "Sepanjang tahun 2025",
+        button: "Detail →",
+      },
+      card6: {
+        title: "Peluang Kemitraan",
+        description: "Menjadi mitra bisnis dan manfaatkan sumber daya Happy MPM, jaringan, dan model bisnis yang terbukti untuk pertumbuhan bersama.",
+        availability: "Berlangsung",
+        button: "Detail →",
+      },
+      card7: {
+        title: "Program Ekspansi Regional",
+        description: "Membangun kehadiran Happy MPM di wilayah Anda dan menjadi pemimpin regional dengan dukungan komprehensif.",
+        availability: "Tersedia",
+        button: "Detail →",
+      },
+      card8: {
+        title: "Program Keanggotaan Premium",
+        description: "Akses manfaat premium eksklusif, hadiah tambahan, dan dukungan VIP untuk anggota Happy MPM yang berdedikasi.",
+        availability: "Tersedia",
+        button: "Detail →",
+      },
     },
     // Promotions Section
     promotions: {
@@ -926,6 +998,30 @@ export const translations = {
         availability: "Sedang berlangsung",
         button: "Butiran →",
       },
+      card5: {
+        title: "Keistimewaan Khas untuk Ahli",
+        description: "Akses diskaun eksklusif, hadiah perjalanan, dan manfaat khas yang dikhaskan untuk ahli Happy MPM yang aktif.",
+        availability: "Sepanjang tahun 2025",
+        button: "Butiran →",
+      },
+      card6: {
+        title: "Peluang Perkongsian",
+        description: "Jadilah rakan perniagaan dan manfaatkan sumber daya Happy MPM, rangkaian, dan model perniagaan yang terbukti untuk pertumbuhan bersama.",
+        availability: "Sedang berlangsung",
+        button: "Butiran →",
+      },
+      card7: {
+        title: "Program Peluasan Serantau",
+        description: "Wujudkan kehadiran Happy MPM di rantau anda dan menjadi pemimpin rantau dengan sokongan yang menyeluruh.",
+        availability: "Tersedia",
+        button: "Butiran →",
+      },
+      card8: {
+        title: "Program Keahlian Premium",
+        description: "Akses manfaat premium eksklusif, ganjaran tambahan, dan sokongan VIP untuk ahli Happy MPM yang berdedikasi.",
+        availability: "Tersedia",
+        button: "Butiran →",
+      },
     },
     // Promotions Section
     promotions: {
@@ -1194,6 +1290,30 @@ export const translations = {
         title: "برنامج نمو الأعمال",
         description: "تسريع نمو عملك من خلال التدريب الشامل والدعم التسويقي وبرامج الإرشاد المصممة للنجاح.",
         availability: "جارٍ",
+        button: "التفاصيل →",
+      },
+      card5: {
+        title: "امتيازات خاصة للأعضاء",
+        description: "الوصول إلى خصومات حصرية وحوافز السفر والمزايا الخاصة المحفوظة لأعضاء Happy MPM النشطين.",
+        availability: "على مدار السنة 2025",
+        button: "التفاصيل →",
+      },
+      card6: {
+        title: "فرص الشراكة",
+        description: "كن شريكًا تجاريًا واستفد من موارد Happy MPM والشبكة ونموذج الأعمال المثبت للنمو المتبادل.",
+        availability: "جارٍ",
+        button: "التفاصيل →",
+      },
+      card7: {
+        title: "برنامج التوسع الإقليمي",
+        description: "تأسيس وجود Happy MPM في منطقتك وأصبح القائد الإقليمي مع الدعم الشامل.",
+        availability: "متاح",
+        button: "التفاصيل →",
+      },
+      card8: {
+        title: "برنامج العضوية المميزة",
+        description: "الوصول إلى المزايا المميزة الحصرية والحوافز الإضافية ودعم VIP لأعضاء Happy MPM المخصصين.",
+        availability: "متاح",
         button: "التفاصيل →",
       },
     },
