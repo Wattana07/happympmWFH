@@ -196,6 +196,182 @@
   font-size: 18px;
 }
 
+/* Business 1: Starter - Purple Blue */
+.join-business-detail-page[data-business-id="1"] .join-business-detail-hero {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.join-business-detail-page[data-business-id="1"] .detail-heading {
+  border-bottom-color: #667eea;
+}
+
+.join-business-detail-page[data-business-id="1"] .highlights-card {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.join-business-detail-page[data-business-id="1"] .detail-cta-btn {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+}
+
+.join-business-detail-page[data-business-id="1"] .detail-cta-btn:hover {
+  box-shadow: 0 10px 30px rgba(102, 126, 234, 0.6);
+}
+
+/* Business 2: Registration - Emerald Green */
+.join-business-detail-page[data-business-id="2"] .join-business-detail-hero {
+  background: linear-gradient(135deg, #1ABC9C 0%, #16A085 100%);
+}
+
+.join-business-detail-page[data-business-id="2"] .detail-heading {
+  border-bottom-color: #1ABC9C;
+}
+
+.join-business-detail-page[data-business-id="2"] .highlights-card {
+  background: linear-gradient(135deg, #1ABC9C 0%, #16A085 100%);
+}
+
+.join-business-detail-page[data-business-id="2"] .detail-cta-btn {
+  background: linear-gradient(135deg, #1ABC9C 0%, #16A085 100%);
+  box-shadow: 0 5px 20px rgba(26, 188, 156, 0.4);
+}
+
+.join-business-detail-page[data-business-id="2"] .detail-cta-btn:hover {
+  box-shadow: 0 10px 30px rgba(26, 188, 156, 0.6);
+}
+
+/* Business 3: Package - Coral Orange */
+.join-business-detail-page[data-business-id="3"] .join-business-detail-hero {
+  background: linear-gradient(135deg, #FF6B6B 0%, #EE5A6F 100%);
+}
+
+.join-business-detail-page[data-business-id="3"] .detail-heading {
+  border-bottom-color: #FF6B6B;
+}
+
+.join-business-detail-page[data-business-id="3"] .highlights-card {
+  background: linear-gradient(135deg, #FF6B6B 0%, #EE5A6F 100%);
+}
+
+.join-business-detail-page[data-business-id="3"] .detail-cta-btn {
+  background: linear-gradient(135deg, #FF6B6B 0%, #EE5A6F 100%);
+  box-shadow: 0 5px 20px rgba(255, 107, 107, 0.4);
+}
+
+.join-business-detail-page[data-business-id="3"] .detail-cta-btn:hover {
+  box-shadow: 0 10px 30px rgba(255, 107, 107, 0.6);
+}
+
+/* Business 4: Training - Sky Blue */
+.join-business-detail-page[data-business-id="4"] .join-business-detail-hero {
+  background: linear-gradient(135deg, #3498DB 0%, #2980B9 100%);
+}
+
+.join-business-detail-page[data-business-id="4"] .detail-heading {
+  border-bottom-color: #3498DB;
+}
+
+.join-business-detail-page[data-business-id="4"] .highlights-card {
+  background: linear-gradient(135deg, #3498DB 0%, #2980B9 100%);
+}
+
+.join-business-detail-page[data-business-id="4"] .detail-cta-btn {
+  background: linear-gradient(135deg, #3498DB 0%, #2980B9 100%);
+  box-shadow: 0 5px 20px rgba(52, 152, 219, 0.4);
+}
+
+.join-business-detail-page[data-business-id="4"] .detail-cta-btn:hover {
+  box-shadow: 0 10px 30px rgba(52, 152, 219, 0.6);
+}
+
+/* Business 5: Privileges - Amethyst Purple */
+.join-business-detail-page[data-business-id="5"] .join-business-detail-hero {
+  background: linear-gradient(135deg, #9B59B6 0%, #8E44AD 100%);
+}
+
+.join-business-detail-page[data-business-id="5"] .detail-heading {
+  border-bottom-color: #9B59B6;
+}
+
+.join-business-detail-page[data-business-id="5"] .highlights-card {
+  background: linear-gradient(135deg, #9B59B6 0%, #8E44AD 100%);
+}
+
+.join-business-detail-page[data-business-id="5"] .detail-cta-btn {
+  background: linear-gradient(135deg, #9B59B6 0%, #8E44AD 100%);
+  box-shadow: 0 5px 20px rgba(155, 89, 182, 0.4);
+}
+
+.join-business-detail-page[data-business-id="5"] .detail-cta-btn:hover {
+  box-shadow: 0 10px 30px rgba(155, 89, 182, 0.6);
+}
+
+/* Business 6: Partnership - Rose Gold */
+.join-business-detail-page[data-business-id="6"] .join-business-detail-hero {
+  background: linear-gradient(135deg, #E74C3C 0%, #C0392B 100%);
+}
+
+.join-business-detail-page[data-business-id="6"] .detail-heading {
+  border-bottom-color: #E74C3C;
+}
+
+.join-business-detail-page[data-business-id="6"] .highlights-card {
+  background: linear-gradient(135deg, #E74C3C 0%, #C0392B 100%);
+}
+
+.join-business-detail-page[data-business-id="6"] .detail-cta-btn {
+  background: linear-gradient(135deg, #E74C3C 0%, #C0392B 100%);
+  box-shadow: 0 5px 20px rgba(231, 76, 60, 0.4);
+}
+
+.join-business-detail-page[data-business-id="6"] .detail-cta-btn:hover {
+  box-shadow: 0 10px 30px rgba(231, 76, 60, 0.6);
+}
+
+/* Business 7: Regional - Teal */
+.join-business-detail-page[data-business-id="7"] .join-business-detail-hero {
+  background: linear-gradient(135deg, #17A2B8 0%, #138496 100%);
+}
+
+.join-business-detail-page[data-business-id="7"] .detail-heading {
+  border-bottom-color: #17A2B8;
+}
+
+.join-business-detail-page[data-business-id="7"] .highlights-card {
+  background: linear-gradient(135deg, #17A2B8 0%, #138496 100%);
+}
+
+.join-business-detail-page[data-business-id="7"] .detail-cta-btn {
+  background: linear-gradient(135deg, #17A2B8 0%, #138496 100%);
+  box-shadow: 0 5px 20px rgba(23, 162, 184, 0.4);
+}
+
+.join-business-detail-page[data-business-id="7"] .detail-cta-btn:hover {
+  box-shadow: 0 10px 30px rgba(23, 162, 184, 0.6);
+}
+
+/* Business 8: Premium - Gold */
+.join-business-detail-page[data-business-id="8"] .join-business-detail-hero {
+  background: linear-gradient(135deg, #F39C12 0%, #E67E22 100%);
+}
+
+.join-business-detail-page[data-business-id="8"] .detail-heading {
+  border-bottom-color: #F39C12;
+}
+
+.join-business-detail-page[data-business-id="8"] .highlights-card {
+  background: linear-gradient(135deg, #F39C12 0%, #E67E22 100%);
+}
+
+.join-business-detail-page[data-business-id="8"] .detail-cta-btn {
+  background: linear-gradient(135deg, #F39C12 0%, #E67E22 100%);
+  box-shadow: 0 5px 20px rgba(243, 156, 18, 0.4);
+}
+
+.join-business-detail-page[data-business-id="8"] .detail-cta-btn:hover {
+  box-shadow: 0 10px 30px rgba(243, 156, 18, 0.6);
+}
+
 @media (max-width: 768px) {
   .join-business-detail-grid {
     grid-template-columns: 1fr;

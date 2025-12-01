@@ -74,48 +74,60 @@ function App() {
 
   // Update currentPage based on hash URL
   useEffect(() => {
-    const hash = location.hash.replace('#', '');
-    
-    // Check if it's a detail page with ID (e.g., business-detail-1, promotion-detail-2)
-    if (hash.startsWith('business-detail-')) {
-      const id = parseInt(hash.replace('business-detail-', ''));
-      setBusinessId(id);
-      setCurrentPage('joinOurBusinessDetail');
-    } else if (hash.startsWith('promotion-detail-')) {
-      const id = parseInt(hash.replace('promotion-detail-', ''));
-      setPromotionId(id);
-      setCurrentPage('promotionDetail');
-    } else {
-      switch (hash) {
-        case 'all-news':
-          setCurrentPage('allNews');
-          break;
-        case 'all-promotions':
-          setCurrentPage('allPromotions');
-          break;
-        case 'join-our-business':
-          setCurrentPage('joinOurBusiness');
-          break;
-        case 'about':
-          setCurrentPage('about');
-          break;
-        case 'awards':
-          setCurrentPage('awardsDetail');
-          break;
-        case 'executive':
-          setCurrentPage('executiveDetail');
-          break;
-        case 'calendar-of-events':
-          setCurrentPage('calendarOfEvents');
-          break;
-        case 'branches':
-          setCurrentPage('branches');
-          break;
-        default:
-          setCurrentPage('home');
+    const handleHashChange = () => {
+      const hash = window.location.hash.replace('#', '');
+      
+      // Check if it's a detail page with ID (e.g., business-detail-1, promotion-detail-2)
+      if (hash.startsWith('business-detail-')) {
+        const id = parseInt(hash.replace('business-detail-', ''));
+        setBusinessId(id);
+        setCurrentPage('joinOurBusinessDetail');
+      } else if (hash.startsWith('promotion-detail-')) {
+        const id = parseInt(hash.replace('promotion-detail-', ''));
+        setPromotionId(id);
+        setCurrentPage('promotionDetail');
+      } else {
+        switch (hash) {
+          case 'all-news':
+            setCurrentPage('allNews');
+            break;
+          case 'all-promotions':
+            setCurrentPage('allPromotions');
+            break;
+          case 'join-our-business':
+            setCurrentPage('joinOurBusiness');
+            break;
+          case 'about':
+            setCurrentPage('about');
+            break;
+          case 'awards':
+            setCurrentPage('awardsDetail');
+            break;
+          case 'executive':
+            setCurrentPage('executiveDetail');
+            break;
+          case 'calendar-of-events':
+            setCurrentPage('calendarOfEvents');
+            break;
+          case 'branches':
+            setCurrentPage('branches');
+            break;
+          default:
+            setCurrentPage('home');
+        }
       }
-    }
-  }, [location.hash]);
+    };
+
+    // Call on mount
+    handleHashChange();
+    
+    // Listen for hash changes
+    window.addEventListener('hashchange', handleHashChange);
+    
+    return () => {
+      window.removeEventListener('hashchange', handleHashChange);
+    };
+  }, []);
 
   const scrollToNext = () => {
     if (promotionsRowRef.current) {
@@ -1414,7 +1426,7 @@ function App() {
                   <p className="join-business-card-description">{t.joinBusiness.card1.description}</p>
                   <div className="join-business-card-footer">
                     <div className="join-business-card-availability">{t.joinBusiness.card1.availability}</div>
-                    <button className="join-business-card-button">{t.joinBusiness.card1.button}</button>
+                    <button className="join-business-card-button" onClick={() => window.location.hash = 'business-detail-1'} style={{ cursor: 'pointer' }}>{t.joinBusiness.card1.button}</button>
                   </div>
                 </div>
               </div>
@@ -1432,7 +1444,7 @@ function App() {
                   <p className="join-business-card-description">{t.joinBusiness.card2.description}</p>
                   <div className="join-business-card-footer">
                     <div className="join-business-card-availability">{t.joinBusiness.card2.validity}</div>
-                    <button className="join-business-card-button">{t.joinBusiness.card2.button}</button>
+                    <button className="join-business-card-button" onClick={() => window.location.hash = 'business-detail-2'} style={{ cursor: 'pointer' }}>{t.joinBusiness.card2.button}</button>
                   </div>
                 </div>
               </div>
@@ -1450,7 +1462,7 @@ function App() {
                   <p className="join-business-card-description">{t.joinBusiness.card3.description}</p>
                   <div className="join-business-card-footer">
                     <div className="join-business-card-availability">{t.joinBusiness.card3.availability}</div>
-                    <button className="join-business-card-button">{t.joinBusiness.card3.button}</button>
+                    <button className="join-business-card-button" onClick={() => window.location.hash = 'business-detail-3'} style={{ cursor: 'pointer' }}>{t.joinBusiness.card3.button}</button>
                   </div>
                 </div>
               </div>
@@ -1468,7 +1480,7 @@ function App() {
                   <p className="join-business-card-description">{t.joinBusiness.card4.description}</p>
                   <div className="join-business-card-footer">
                     <div className="join-business-card-availability">{t.joinBusiness.card4.availability}</div>
-                    <button className="join-business-card-button">{t.joinBusiness.card4.button}</button>
+                    <button className="join-business-card-button" onClick={() => window.location.hash = 'business-detail-4'} style={{ cursor: 'pointer' }}>{t.joinBusiness.card4.button}</button>
                   </div>
                 </div>
               </div>

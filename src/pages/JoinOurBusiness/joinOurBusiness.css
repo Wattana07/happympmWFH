@@ -229,6 +229,12 @@
 .learn-more-btn:hover {
   transform: translateX(2px);
   box-shadow: 0 4px 12px rgba(0, 67, 168, 0.3);
+  background: linear-gradient(135deg, #0058d6 0%, #0067f0 100%);
+}
+
+.learn-more-btn:active {
+  transform: translateX(0);
+  box-shadow: 0 2px 8px rgba(0, 67, 168, 0.2);
 }
 
 /* No Results */

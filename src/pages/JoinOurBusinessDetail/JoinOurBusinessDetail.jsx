@@ -126,7 +126,7 @@ const JoinOurBusinessDetail = ({ businessId, language, t, setCurrentPage, setLan
   }
 
   return (
-    <div className="join-business-detail-page">
+    <div className="join-business-detail-page" data-business-id={businessId}>
       <NavBar language={language} t={t} setCurrentPage={setCurrentPage} setLanguage={setLanguage} />
 
       <div className="join-business-detail-hero">

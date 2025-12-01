@@ -184,7 +184,7 @@ const JoinOurBusiness = ({ language = "en", t, setCurrentPage, setLanguage, setB
                         className="learn-more-btn"
                         onClick={() => window.location.hash = `business-detail-${item.id}`}
                       >
-                        Learn More →
+                        Details →
                       </button>
                     </div>
                   </div>
