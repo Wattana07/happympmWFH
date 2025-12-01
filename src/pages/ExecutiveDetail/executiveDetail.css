@@ -486,12 +486,12 @@
 }
 
 .executive-role-badge.executive {
-  background: linear-gradient(135deg, #ff6b6b 0%, #ff8787 100%);
+  background: linear-gradient(135deg, #0043a8 0%, #0057d8 100%);
   color: white;
 }
 
 .executive-role-badge.board {
-  background: linear-gradient(135deg, #00d4ff 0%, #00e5ff 100%);
+  background: linear-gradient(135deg, #0043a8 0%, #0057d8 100%);
   color: #0043a8;
 }
 

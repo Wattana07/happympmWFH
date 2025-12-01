@@ -79,13 +79,13 @@
 
 .region-btn:hover {
   background: #f5f5f5;
-  border-color: #667eea;
-  color: #667eea;
+  border-color: #0043a8;
+  color: #0043a8;
 }
 
 .region-btn.active {
-  background: #667eea;
-  border-color: #667eea;
+  background: #0043a8;
+  border-color: #0043a8;
   color: #fff;
 }
 
@@ -156,8 +156,8 @@
 }
 
 .branch-card:hover {
-  border-color: #667eea;
-  box-shadow: 0 4px 16px rgba(102, 126, 234, 0.1);
+  border-color: #0043a8;
+  box-shadow: 0 4px 16px rgba(0, 67, 168, 0.1);
   transform: translateY(-3px);
 }
 
@@ -216,14 +216,14 @@
 }
 
 .branch-info-item a {
-  color: #667eea;
+  color: #0043a8;
   text-decoration: none;
   font-size: 0.9em;
   transition: all 0.2s ease;
 }
 
 .branch-info-item a:hover {
-  color: #5568d3;
+  color: #002a7a;
   text-decoration: underline;
 }
 
@@ -235,7 +235,7 @@
   border: 1px solid #e0e0e0;
   padding: 8px 12px;
   border-radius: 6px;
-  color: #667eea;
+  color: #0043a8;
   text-decoration: none;
   font-size: 0.9em;
   font-weight: 500;
@@ -244,8 +244,8 @@
 }
 
 .map-link:hover {
-  background: #667eea;
-  border-color: #667eea;
+  background: #0043a8;
+  border-color: #0043a8;
   color: #fff;
 }
 
@@ -259,7 +259,7 @@
 
 .btn-contact {
   flex: 1;
-  background: #667eea;
+  background: #0043a8;
   border: none;
   color: #fff;
   padding: 10px 15px;

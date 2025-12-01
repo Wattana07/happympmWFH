@@ -4,7 +4,7 @@
 }
 
 .all-promotions-hero {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: linear-gradient(135deg, #0043a8 0%, #005dd7 100%);
   color: white;
   padding: 80px 20px;
   text-align: center;
@@ -51,8 +51,8 @@
 
 .all-promotions-search-input:focus {
   outline: none;
-  border-color: #667eea;
-  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+  border-color: #0043a8;
+  box-shadow: 0 0 0 3px rgba(0, 67, 168, 0.1);
 }
 
 .all-promotions-search-icon {
@@ -85,14 +85,14 @@
 }
 
 .all-promotions-filter-btn:hover {
-  border-color: #667eea;
-  color: #667eea;
+  border-color: #0043a8;
+  color: #0043a8;
 }
 
 .all-promotions-filter-btn.active {
-  background-color: #667eea;
+  background-color: #0043a8;
   color: white;
-  border-color: #667eea;
+  border-color: #0043a8;
 }
 
 .all-promotions-grid {
@@ -141,7 +141,7 @@
   position: absolute;
   top: 12px;
   right: 12px;
-  background-color: rgba(102, 126, 234, 0.9);
+  background-color: rgba(0, 67, 168, 0.9);
   color: white;
   padding: 6px 12px;
   border-radius: 20px;
@@ -159,7 +159,7 @@
 
 .all-promotions-card-audience {
   font-size: 12px;
-  color: #667eea;
+  color: #0043a8;
   text-transform: uppercase;
   letter-spacing: 0.5px;
   margin: 0 0 8px 0;
@@ -199,7 +199,7 @@
 .all-promotions-card-btn {
   flex: 1;
   padding: 12px 16px;
-  background-color: #667eea;
+  background-color: #0043a8;
   color: white;
   border: none;
   border-radius: 6px;

@@ -8,7 +8,7 @@
   position: relative;
   height: 500px;
   overflow: hidden;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: linear-gradient(135deg, #0043a8 0%, #0057d8 100%);
 }
 
 .hero-image {
@@ -84,7 +84,7 @@
 
 .category-badge {
   display: inline-block;
-  background: #667eea;
+  background: #0043a8;
   color: white;
   padding: 6px 14px;
   border-radius: 20px;
@@ -164,7 +164,7 @@
 
 .tag {
   background: #f0f0f0;
-  color: #667eea;
+  color: #0043a8;
   padding: 8px 16px;
   border-radius: 20px;
   font-size: 13px;
@@ -174,7 +174,7 @@
 }
 
 .tag:hover {
-  background: #667eea;
+  background: #0043a8;
   color: white;
 }
 
@@ -211,8 +211,8 @@
 }
 
 .share-btn:hover {
-  border-color: #667eea;
-  background: #667eea;
+  border-color: #0043a8;
+  background: #0043a8;
   color: white;
   transform: translateY(-3px);
 }
@@ -230,7 +230,7 @@
 }
 
 .share-btn.copy {
-  color: #667eea;
+  color: #0043a8;
 }
 
 /* Sidebar */

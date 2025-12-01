@@ -1665,10 +1665,16 @@ body {
   height: 100%;
   z-index: 2;
   box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+  cursor: pointer;
 }
 
 .promotion-card:hover {
-  transform: translateY(-4px);
+  transform: translateY(-8px);
+  box-shadow: 0 12px 24px rgba(15, 23, 42, 0.15);
+}
+
+.promotion-card:hover .promotion-card-overlay {
+  opacity: 1;
 }
 
 .promotion-card-image {
@@ -1820,6 +1826,52 @@ body {
 
 .promotion-card-4 .promotion-duration {
   color: #3F63A5;
+  font-weight: 600;
+}
+
+/* Card 5: Special Discount - Light Green/Teal */
+.promotion-card-5 .promotion-card-content {
+  background: rgba(155, 217, 200, 0.5);
+}
+
+.promotion-card-5 .promotion-audience {
+  color: #1B5E55;
+  font-weight: 600;
+}
+
+.promotion-card-5 .promotion-title {
+  color: #226B61;
+}
+
+.promotion-card-5 .promotion-description {
+  color: #2D8178;
+}
+
+.promotion-card-5 .promotion-duration {
+  color: #38968F;
+  font-weight: 600;
+}
+
+/* Card 6: Referral Program - Light Orange/Gold */
+.promotion-card-6 .promotion-card-content {
+  background: rgba(255, 200, 124, 0.5);
+}
+
+.promotion-card-6 .promotion-audience {
+  color: #5C3B1F;
+  font-weight: 600;
+}
+
+.promotion-card-6 .promotion-title {
+  color: #6D4A2B;
+}
+
+.promotion-card-6 .promotion-description {
+  color: #7D5A37;
+}
+
+.promotion-card-6 .promotion-duration {
+  color: #8D6A43;
   font-weight: 600;
 }
 

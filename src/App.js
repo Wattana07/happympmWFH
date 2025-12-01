@@ -1216,7 +1216,11 @@ function App() {
           <div className="promotions-wrapper">
             <div className="promotions-row" ref={promotionsRowRef}>
               {/* Card 1: Starter Package */}
-              <div className="promotion-card promotion-card-1">
+              <div 
+                className="promotion-card promotion-card-1"
+                onClick={() => window.location.hash = 'promotion-detail-1'}
+                style={{ cursor: 'pointer' }}
+              >
                 <div className="promotion-card-image">
                   <img src="/promotions/starter-package.jpg" alt="Starter Package" />
                 </div>
@@ -1232,7 +1236,11 @@ function App() {
               </div>
 
               {/* Card 2: Welcome Bonus Points */}
-              <div className="promotion-card promotion-card-2">
+              <div 
+                className="promotion-card promotion-card-2"
+                onClick={() => window.location.hash = 'promotion-detail-2'}
+                style={{ cursor: 'pointer' }}
+              >
                 <div className="promotion-card-image">
                   <img src="/promotions/welcome-bonus.jpg" alt="Welcome Bonus Points" />
                 </div>
@@ -1248,7 +1256,11 @@ function App() {
               </div>
 
               {/* Card 3: 0% Installment Plan */}
-              <div className="promotion-card promotion-card-3">
+              <div 
+                className="promotion-card promotion-card-3"
+                onClick={() => window.location.hash = 'promotion-detail-3'}
+                style={{ cursor: 'pointer' }}
+              >
                 <div className="promotion-card-image">
                   <img src="/promotions/installment-plan.jpg" alt="0% Installment Plan" />
                 </div>
@@ -1264,7 +1276,11 @@ function App() {
               </div>
 
               {/* Card 4: Fast Track Bonus */}
-              <div className="promotion-card promotion-card-4">
+              <div 
+                className="promotion-card promotion-card-4"
+                onClick={() => window.location.hash = 'promotion-detail-4'}
+                style={{ cursor: 'pointer' }}
+              >
                 <div className="promotion-card-image">
                   <img src="/promotions/fast-track.jpg" alt="Fast Track Bonus" />
                 </div>
@@ -1280,7 +1296,11 @@ function App() {
               </div>
 
               {/* Card 5: Special Welcome Discount */}
-              <div className="promotion-card promotion-card-5">
+              <div 
+                className="promotion-card promotion-card-5"
+                onClick={() => window.location.hash = 'promotion-detail-5'}
+                style={{ cursor: 'pointer' }}
+              >
                 <div className="promotion-card-image">
                   <img src="/promotions/special-discount.jpg" alt="Special Welcome Discount" />
                 </div>
@@ -1296,7 +1316,11 @@ function App() {
               </div>
 
               {/* Card 6: Referral Rewards Program */}
-              <div className="promotion-card promotion-card-6">
+              <div 
+                className="promotion-card promotion-card-6"
+                onClick={() => window.location.hash = 'promotion-detail-6'}
+                style={{ cursor: 'pointer' }}
+              >
                 <div className="promotion-card-image">
                   <img src="/promotions/referral-program.jpg" alt="Referral Rewards Program" />
                 </div>
