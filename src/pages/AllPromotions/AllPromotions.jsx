@@ -1,79 +1,78 @@
 import React, { useState, useMemo } from "react";
 import "./allPromotions.css";
-import NavBar from "../../components/NavBar/NavBar";
 import Footer from "../../components/Footer/Footer";
 
 const AllPromotions = ({ language, t, setCurrentPage, setLanguage }) => {
   const [searchQuery, setSearchQuery] = useState("");
   const [activeCategory, setActiveCategory] = useState("all");
 
-  const promotions = [
-    {
-      id: 1,
-      title: t.promotions.starterPackage.title,
-      category: "package",
-      audience: t.promotions.starterPackage.audience,
-      description: t.promotions.starterPackage.description,
-      duration: t.promotions.starterPackage.duration,
-      image: "/promotions/starter-package.jpg",
-    },
-    {
-      id: 2,
-      title: t.promotions.welcomeBonus.title,
-      category: "bonus",
-      audience: t.promotions.welcomeBonus.audience,
-      description: t.promotions.welcomeBonus.description,
-      duration: t.promotions.welcomeBonus.duration,
-      image: "/promotions/welcome-bonus.jpg",
-    },
-    {
-      id: 3,
-      title: t.promotions.installment.title,
-      category: "installment",
-      audience: t.promotions.installment.audience,
-      description: t.promotions.installment.description,
-      duration: t.promotions.installment.duration,
-      image: "/promotions/installment-plan.jpg",
-    },
-    {
-      id: 4,
-      title: t.promotions.fastTrack.title,
-      category: "bonus",
-      audience: t.promotions.fastTrack.audience,
-      description: t.promotions.fastTrack.description,
-      duration: t.promotions.fastTrack.duration,
-      image: "/promotions/fast-track.jpg",
-    },
-    {
-      id: 5,
-      title: t.promotions.specialDiscount.title,
-      category: "discount",
-      audience: t.promotions.specialDiscount.audience,
-      description: t.promotions.specialDiscount.description,
-      duration: t.promotions.specialDiscount.duration,
-      image: "/promotions/special-discount.jpg",
-    },
-    {
-      id: 6,
-      title: t.promotions.referralProgram.title,
-      category: "referral",
-      audience: t.promotions.referralProgram.audience,
-      description: t.promotions.referralProgram.description,
-      duration: t.promotions.referralProgram.duration,
-      image: "/promotions/referral-program.jpg",
-    },
-  ];
-
-  const categories = [
-    { key: "all", label: language === "th" ? "ทั้งหมด" : "All" },
-    { key: "package", label: language === "th" ? "แพคเกจ" : "Package" },
-    { key: "bonus", label: language === "th" ? "โบนัส" : "Bonus" },
-    { key: "discount", label: language === "th" ? "ส่วนลด" : "Discount" },
-    { key: "installment", label: language === "th" ? "ผ่อนชำระ" : "Installment" },
-    { key: "referral", label: language === "th" ? "การแนะนำ" : "Referral" },
-  ];
+  const categories = useMemo(() => [
+    { key: "all", label: t.promotions?.categories?.all || "All" },
+    { key: "package", label: t.promotions?.categories?.package || "Package" },
+    { key: "bonus", label: t.promotions?.categories?.bonus || "Bonus" },
+    { key: "discount", label: t.promotions?.categories?.discount || "Discount" },
+    { key: "installment", label: t.promotions?.categories?.installment || "Installment" },
+    { key: "referral", label: t.promotions?.categories?.referral || "Referral" },
+  ], [t.promotions?.categories, language]); // Add language dependency
 
   const filteredPromotions = useMemo(() => {
+    const promotions = [
+      {
+        id: 1,
+        title: t.promotions?.starterPackage?.title || "Starter Package",
+        category: "package",
+        audience: t.promotions?.starterPackage?.audience || "For New Applicants",
+        description: t.promotions?.starterPackage?.description || "Unlock strong value bundles.",
+        duration: t.promotions?.starterPackage?.duration || "Now - Dec 31, 2025",
+        image: "/promotions/starter-package.jpg",
+      },
+      {
+        id: 2,
+        title: t.promotions?.welcomeBonus?.title || "Welcome Bonus Points",
+        category: "bonus",
+        audience: t.promotions?.welcomeBonus?.audience || "For New Members",
+        description: t.promotions?.welcomeBonus?.description || "Get special reward points.",
+        duration: t.promotions?.welcomeBonus?.duration || "From Sep 1, 2025",
+        image: "/promotions/welcome-bonus.jpg",
+      },
+      {
+        id: 3,
+        title: t.promotions?.installment?.title || "0% Installment Plan",
+        category: "installment",
+        audience: t.promotions?.installment?.audience || "For New Applicants",
+        description: t.promotions?.installment?.description || "Interest-free installment.",
+        duration: t.promotions?.installment?.duration || "Jul 1 - Dec 31, 2025",
+        image: "/promotions/installment-plan.jpg",
+      },
+      {
+        id: 4,
+        title: t.promotions?.fastTrack?.title || "Fast Track Bonus",
+        category: "bonus",
+        audience: t.promotions?.fastTrack?.audience || "For Active Members",
+        description: t.promotions?.fastTrack?.description || "Accelerate your earnings.",
+        duration: t.promotions?.fastTrack?.duration || "Jul - Dec 2025",
+        image: "/promotions/fast-track.jpg",
+      },
+      {
+        id: 5,
+        title: t.promotions?.specialDiscount?.title || "Special Discount",
+        category: "discount",
+        audience: t.promotions?.specialDiscount?.audience || "For All Members",
+        description: t.promotions?.specialDiscount?.description || "Exclusive discounts.",
+        duration: t.promotions?.specialDiscount?.duration || "Year-round 2025",
+        image: "/promotions/starter-package.jpg",
+      },
+      {
+        id: 6,
+        title: t.promotions?.referralProgram?.title || "Referral Program",
+        category: "referral",
+        audience: t.promotions?.referralProgram?.audience || "For All Members",
+        description: t.promotions?.referralProgram?.description || "Earn rewards for referrals.",
+        duration: t.promotions?.referralProgram?.duration || "Year-round 2025",
+        image: "/promotions/welcome-bonus.jpg",
+      },
+    ];
+    
     let result = promotions;
 
     if (activeCategory !== "all") {
@@ -90,18 +89,16 @@ const AllPromotions = ({ language, t, setCurrentPage, setLanguage }) => {
     }
 
     return result;
-  }, [activeCategory, searchQuery, promotions]);
+  }, [activeCategory, searchQuery, t.promotions, language]); // Add language dependency
 
   return (
     <div className="all-promotions-page">
-      <NavBar language={language} t={t} setCurrentPage={setCurrentPage} setLanguage={setLanguage} />
-
       <div className="all-promotions-hero">
         <div className="all-promotions-hero-content">
           <h1 className="all-promotions-hero-title">
-            {language === "th" ? "ทั้งหมด" : "All"} {t.promotions.title}
+            {t.promotions?.categories?.all || "All"} {t.promotions?.title || "Promotions"}
           </h1>
-          <p className="all-promotions-hero-subtitle">{t.promotions.subtitle}</p>
+          <p className="all-promotions-hero-subtitle">{t.promotions?.subtitle || ""}</p>
         </div>
       </div>
 
@@ -111,7 +108,7 @@ const AllPromotions = ({ language, t, setCurrentPage, setLanguage }) => {
           <div className="all-promotions-search-container">
             <input
               type="text"
-              placeholder={language === "th" ? "ค้นหาโปรโมชั่น..." : "Search promotions..."}
+              placeholder={t.promotions?.searchPlaceholder || "Search promotions..."}
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               className="all-promotions-search-input"
@@ -148,7 +145,7 @@ const AllPromotions = ({ language, t, setCurrentPage, setLanguage }) => {
                     <h3 className="all-promotions-card-title">{promo.title}</h3>
                     <p className="all-promotions-card-description">{promo.description}</p>
                     <div className="all-promotions-card-duration">
-                      <strong>{language === "th" ? "ระยะเวลา: " : "Duration: "}</strong>
+                      <strong>{t.promotions?.duration || "Duration:"} </strong>
                       {promo.duration}
                     </div>
                   </div>
@@ -157,7 +154,7 @@ const AllPromotions = ({ language, t, setCurrentPage, setLanguage }) => {
                       className="all-promotions-card-btn"
                       onClick={() => window.location.hash = `promotion-detail-${promo.id}`}
                     >
-                      {language === "th" ? "ดูรายละเอียด →" : "View Details →"}
+                      {t.promotions?.viewDetails || "View Details →"}
                     </button>
                   </div>
                 </div>
@@ -165,7 +162,7 @@ const AllPromotions = ({ language, t, setCurrentPage, setLanguage }) => {
             </div>
           ) : (
             <div className="all-promotions-no-results">
-              <p>{language === "th" ? "ไม่พบโปรโมชั่น" : "No promotions found"}</p>
+              <p>{t.promotions?.noResults || "No promotions found"}</p>
             </div>
           )}
         </div>

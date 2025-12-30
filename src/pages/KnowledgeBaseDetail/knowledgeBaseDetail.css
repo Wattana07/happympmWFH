@@ -1,0 +1,323 @@
+/* Knowledge Base Detail Page */
+
+.knowledge-detail-page-wrapper {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.knowledge-detail-page {
+  flex: 1;
+  background-color: #ffffff;
+}
+
+/* Header Banner */
+.knowledge-detail-header {
+  padding: 60px 24px;
+  display: flex;
+  align-items: center;
+  gap: 60px;
+  position: relative;
+  overflow: hidden;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.knowledge-detail-header::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(7, 54, 158, 0.7);
+  z-index: 1;
+}
+
+.knowledge-detail-header-content {
+  flex: 1;
+  max-width: 600px;
+  z-index: 2;
+  position: relative;
+}
+
+.knowledge-detail-back-btn {
+  background: none;
+  border: none;
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 8px 0;
+  transition: color 0.3s ease;
+  margin-bottom: 20px;
+}
+
+.knowledge-detail-back-btn:hover {
+  color: #e0e0e0;
+}
+
+.knowledge-detail-title {
+  font-size: 48px;
+  font-weight: 700;
+  color: #ffffff;
+  margin: 0 0 16px 0;
+  line-height: 1.2;
+}
+
+.knowledge-detail-category {
+  font-size: 16px;
+  color: #ffffff;
+  margin: 0;
+  font-weight: 600;
+}
+
+.knowledge-detail-header-image {
+  display: none;
+}
+
+/* Main Container */
+.knowledge-detail-container {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 60px 24px;
+}
+
+.knowledge-detail-content {
+  background: #ffffff;
+}
+
+.knowledge-detail-faq-title {
+  font-size: 36px;
+  font-weight: 700;
+  color: #1a1a1a;
+  margin: 0 0 40px 0;
+  text-align: center;
+}
+
+/* FAQ Accordion */
+.knowledge-detail-faq {
+  margin-bottom: 80px;
+}
+
+.faq-item {
+  margin-bottom: 16px;
+}
+
+.faq-question {
+  width: 100%;
+  padding: 20px;
+  border: none;
+  border-left: 4px solid #07369E;
+  background-color: #f5f5f5;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  color: #1a1a1a;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: all 0.3s ease;
+}
+
+.faq-question:hover {
+  background-color: #eeeeee;
+}
+
+.faq-question-text {
+  text-align: left;
+  flex: 1;
+}
+
+.faq-toggle-icon {
+  font-size: 24px;
+  color: #07369E;
+  font-weight: 700;
+  margin-left: 16px;
+  flex-shrink: 0;
+}
+
+.faq-answer {
+  padding: 20px;
+  background-color: #f9f9f9;
+  border-radius: 0 0 8px 8px;
+  border-left: 4px solid #07369E;
+  animation: slideDown 0.3s ease;
+}
+
+.faq-answer p {
+  margin: 0;
+  font-size: 16px;
+  color: #444;
+  line-height: 1.8;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Related Articles */
+.knowledge-detail-related {
+  margin-top: 60px;
+  padding-top: 60px;
+  border-top: 2px solid #eeeeee;
+}
+
+.knowledge-detail-related h3 {
+  font-size: 24px;
+  font-weight: 700;
+  color: #1a1a1a;
+  margin: 0 0 24px 0;
+}
+
+.related-articles-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.related-article-link {
+  padding: 16px 20px;
+  background: linear-gradient(135deg, #f0f8ff 0%, #ffffff 100%);
+  border: 2px solid #07369E;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  color: #07369E;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-align: left;
+}
+
+.related-article-link:hover {
+  background: #07369E;
+  color: white;
+  transform: translateX(8px);
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .knowledge-detail-header {
+    padding: 40px 24px;
+    gap: 0;
+  }
+
+  .knowledge-detail-header-content {
+    max-width: 100%;
+  }
+
+  .knowledge-detail-title {
+    font-size: 36px;
+  }
+
+  .knowledge-detail-container {
+    padding: 40px 24px;
+  }
+}
+
+@media (max-width: 768px) {
+  .knowledge-detail-header {
+    padding: 30px 16px;
+    gap: 0;
+  }
+
+  .knowledge-detail-title {
+    font-size: 28px;
+  }
+
+  .knowledge-detail-faq-title {
+    font-size: 24px;
+  }
+
+  .faq-question {
+    padding: 16px;
+    font-size: 14px;
+  }
+
+  .faq-answer {
+    padding: 16px;
+  }
+
+  .faq-answer p {
+    font-size: 14px;
+  }
+
+  .knowledge-detail-container {
+    padding: 30px 16px;
+  }
+
+  .related-article-link {
+    font-size: 14px;
+    padding: 12px 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .knowledge-detail-header {
+    padding: 20px 12px;
+    gap: 0;
+  }
+
+  .knowledge-detail-title {
+    font-size: 20px;
+  }
+
+  .knowledge-detail-category {
+    font-size: 14px;
+  }
+
+  .knowledge-detail-back-btn {
+    font-size: 14px;
+  }
+
+  .knowledge-detail-faq-title {
+    font-size: 20px;
+    margin-bottom: 24px;
+  }
+
+  .faq-question {
+    padding: 12px;
+    font-size: 13px;
+  }
+
+  .faq-toggle-icon {
+    font-size: 20px;
+    margin-left: 8px;
+  }
+
+  .faq-answer {
+    padding: 12px;
+  }
+
+  .faq-answer p {
+    font-size: 13px;
+  }
+
+  .knowledge-detail-container {
+    padding: 20px 12px;
+  }
+
+  .knowledge-detail-related {
+    padding-top: 30px;
+    margin-top: 30px;
+  }
+
+  .knowledge-detail-related h3 {
+    font-size: 18px;
+    margin-bottom: 16px;
+  }
+
+  .related-article-link {
+    font-size: 13px;
+    padding: 10px 12px;
+  }
+}

@@ -1,6 +1,6 @@
-import React, { useMemo, useState, useEffect } from "react";
-import NavBar from "../../components/NavBar/NavBar";
+import React, { useMemo, useState, useEffect, useCallback } from "react";
 import Footer from "../../components/Footer/Footer";
+import { getCalendarEvents, formatEventsForFrontend } from "../../services/calendarEvents";
 import "./calendarOfEvents.css";
 
 const CATEGORIES = [
@@ -1817,71 +1817,71 @@ function getRangeByView(view, currentDate) {
   return { start, end };
 }
 
-const CalendarOfEvents = ({ language = "en", t, setCurrentPage, setLanguage, setBusinessToolId }) => {
+const CalendarOfEvents = ({ language = "th", t, setCurrentPage, setLanguage, setBusinessToolId }) => {
   const [view, setView] = useState("month");
   const [currentDate, setCurrentDate] = useState(new Date());
   const [selectedCategory, setSelectedCategory] = useState("All");
   const [selectedDate, setSelectedDate] = useState(new Date());
   const [selectedEvent, setSelectedEvent] = useState(null);
-  const [events, setEvents] = useState(DEFAULT_EVENTS);
+  const [events, setEvents] = useState([]);
+  const [isLoading, setIsLoading] = useState(true);
+  const [loadError, setLoadError] = useState(null);
   const [selectedEventIndex, setSelectedEventIndex] = useState(0);
   const [showModal, setShowModal] = useState(false);
 
+  // Helper function to get text based on language (supports 5 languages: th, en, id, ms, ar)
+  const getEventText = useCallback((event, field) => {
+    if (!event) return '';
+    const langSuffix = {
+      th: 'Th',
+      en: '',
+      id: 'Id',
+      ms: 'Ms',
+      ar: 'Ar'
+    };
+    const suffix = langSuffix[language] || '';
+    const langField = suffix ? field + suffix : field;
+    // Try language-specific field first, then fallback to base field
+    return event[langField] || event[field] || '';
+  }, [language]);
+
+  // Fetch events from database (reload when language changes)
   useEffect(() => {
-    const loadEvents = () => {
-      const savedEvents = localStorage.getItem("scheduledEvents");
-      if (savedEvents) {
-        try {
-          const parsed = JSON.parse(savedEvents);
-          const allEvents = [...DEFAULT_EVENTS];
-          const defaultIds = new Set(DEFAULT_EVENTS.map(e => e.id));
-          parsed.forEach(ev => {
-            if (!defaultIds.has(ev.id)) {
-              allEvents.push(ev);
-            }
-          });
-          setEvents(allEvents);
-        } catch (e) {
-          console.error("Error loading events:", e);
+    const loadEvents = async () => {
+      setIsLoading(true);
+      setLoadError(null);
+      
+      try {
+        // Try to fetch from Supabase
+        const dbEvents = await getCalendarEvents({ activeOnly: true });
+        
+        if (dbEvents && dbEvents.length > 0) {
+          // Use database events
+          const formattedEvents = formatEventsForFrontend(dbEvents);
+          setEvents(formattedEvents);
+        } else {
+          // Fallback to DEFAULT_EVENTS if no data in database
           setEvents(DEFAULT_EVENTS);
         }
-      } else {
+      } catch (error) {
+        console.error("Error loading events from database:", error);
+        // Fallback to DEFAULT_EVENTS on error
         setEvents(DEFAULT_EVENTS);
+        const errorMsg = {
+          th: 'ไม่สามารถโหลดข้อมูลจากฐานข้อมูลได้',
+          en: 'Unable to load data from database',
+          id: 'Tidak dapat memuat data dari database',
+          ms: 'Tidak dapat memuatkan data dari pangkalan data',
+          ar: 'تعذر تحميل البيانات من قاعدة البيانات'
+        };
+        setLoadError(errorMsg[language] || errorMsg.en);
+      } finally {
+        setIsLoading(false);
       }
     };
 
     loadEvents();
-
-    const handleStorageChange = () => {
-      loadEvents();
-    };
-    window.addEventListener("storage", handleStorageChange);
-
-    return () => window.removeEventListener("storage", handleStorageChange);
-  }, []);
-
-  useEffect(() => {
-    const interval = setInterval(() => {
-      const savedEvents = localStorage.getItem("scheduledEvents");
-      if (savedEvents) {
-        try {
-          const parsed = JSON.parse(savedEvents);
-          const allEvents = [...DEFAULT_EVENTS];
-          const defaultIds = new Set(DEFAULT_EVENTS.map(e => e.id));
-          parsed.forEach(ev => {
-            if (!defaultIds.has(ev.id)) {
-              allEvents.push(ev);
-            }
-          });
-          setEvents(allEvents);
-        } catch (e) {
-          console.error("Error loading events:", e);
-        }
-      }
-    }, 1000);
-
-    return () => clearInterval(interval);
-  }, []);
+  }, [language]); // Reload when language changes
 
   // Reset event index when date changes
   useEffect(() => {
@@ -1989,16 +1989,29 @@ const CalendarOfEvents = ({ language = "en", t, setCurrentPage, setLanguage, set
 
   return (
     <div className="calendar-of-events-page">
-      <NavBar language={language} t={t} setCurrentPage={setCurrentPage} setLanguage={setLanguage} setBusinessToolId={setBusinessToolId} />
-
       <main className="calendar-of-events-main">
         <div className="container">
           <section className="events-section">
             <div className="events-header">
               <div>
-                <h2 className="events-title">Monthly activity schedule</h2>
+                <h2 className="events-title">
+                  {language === 'th' ? 'ตารางกิจกรรมรายเดือน' : 
+                   language === 'en' ? 'Monthly activity schedule' :
+                   language === 'id' ? 'Jadwal aktivitas bulanan' :
+                   language === 'ms' ? 'Jadual aktiviti bulanan' :
+                   'جدول الأنشطة الشهرية'}
+                </h2>
                 <p className="events-subtitle">
-                  MEET CEO for {currentDate.toLocaleDateString("en-GB", {
+                  {language === 'th' ? 'พบ CEO สำหรับ' : 
+                   language === 'en' ? 'MEET CEO for' :
+                   language === 'id' ? 'BERTEMU CEO untuk' :
+                   language === 'ms' ? 'BERTEMU CEO untuk' :
+                   'لقاء الرئيس التنفيذي لـ'} {currentDate.toLocaleDateString(
+                    language === 'th' ? 'th-TH' :
+                    language === 'id' ? 'id-ID' :
+                    language === 'ms' ? 'ms-MY' :
+                    language === 'ar' ? 'ar-SA' :
+                    'en-GB', {
                     month: "long",
                     year: "numeric",
                   })}
@@ -2114,7 +2127,7 @@ const CalendarOfEvents = ({ language = "en", t, setCurrentPage, setLanguage, set
                                         borderLeft: `3px solid ${getCategoryColor(dayEvents[0].category).border}`,
                                       }}
                                     >
-                                      {dayEvents[0].eventName || dayEvents[0].title}
+                                      {getEventText(dayEvents[0], 'eventName') || getEventText(dayEvents[0], 'title')}
                                     </div>
                                   )}
                                   {dayEvents && dayEvents.length > 1 && (
@@ -2147,9 +2160,14 @@ const CalendarOfEvents = ({ language = "en", t, setCurrentPage, setLanguage, set
                         <div key={i} className="week-col">
                           <div className="week-col-header">
                             <div className="week-name">
-                              {day.toLocaleDateString("en-GB", {
-                                weekday: "short",
-                              })}
+                          {day.toLocaleDateString(
+                            language === 'th' ? 'th-TH' :
+                            language === 'id' ? 'id-ID' :
+                            language === 'ms' ? 'ms-MY' :
+                            language === 'ar' ? 'ar-SA' :
+                            'en-GB', {
+                            weekday: "short",
+                          })}
                             </div>
                             <div className="week-num">{day.getDate()}</div>
                           </div>
@@ -2173,11 +2191,25 @@ const CalendarOfEvents = ({ language = "en", t, setCurrentPage, setLanguage, set
                                     setSelectedEvent(ev);
                                   }}
                                 >
-                                  <div className="pill-time" style={{ color: getCategoryColor(ev.category).text }}>
-                                    {ev.time}
+                                  {/* Lecturer Image */}
+                                  <div className="pill-avatar">
+                                    {ev.imagePreview ? (
+                                      <img 
+                                        src={ev.imagePreview} 
+                                        alt={ev.lecturer || 'lecturer'}
+                                        onError={(e) => { e.target.style.display = 'none'; }}
+                                      />
+                                    ) : (
+                                      <span>👤</span>
+                                    )}
                                   </div>
-                                  <div className="pill-title" style={{ color: getCategoryColor(ev.category).text }}>
-                                    {ev.title}
+                                  <div className="pill-content">
+                                    <div className="pill-time" style={{ color: getCategoryColor(ev.category).text }}>
+                                      {ev.time}
+                                    </div>
+                                    <div className="pill-title" style={{ color: getCategoryColor(ev.category).text }}>
+                                      {getEventText(ev, 'title')}
+                                    </div>
                                   </div>
                                 </div>
                               ))
@@ -2219,18 +2251,37 @@ const CalendarOfEvents = ({ language = "en", t, setCurrentPage, setLanguage, set
                                     setSelectedEvent(ev);
                                   }}
                                 >
-                                  <div 
-                                    className="event-badge" 
-                                    style={{ 
-                                      backgroundColor: getCategoryColor(ev.category).border,
-                                      color: "#ffffff",
-                                    }}
-                                  >
-                                    {ev.time}
+                                  {/* Lecturer Image */}
+                                  <div className="day-event-avatar">
+                                    {ev.imagePreview ? (
+                                      <img 
+                                        src={ev.imagePreview} 
+                                        alt={ev.lecturer || 'lecturer'}
+                                        onError={(e) => { e.target.style.display = 'none'; }}
+                                      />
+                                    ) : (
+                                      <span>👤</span>
+                                    )}
                                   </div>
-                                  <div className="event-info">
-                                    <div className="event-title-sm" style={{ color: getCategoryColor(ev.category).text }}>
-                                      {ev.title}
+                                  <div className="day-event-content">
+                                    <div 
+                                      className="event-badge" 
+                                      style={{ 
+                                        backgroundColor: getCategoryColor(ev.category).border,
+                                        color: "#ffffff",
+                                      }}
+                                    >
+                                      {ev.time}
+                                    </div>
+                                    <div className="event-info">
+                                      <div className="event-title-sm" style={{ color: getCategoryColor(ev.category).text }}>
+                                        {getEventText(ev, 'title')}
+                                      </div>
+                                      {getEventText(ev, 'lecturer') && (
+                                        <div className="event-lecturer-sm" style={{ color: getCategoryColor(ev.category).text }}>
+                                          {getEventText(ev, 'lecturer')}
+                                        </div>
+                                      )}
                                     </div>
                                   </div>
                                 </div>
@@ -2277,11 +2328,24 @@ const CalendarOfEvents = ({ language = "en", t, setCurrentPage, setLanguage, set
                     >
                       <div className="sidebar-time">
                         {selectedDateEvents.length > 0
-                          ? `${selectedDateEvents.length} event${selectedDateEvents.length > 1 ? 's' : ''}`
-                          : "No events"}
+                          ? (language === 'th' ? `${selectedDateEvents.length} กิจกรรม` :
+                             language === 'en' ? `${selectedDateEvents.length} event${selectedDateEvents.length > 1 ? 's' : ''}` :
+                             language === 'id' ? `${selectedDateEvents.length} acara` :
+                             language === 'ms' ? `${selectedDateEvents.length} acara` :
+                             `${selectedDateEvents.length} حدث${selectedDateEvents.length > 1 ? '' : ''}`)
+                          : (language === 'th' ? 'ไม่มีกิจกรรม' :
+                             language === 'en' ? 'No events' :
+                             language === 'id' ? 'Tidak ada acara' :
+                             language === 'ms' ? 'Tiada acara' :
+                             'لا توجد أحداث')}
                       </div>
                       <div className="sidebar-day">
-                        {selectedDate.toLocaleDateString("en-GB", {
+                        {selectedDate.toLocaleDateString(
+                          language === 'th' ? 'th-TH' :
+                          language === 'id' ? 'id-ID' :
+                          language === 'ms' ? 'ms-MY' :
+                          language === 'ar' ? 'ar-SA' :
+                          'en-GB', {
                           weekday: "long",
                         })}
                       </div>
@@ -2290,26 +2354,28 @@ const CalendarOfEvents = ({ language = "en", t, setCurrentPage, setLanguage, set
 
                   <div className="sidebar-avatar">
                     <div className="avatar-placeholder">
-                      {selectedDateEvents.length > 0 && selectedDateEvents[selectedEventIndex].imagePreview ? (
+                      {selectedDateEvents.length > 0 && selectedDateEvents[selectedEventIndex]?.imagePreview && (
                         <img 
+                          key={`event-img-${selectedDateEvents[selectedEventIndex].id}-${selectedEventIndex}`}
                           src={selectedDateEvents[selectedEventIndex].imagePreview} 
                           alt="event" 
-                          onError={(e) => {
-                            e.target.style.display = 'none';
-                            e.target.nextSibling.style.display = 'flex';
-                          }}
+                          onError={(e) => { e.target.style.display = 'none'; }}
                         />
-                      ) : null}
-                      <span style={{ display: selectedDateEvents.length > 0 && selectedDateEvents[selectedEventIndex].imagePreview ? 'none' : 'flex' }}>
-                        👤
-                      </span>
+                      )}
+                      <span>👤</span>
                     </div>
                   </div>
                 </div>
 
                 <div className="sidebar-content">
                   {selectedDateEvents.length === 0 ? (
-                    <p className="sidebar-empty">No activities found.</p>
+                      <p className="sidebar-empty">
+                        {language === 'th' ? 'ไม่พบกิจกรรม' : 
+                         language === 'en' ? 'No activities found.' :
+                         language === 'id' ? 'Tidak ada aktivitas ditemukan.' :
+                         language === 'ms' ? 'Tiada aktiviti dijumpai.' :
+                         'لم يتم العثور على أنشطة.'}
+                      </p>
                   ) : (
                     <div className="sidebar-event-card">
                       {/* Event Navigation - Top */}
@@ -2387,24 +2453,62 @@ const CalendarOfEvents = ({ language = "en", t, setCurrentPage, setLanguage, set
 
                       {/* Event Details */}
                       <div className="sidebar-section">
-                        <h4 className="sidebar-section-title">EVENT NAME</h4>
+                        <h4 className="sidebar-section-title">
+                          {language === 'th' ? 'ชื่อกิจกรรม' : 
+                           language === 'en' ? 'EVENT NAME' :
+                           language === 'id' ? 'NAMA ACARA' :
+                           language === 'ms' ? 'NAMA ACARA' :
+                           'اسم الحدث'}
+                        </h4>
                         <p className="sidebar-section-value">
-                          {selectedDateEvents[selectedEventIndex].eventName || selectedDateEvents[selectedEventIndex].title}
+                          {getEventText(selectedDateEvents[selectedEventIndex], 'eventName') || getEventText(selectedDateEvents[selectedEventIndex], 'title')}
                         </p>
                       </div>
 
                       <div className="sidebar-section">
-                        <h4 className="sidebar-section-title">LECTURER</h4>
-                        <p className="sidebar-section-value">{selectedDateEvents[selectedEventIndex].lecturer || "N/A"}</p>
+                        <h4 className="sidebar-section-title">
+                          {language === 'th' ? 'วิทยากร' : 
+                           language === 'en' ? 'LECTURER' :
+                           language === 'id' ? 'PEMATERI' :
+                           language === 'ms' ? 'PENSYARAH' :
+                           'المحاضر'}
+                        </h4>
+                        <p className="sidebar-section-value">
+                          {getEventText(selectedDateEvents[selectedEventIndex], 'lecturer') || 
+                           (language === 'th' ? 'ไม่มีข้อมูล' : 
+                            language === 'en' ? 'N/A' :
+                            language === 'id' ? 'Tidak ada' :
+                            language === 'ms' ? 'Tiada' :
+                            'غير متوفر')}
+                        </p>
                       </div>
 
                       <div className="sidebar-section">
-                        <h4 className="sidebar-section-title">LOCATION</h4>
-                        <p className="sidebar-section-value">{selectedDateEvents[selectedEventIndex].location || "N/A"}</p>
+                        <h4 className="sidebar-section-title">
+                          {language === 'th' ? 'สถานที่' : 
+                           language === 'en' ? 'LOCATION' :
+                           language === 'id' ? 'LOKASI' :
+                           language === 'ms' ? 'LOKASI' :
+                           'الموقع'}
+                        </h4>
+                        <p className="sidebar-section-value">
+                          {getEventText(selectedDateEvents[selectedEventIndex], 'location') || 
+                           (language === 'th' ? 'ไม่มีข้อมูล' : 
+                            language === 'en' ? 'N/A' :
+                            language === 'id' ? 'Tidak ada' :
+                            language === 'ms' ? 'Tiada' :
+                            'غير متوفر')}
+                        </p>
                       </div>
 
                       <div className="sidebar-section">
-                        <h4 className="sidebar-section-title">DETAILS</h4>
+                        <h4 className="sidebar-section-title">
+                          {language === 'th' ? 'รายละเอียด' : 
+                           language === 'en' ? 'DETAILS' :
+                           language === 'id' ? 'DETAIL' :
+                           language === 'ms' ? 'BUTIRAN' :
+                           'التفاصيل'}
+                        </h4>
                         <p className="sidebar-section-value">
                           {selectedDateEvents[selectedEventIndex].details || "No details available"}
                         </p>
@@ -2504,10 +2608,11 @@ const CalendarOfEvents = ({ language = "en", t, setCurrentPage, setLanguage, set
 
             {/* Modal Image */}
             <div style={{ textAlign: 'center', marginBottom: '20px' }}>
-              {selectedDateEvents[selectedEventIndex].imagePreview && (
+              {selectedDateEvents[selectedEventIndex]?.imagePreview && (
                 <img 
+                  key={`modal-img-${selectedDateEvents[selectedEventIndex].id}-${selectedEventIndex}`}
                   src={selectedDateEvents[selectedEventIndex].imagePreview}
-                  alt={selectedDateEvents[selectedEventIndex].lecturer}
+                  alt={selectedDateEvents[selectedEventIndex].lecturer || 'event'}
                   style={{
                     width: '100%',
                     height: '300px',

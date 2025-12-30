@@ -1,17 +1,20 @@
-import React, { useState } from "react";
-import NavBar from "../../components/NavBar/NavBar";
+import React, { useState, useEffect, useCallback, useMemo } from "react";
+import { useNavigate } from "react-router-dom";
 import Footer from "../../components/Footer/Footer";
+import { supabase } from "../../lib/supabase";
 import "./businessToolDetail.css";
-import { MdChevronLeft, MdChevronRight, MdZoomIn, MdZoomOut, MdDownload, MdClose } from "react-icons/md";
+import { MdChevronLeft, MdChevronRight, MdZoomIn, MdZoomOut, MdDownload } from "react-icons/md";
 
-const BusinessToolDetail = ({ language = "en", t, setCurrentPage, setLanguage, setBusinessToolId, toolId = 1 }) => {
+const BusinessToolDetail = ({ language = "th", t, setCurrentPage, setLanguage, setBusinessToolId, toolId = 1 }) => {
+  const navigate = useNavigate();
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
   const [zoom, setZoom] = useState(100);
-  const [selectedImage, setSelectedImage] = useState(null);
   const [panX, setPanX] = useState(0);
   const [panY, setPanY] = useState(0);
   const [isDragging, setIsDragging] = useState(false);
   const [dragStart, setDragStart] = useState({ x: 0, y: 0 });
+  const [cmsTools, setCmsTools] = useState([]);
+  const [isLoading, setIsLoading] = useState(true);
 
   // Tool data with detailed information and image galleries
   const toolsData = {
@@ -114,7 +117,78 @@ const BusinessToolDetail = ({ language = "en", t, setCurrentPage, setLanguage, s
     },
   };
 
-  const tool = toolsData[toolId] || toolsData[1];
+  // Load tools from CMS
+  const loadCMSData = useCallback(async () => {
+    if (!language) return;
+    setIsLoading(true);
+    try {
+      const { data: results, error } = await supabase
+        .from('site_content')
+        .select('*')
+        .eq('section_id', 'business-tools')
+        .eq('content_key', 'tools')
+        .eq('is_active', true)
+        .order('updated_at', { ascending: false })
+        .limit(1);
+
+      if (error && error.code !== 'PGRST116') {
+        console.error('Error loading business tools:', error);
+        return;
+      }
+
+      const data = Array.isArray(results) && results.length > 0 ? results[0] : results;
+      
+      if (data) {
+        // Get content based on language with fallback chain: language -> en -> th
+        const langField = `content_value_${language}`;
+        const contentValue = data[langField] || data.content_value_en || data.content_value_th || '[]';
+        
+        try {
+          const parsed = typeof contentValue === 'string' ? JSON.parse(contentValue) : contentValue;
+          if (Array.isArray(parsed) && parsed.length > 0) {
+            setCmsTools(parsed.filter(tool => tool.visible !== false));
+            console.log('BusinessToolDetail loaded:', parsed.length, 'tools (language:', language + ')');
+          }
+        } catch (e) {
+          console.warn('Error parsing tools data:', e);
+        }
+      }
+    } catch (error) {
+      console.error('Error loading CMS:', error);
+    } finally {
+      setIsLoading(false);
+    }
+  }, [language]);
+
+  useEffect(() => {
+    loadCMSData();
+  }, [loadCMSData]);
+
+  // Helper function to get text based on language (supports 5 languages: th, en, id, ms, ar)
+  const getToolText = useCallback((tool, field) => {
+    if (!tool) return '';
+    const langSuffix = { 
+      th: '', 
+      en: 'En', 
+      id: 'Id', 
+      ms: 'Ms', 
+      ar: 'Ar' 
+    };
+    const suffix = langSuffix[language] || '';
+    const langField = suffix ? `${field}${suffix}` : field;
+    return tool[langField] || tool[`${field}En`] || tool[field] || '';
+  }, [language]);
+
+  // Get tool from CMS or fallback to hardcoded data
+  const tool = useMemo(() => {
+    const cmsTool = cmsTools.find(t => t.id === toolId || t.id === parseInt(toolId));
+    if (cmsTool) {
+      return cmsTool;
+    }
+    // Fallback to hardcoded data
+    return toolsData[toolId] || toolsData[1];
+  }, [cmsTools, toolId]);
+
   const currentImage = tool && tool.images ? tool.images[currentImageIndex] : null;
 
   const handlePrevImage = () => {
@@ -174,7 +248,8 @@ const BusinessToolDetail = ({ language = "en", t, setCurrentPage, setLanguage, s
     // Create a link element and trigger download
     const link = document.createElement('a');
     link.href = currentImage;
-    link.download = `${tool.shortTitle}-image-${currentImageIndex + 1}.jpg`;
+    const shortTitle = getToolText(tool, 'shortTitle') || getToolText(tool, 'title');
+    link.download = `${shortTitle}-image-${currentImageIndex + 1}.jpg`;
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
@@ -182,9 +257,6 @@ const BusinessToolDetail = ({ language = "en", t, setCurrentPage, setLanguage, s
 
   return (
     <div className="business-tool-detail-page">
-      {/* NAVBAR */}
-      <NavBar language={language} t={t} setCurrentPage={setCurrentPage} setLanguage={setLanguage} setBusinessToolId={setBusinessToolId} />
-
       {/* MAIN CONTENT */}
       <main className="business-tool-detail-main">
         <div className="container">
@@ -192,47 +264,65 @@ const BusinessToolDetail = ({ language = "en", t, setCurrentPage, setLanguage, s
           <button 
             className="back-button"
             onClick={() => {
-              // Store flag to scroll to business-tools after rendering
-              sessionStorage.setItem("scrollToBusinessTools", "true");
-              setCurrentPage("home");
+              sessionStorage.setItem("scrollToSection", "business-tools");
+              navigate("/");
             }}
           >
-            ← Back to Home
+            ← {t?.common?.backToHome || "กลับหน้าหลัก"}
           </button>
 
           {/* INFO SECTION - Show if tool has description/fullDescription */}
-          {tool.description && (
+          {getToolText(tool, 'description') && (
             <section className="tool-info-section">
               <div className="info-content">
-                <h2>{tool.description}</h2>
-                <p>{tool.fullDescription}</p>
+                <h2>{getToolText(tool, 'description')}</h2>
+                <p>{getToolText(tool, 'fullDescription')}</p>
               </div>
             </section>
           )}
 
-          {/* GALLERY SECTION */}
-          <section className="tool-detail-gallery">
-            {/* Main Image Viewer */}
-            <div 
-              className="gallery-main"
-              onMouseDown={handleMouseDown}
-              onMouseMove={handleMouseMove}
-              onMouseUp={handleMouseUp}
-              onMouseLeave={handleMouseUp}
-            >
-              <div className="main-image-container">
-                {tool.isLink ? (
-                  <div className="link-viewer">
-                    <a 
-                      href={tool.linkUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="link-button"
-                    >
-                      Visit {tool.description}
-                    </a>
+          {/* TRAVEL REWARDS TRIPS SECTION - Show only for toolId 6 */}
+          {toolId === 6 && (
+            <section className="travel-rewards-trips-section">
+              <div className="trips-container">
+                <h2 className="trips-title">ทริปที่มีอยู่ในบริษัท</h2>
+                <div className="trips-grid">
+                  <div className="trip-card">
+                    <div className="trip-image">
+                      <img src="/assets/img/S__87130255_0.jpg" alt="Switzerland & Austria Trip" />
+                    </div>
+                    <div className="trip-content">
+                      <h3 className="trip-name">HAPPY MPM GLOBAL BUSINESS SEMINAR 2025</h3>
+                      <p className="trip-description">
+                        ทริปแห่งความสำเร็จ: รางวัลแห่งความมุ่งมั่นกับ Happy MPM สู่สวิตเซอร์แลนด์กับออสเตรีย
+                      </p>
+                      <p className="trip-destination">🇨🇭 สวิตเซอร์แลนด์ & 🇦🇹 ออสเตรีย</p>
+                      <button 
+                        className="trip-detail-btn"
+                        onClick={() => navigate('/travel-rewards')}
+                      >
+                        ดูรายละเอียด
+                      </button>
+                    </div>
                   </div>
-                ) : tool.isPdf ? (
+                </div>
+              </div>
+            </section>
+          )}
+
+          {/* GALLERY SECTION - Hide for toolId 6 (Travel Rewards) or when no images */}
+          {toolId !== 6 && !tool.isLink && tool && tool.images && Array.isArray(tool.images) && tool.images.length > 0 && (
+            <section className="tool-detail-gallery">
+              {/* Main Image Viewer */}
+              <div 
+                className="gallery-main"
+                onMouseDown={handleMouseDown}
+                onMouseMove={handleMouseMove}
+                onMouseUp={handleMouseUp}
+                onMouseLeave={handleMouseUp}
+              >
+                <div className="main-image-container">
+                  {tool.isPdf ? (
                   <iframe 
                     src={tool.pdfUrl} 
                     title="PDF Viewer"
@@ -241,7 +331,7 @@ const BusinessToolDetail = ({ language = "en", t, setCurrentPage, setLanguage, s
                 ) : (
                   <img 
                     src={currentImage} 
-                    alt={`Image ${currentImageIndex + 1}`}
+                    alt={`${currentImageIndex + 1}`}
                     className="main-image"
                     style={{ 
                       transform: `translate(${panX}px, ${panY}px) scale(${zoom / 100})`,
@@ -321,7 +411,8 @@ const BusinessToolDetail = ({ language = "en", t, setCurrentPage, setLanguage, s
                 ))}
               </div>
             )}
-          </section>
+            </section>
+          )}
         </div>
       </main>
 

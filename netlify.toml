@@ -1,0 +1,16 @@
+# Netlify Configuration
+# Use this for either public or admin deployment
+# Set REACT_APP_MODE in Netlify Environment Variables
+
+[build]
+  command = "npm run build"
+  publish = "build"
+
+[build.environment]
+  NODE_VERSION = "18"
+  # Set REACT_APP_MODE = "public" or "admin" in Netlify Dashboard
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200

@@ -352,6 +352,237 @@
   box-shadow: 0 4px 12px rgba(0, 67, 168, 0.3);
 }
 
+/* TRAVEL REWARDS TRIPS SECTION */
+.travel-rewards-trips-section {
+  margin-bottom: 60px;
+  background: white;
+  border-radius: 16px;
+  padding: 40px;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.08);
+  animation: fadeInUp 0.6s ease 0.3s backwards;
+}
+
+.trips-container {
+  width: 100%;
+}
+
+.trips-title {
+  font-size: 32px;
+  font-weight: 700;
+  color: #1a1a1a;
+  margin-bottom: 32px;
+  text-align: center;
+}
+
+.trips-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 24px;
+}
+
+.trip-card {
+  background: #f9f9f9;
+  border-radius: 12px;
+  overflow: hidden;
+  transition: all 0.3s ease;
+  border: 1px solid #efefef;
+}
+
+.trip-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+  border-color: #0043a8;
+}
+
+.trip-image {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: linear-gradient(135deg, #f8f9fa 0%, #f0f0f0 100%);
+}
+
+.trip-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.trip-card:hover .trip-image img {
+  transform: scale(1.05);
+}
+
+.trip-content {
+  padding: 24px;
+}
+
+.trip-name {
+  font-size: 20px;
+  font-weight: 700;
+  color: #1a1a1a;
+  margin-bottom: 12px;
+  line-height: 1.4;
+}
+
+.trip-description {
+  font-size: 14px;
+  color: #666;
+  line-height: 1.6;
+  margin-bottom: 12px;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.trip-destination {
+  font-size: 15px;
+  color: #0043a8;
+  font-weight: 600;
+  margin-bottom: 20px;
+  padding: 8px 12px;
+  background: rgba(0, 67, 168, 0.1);
+  border-radius: 8px;
+  display: inline-block;
+}
+
+.trip-detail-btn {
+  display: inline-block;
+  padding: 12px 32px;
+  background: linear-gradient(135deg, #0043a8 0%, #0056d4 100%);
+  color: white;
+  text-decoration: none;
+  border: none;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 8px rgba(0, 67, 168, 0.2);
+  width: 100%;
+  text-align: center;
+}
+
+.trip-detail-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 67, 168, 0.3);
+  background: linear-gradient(135deg, #0056d4 0%, #0066e6 100%);
+}
+
+/* TRAVEL REWARDS LIST SECTION */
+.travel-rewards-list-section {
+  margin-bottom: 60px;
+  background: white;
+  border-radius: 16px;
+  padding: 40px;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.08);
+  animation: fadeInUp 0.6s ease 0.3s backwards;
+}
+
+.travel-rewards-list-section .section-title {
+  font-size: 32px;
+  font-weight: 700;
+  color: #1a1a1a;
+  margin-bottom: 32px;
+  text-align: center;
+}
+
+.travel-rewards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 24px;
+}
+
+.travel-reward-card {
+  background: #f9f9f9;
+  border-radius: 12px;
+  overflow: hidden;
+  transition: all 0.3s ease;
+  border: 1px solid #efefef;
+}
+
+.travel-reward-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+  border-color: #0043a8;
+}
+
+.reward-image {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: linear-gradient(135deg, #f8f9fa 0%, #f0f0f0 100%);
+}
+
+.reward-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.travel-reward-card:hover .reward-image img {
+  transform: scale(1.05);
+}
+
+.reward-content {
+  padding: 24px;
+}
+
+.reward-title {
+  font-size: 20px;
+  font-weight: 700;
+  color: #1a1a1a;
+  margin-bottom: 12px;
+  line-height: 1.4;
+}
+
+.reward-description {
+  font-size: 14px;
+  color: #666;
+  line-height: 1.6;
+  margin-bottom: 16px;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.reward-availability {
+  font-size: 13px;
+  color: #888;
+  margin-bottom: 20px;
+  padding: 8px 12px;
+  background: #f0f0f0;
+  border-radius: 8px;
+}
+
+.availability-label {
+  font-weight: 600;
+  color: #0043a8;
+}
+
+.reward-detail-btn {
+  display: inline-block;
+  padding: 12px 24px;
+  background: linear-gradient(135deg, #0043a8 0%, #0056d4 100%);
+  color: white;
+  text-decoration: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 8px rgba(0, 67, 168, 0.2);
+  width: 100%;
+  text-align: center;
+}
+
+.reward-detail-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 67, 168, 0.3);
+  background: linear-gradient(135deg, #0056d4 0%, #0066e6 100%);
+}
+
 /* ANIMATIONS */
 @keyframes fadeInDown {
   from {
@@ -455,6 +686,52 @@
 @media (max-width: 768px) {
   .business-tool-detail-main {
     padding: 32px 0 32px;
+  }
+
+  .travel-rewards-trips-section {
+    padding: 24px;
+    margin-bottom: 40px;
+  }
+
+  .trips-title {
+    font-size: 24px;
+    margin-bottom: 24px;
+  }
+
+  .trips-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .trip-content {
+    padding: 20px;
+  }
+
+  .trip-name {
+    font-size: 18px;
+  }
+
+  .travel-rewards-list-section {
+    padding: 24px;
+    margin-bottom: 40px;
+  }
+
+  .travel-rewards-list-section .section-title {
+    font-size: 24px;
+    margin-bottom: 24px;
+  }
+
+  .travel-rewards-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .reward-content {
+    padding: 20px;
+  }
+
+  .reward-title {
+    font-size: 18px;
   }
 
   .tool-detail-hero-large {

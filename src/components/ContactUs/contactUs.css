@@ -44,13 +44,12 @@
   border-radius: 8px;
 }
 
-/* ========== FORM SECTION ========== */
+/* ========== FORM SECTION - Simple & Clean ========== */
 .send-message-section {
-  background-color: #ffffff;
+  background: #ffffff;
   padding: 32px;
-  border-radius: 12px;
-  border: 1px solid #e0e0e0;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  border-radius: 8px;
+  border: 1px solid #e5e7eb;
   flex: 1;
   display: flex;
   flex-direction: column;
@@ -58,10 +57,9 @@
 
 .send-message-title {
   font-size: 18px;
-  font-weight: 700;
-  color: #333333;
-  margin-bottom: 28px;
-  letter-spacing: -0.3px;
+  font-weight: 600;
+  color: #111827;
+  margin-bottom: 24px;
 }
 
 .contact-form {
@@ -74,39 +72,42 @@
 .form-row {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 20px;
+  gap: 16px;
 }
 
 .form-group {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 6px;
 }
 
 .form-group label {
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 500;
-  color: #666666;
-  letter-spacing: 0.2px;
+  color: #374151;
 }
 
 .form-group input,
 .form-group textarea {
-  padding: 10px 14px;
-  border: 1px solid #d0d0d0;
-  border-radius: 4px;
-  font-size: 12px;
+  padding: 12px 14px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  font-size: 14px;
   font-family: inherit;
-  background-color: #f9f9f9;
-  transition: all 0.3s ease;
-  color: #666666;
+  background-color: #fff;
+  transition: border-color 0.2s;
+  color: #111827;
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+  color: #9ca3af;
 }
 
 .form-group input:focus,
 .form-group textarea:focus {
   outline: none;
   border-color: #003b8e;
-  box-shadow: 0 0 0 3px rgba(0, 59, 142, 0.1);
 }
 
 .form-group textarea {
@@ -115,22 +116,54 @@
 }
 
 .phone-input {
-  display: flex;
-  gap: 8px;
+  display: flex !important;
+  align-items: stretch !important;
+  gap: 8px !important;
+  width: 100% !important;
 }
 
-.country-code {
-  width: 80px;
-  padding: 12px 8px;
-  border: 1px solid #e0e0e0;
-  border-radius: 6px;
-  font-size: 13px;
-  background-color: #ffffff;
-  cursor: pointer;
+.phone-input .country-code {
+  width: 72px !important;
+  max-width: 72px !important;
+  min-width: 72px !important;
+  flex: 0 0 72px !important;
+  padding: 12px 6px !important;
+  border: 1px solid #d1d5db !important;
+  border-radius: 6px !important;
+  font-size: 13px !important;
+  background-color: #f9fafb !important;
+  cursor: pointer !important;
+  color: #374151 !important;
+  font-family: inherit !important;
+  text-align: center !important;
+  appearance: none !important;
+  -webkit-appearance: none !important;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 24 24' fill='none' stroke='%23666' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") !important;
+  background-repeat: no-repeat !important;
+  background-position: right 6px center !important;
+  padding-right: 20px !important;
 }
 
-.phone-input input {
-  flex: 1;
+.phone-input .country-code:focus {
+  outline: none !important;
+  border-color: #003b8e !important;
+}
+
+.phone-input input[type="tel"] {
+  flex: 1 1 auto !important;
+  width: 100% !important;
+  min-width: 100px !important;
+  padding: 12px 14px !important;
+  border: 1px solid #d1d5db !important;
+  border-radius: 6px !important;
+  font-size: 14px !important;
+  background: #fff !important;
+  color: #111827 !important;
+}
+
+.phone-input input[type="tel"]:focus {
+  outline: none !important;
+  border-color: #003b8e !important;
 }
 
 .form-group.full-width {
@@ -138,24 +171,21 @@
 }
 
 .btn-send-message {
-  background-color: #003b8e;
+  background: #003b8e;
   color: #ffffff;
-  padding: 11px 28px;
+  padding: 12px 32px;
   border: none;
-  border-radius: 20px;
-  font-size: 13px;
-  font-weight: 600;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 500;
   cursor: pointer;
-  transition: all 0.3s ease;
-  letter-spacing: 0.2px;
-  align-self: center;
-  margin-top: auto;
+  transition: background 0.2s;
+  align-self: flex-start;
+  margin-top: 4px;
 }
 
 .btn-send-message:hover {
-  background-color: #003080;
-  transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(0, 59, 142, 0.3);
+  background: #002d6d;
 }
 
 /* ========== RIGHT SIDE - CONTACT INFO ========== */
@@ -182,6 +212,7 @@
   display: flex;
   align-items: center;
   gap: 16px;
+  margin-bottom: 8px;
 }
 
 .contact-header-icon {
@@ -192,54 +223,74 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #ffffff;
   flex-shrink: 0;
+  color: #ffffff;
+}
+
+.contact-header-icon svg {
+  color: #ffffff;
+  stroke: #ffffff;
 }
 
 .contact-info-title {
-  font-size: 18px;
+  font-size: 19px;
   font-weight: 700;
   line-height: 1.5;
+  color: #ffffff;
+  margin: 0;
 }
 
 .contact-item {
   display: flex;
-  gap: 14px;
-  align-items: flex-start;
-  background-color: transparent;
-  padding: 14px 16px;
-  border-radius: 8px;
-  border: 1px solid rgba(255, 255, 255, 0.3);
+  gap: 16px;
+  align-items: center;
+  padding: 18px 20px;
+  background-color: rgba(255, 255, 255, 0.12);
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
 }
 
 .contact-icon {
-  width: 44px;
-  height: 44px;
-  background-color: rgba(255, 255, 255, 0.2);
-  border-radius: 6px;
+  width: 50px;
+  height: 50px;
+  background-color: rgba(255, 255, 255, 0.12);
+  border-radius: 12px;
   display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
   color: #ffffff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.contact-icon svg {
+  color: #ffffff;
+  stroke: #ffffff;
+  stroke-width: 2;
 }
 
 .contact-text {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 6px;
   flex: 1;
 }
 
 .contact-text .label {
   font-size: 12px;
-  opacity: 0.8;
-  letter-spacing: 0.3px;
+  opacity: 0.9;
+  letter-spacing: 0.2px;
+  color: #ffffff;
+  font-weight: 500;
+  text-transform: uppercase;
+  margin-bottom: 4px;
 }
 
 .contact-text .value {
-  font-size: 14px;
+  font-size: 16px;
   font-weight: 600;
+  color: #ffffff;
+  line-height: 1.5;
 }
 
 .contact-text .value a {
@@ -247,19 +298,54 @@
   text-decoration: none;
 }
 
+.contact-text .value a:hover {
+  opacity: 0.8;
+}
+
+/* =========================================================
+   SAFE OVERRIDE BLOCK (แก้ปัญหาตามรูป)
+   กันกรณีมี CSS อื่น/Bootstrap/Theme ไปทับ .contact-item/.value/.label
+   ทำให้พื้นหลังกลายเป็นขาว และตัวหนังสือขาวจนมองไม่เห็น
+   ========================================================= */
+.contact-us-section .contact-info-box .contact-item {
+  background-color: rgba(255, 255, 255, 0.12) !important;
+  border: 1px solid rgba(255, 255, 255, 0.25) !important;
+  color: #ffffff !important;
+}
+
+.contact-us-section .contact-info-box .contact-text .label,
+.contact-us-section .contact-info-box .contact-text .value,
+.contact-us-section .contact-info-box .contact-text .value a {
+  color: #ffffff !important;
+}
+
+.contact-us-section .contact-info-box .contact-icon {
+  background-color: rgba(255, 255, 255, 0.12) !important;
+  color: #ffffff !important;
+}
+
+.contact-us-section .contact-info-box .contact-icon svg {
+  color: #ffffff !important;
+  stroke: #ffffff !important;
+}
+/* ========================================================= */
+
 /* ========== SOCIAL MEDIA ========== */
 .contact-social {
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  padding-top: 20px;
+  gap: 16px;
+  padding-top: 24px;
+  margin-top: 8px;
   border-top: 1px solid rgba(255, 255, 255, 0.2);
 }
 
 .social-label {
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 600;
   letter-spacing: 0.3px;
+  color: #ffffff;
+  text-align: center;
 }
 
 .social-icons {
@@ -292,16 +378,19 @@
 
 /* ========== OTHER BRANCHES ========== */
 .other-branches {
-  padding-top: 20px;
+  padding-top: 24px;
+  margin-top: 8px;
   border-top: 1px solid rgba(255, 255, 255, 0.2);
 }
 
 .other-branches h4 {
-  font-size: 16px;
-  font-weight: 700;
-  margin-bottom: 20px;
+  font-size: 15px;
+  font-weight: 600;
+  margin-bottom: 16px;
   letter-spacing: 0.3px;
   text-align: center;
+  color: #ffffff;
+  opacity: 0.9;
 }
 
 .branch-box {
@@ -312,13 +401,14 @@
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  gap: 16px;
+  gap: 12px;
 }
 
 .branch-box h5 {
-  font-size: 18px;
-  font-weight: 700;
+  font-size: 16px;
+  font-weight: 600;
   text-align: center;
+  color: #ffffff;
 }
 
 .btn-click {
@@ -410,4 +500,30 @@
   .btn-send-message {
     width: 100%;
   }
+}
+
+/* ========== SUBMIT STATUS ========== */
+.submit-success {
+  margin-top: 16px;
+  padding: 12px 16px;
+  background: #ecfdf5;
+  color: #065f46;
+  border-radius: 6px;
+  font-size: 13px;
+  border: 1px solid #a7f3d0;
+}
+
+.submit-error {
+  margin-top: 16px;
+  padding: 12px 16px;
+  background: #fef2f2;
+  color: #991b1b;
+  border-radius: 6px;
+  font-size: 13px;
+  border: 1px solid #fecaca;
+}
+
+.btn-send-message.loading {
+  opacity: 0.6;
+  cursor: not-allowed;
 }

@@ -83,7 +83,7 @@
   color: #1e293b;
   padding: 40px;
   border-radius: 12px;
-  font-family: system-ui, "Segoe UI", sans-serif;
+  font-family: 'IBM Plex Sans Thai', 'IBM Plex Sans', system-ui, "Segoe UI", sans-serif;
 }
 
 /* HEADER */
@@ -484,6 +484,37 @@
   box-shadow: 0 4px 12px rgba(0, 67, 168, 0.2);
 }
 
+/* Week View - Pill Avatar */
+.pill-avatar {
+  width: 28px;
+  height: 28px;
+  min-width: 28px;
+  border-radius: 50%;
+  overflow: hidden;
+  background: rgba(0, 67, 168, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+}
+
+.pill-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.pill-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.week-pill {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
 .pill-time {
   color: #0043a8;
   font-size: 9px;
@@ -571,6 +602,39 @@
   background: #dbeafe;
   transform: translateX(4px);
   box-shadow: 0 2px 8px rgba(0, 67, 168, 0.15);
+}
+
+/* Day View - Event Avatar */
+.day-event-avatar {
+  width: 50px;
+  height: 50px;
+  min-width: 50px;
+  border-radius: 8px;
+  overflow: hidden;
+  background: rgba(0, 67, 168, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+}
+
+.day-event-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.day-event-content {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.event-lecturer-sm {
+  font-size: 11px;
+  opacity: 0.8;
 }
 
 .event-badge {
@@ -673,6 +737,7 @@
   font-size: 60px;
   margin: 0 auto;
   overflow: hidden;
+  position: relative;
 }
 
 .avatar-placeholder img {
@@ -680,6 +745,19 @@
   height: 100%;
   object-fit: cover;
   border-radius: 10px;
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 2;
+}
+
+.avatar-placeholder span {
+  z-index: 1;
+}
+
+/* Hide emoji when image is present */
+.avatar-placeholder img + span {
+  display: none !important;
 }
 
 .sidebar-content {

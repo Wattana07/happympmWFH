@@ -1,0 +1,266 @@
+/* =====================================================
+   GLOBAL RESET (SAFE)
+===================================================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  height: auto !important;
+  min-height: 100% !important;
+  overflow-x: hidden;
+  overflow-y: auto !important;
+}
+
+body {
+  font-family: "IBM Plex Sans Thai", serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#root {
+  min-height: 100vh;
+  height: auto !important;
+}
+
+/* =====================================================
+   TRAVEL REWARDS WRAPPER
+===================================================== */
+.TravelRewards {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* =====================================================
+   MAIN CONTENT
+===================================================== */
+.TravelRewards main#main {
+  position: relative !important;
+  z-index: 1 !important;
+  display: block !important;
+  width: 100% !important;
+  flex: 1 0 auto;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+/* กัน footer ทับ - เพิ่ม padding-bottom ให้ main content */
+.TravelRewards main#main {
+  padding-bottom: 0 !important;
+  margin-bottom: 0 !important;
+}
+
+/* เพิ่ม padding-bottom ให้ section สุดท้าย */
+.TravelRewards main#main section:last-child {
+  padding-bottom: 80px !important;
+  margin-bottom: 0 !important;
+}
+
+/* section spacing */
+.TravelRewards main#main section {
+  padding: 80px 0 !important;
+}
+
+/* container padding */
+.TravelRewards main#main .container {
+  padding-left: 20px !important;
+  padding-right: 20px !important;
+}
+
+@media (min-width: 768px) {
+  .TravelRewards main#main .container {
+    padding-left: 40px !important;
+    padding-right: 40px !important;
+  }
+}
+
+@media (min-width: 1200px) {
+  .TravelRewards main#main .container {
+    padding-left: 60px !important;
+    padding-right: 60px !important;
+  }
+}
+
+/* rows */
+.TravelRewards main#main .row {
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+}
+
+.TravelRewards main#main .row > * {
+  padding-left: 15px;
+  padding-right: 15px;
+}
+
+/* cards */
+.TravelRewards main#main .card-item {
+  margin-bottom: 24px;
+}
+
+/* =====================================================
+   AOS / ANIMATION OVERRIDE
+===================================================== */
+[data-aos] {
+  opacity: 1 !important;
+  visibility: visible !important;
+  transform: none !important;
+}
+
+.aos-init[data-aos] {
+  opacity: 1 !important;
+}
+
+/* =====================================================
+   FOOTER — SIMPLE STYLING
+===================================================== */
+.TravelRewards #footer {
+  background: linear-gradient(135deg, #1a1d23 0%, #2e3135 100%) !important;
+  padding: 40px 0 !important;
+  color: #fff;
+  border-top: 3px solid var(--color-primary);
+  position: static !important;
+  margin-top: 0 !important;
+}
+
+.TravelRewards #footer:before {
+  display: none !important;
+}
+
+/* footer inner */
+.TravelRewards #footer .footer-legal {
+  position: relative !important;
+  z-index: 1;
+}
+
+.TravelRewards #footer .footer-legal .container {
+  padding-left: 20px !important;
+  padding-right: 20px !important;
+}
+
+/* copyright */
+.TravelRewards #footer .copyright {
+  font-size: 14px;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.9);
+  margin: 0;
+  padding: 0;
+  border: none;
+}
+
+.TravelRewards #footer .copyright strong,
+.TravelRewards #footer .copyright span {
+  color: var(--color-primary);
+  font-weight: 600;
+}
+
+/* =====================================================
+   ENSURE FOOTER IS LAST AND NOT OVERLAPPING
+===================================================== */
+.TravelRewards {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.TravelRewards > main#main {
+  flex: 1 0 auto;
+  position: relative;
+  z-index: 1;
+}
+
+.TravelRewards > #footer {
+  flex: 0 0 auto;
+  position: relative;
+  z-index: 0;
+  margin-top: 0 !important;
+  order: 999;
+}
+
+/* =====================================================
+   BOOTSTRAP / THEME FIXES
+===================================================== */
+.fixed-bottom,
+.sticky-bottom,
+.footer-fixed {
+  position: static !important;
+}
+
+/* =====================================================
+   BACK BUTTON
+===================================================== */
+.TravelRewards .back-button {
+  position: fixed;
+  top: 20px;
+  left: 20px;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  background: #fff;
+  border: 2px solid #ffd700;
+  border-radius: 8px;
+  color: #ffd700;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  font-family: "IBM Plex Sans Thai", serif;
+  text-decoration: none;
+  outline: none;
+}
+
+.TravelRewards .back-button:hover {
+  background: #ffd700;
+  border-color: #ffd700;
+  color: #fff;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+}
+
+.TravelRewards .back-button:active {
+  transform: translateY(0);
+  background: #ffc700;
+  border-color: #ffc700;
+  color: #fff;
+}
+
+.TravelRewards .back-button:focus {
+  outline: 2px solid #ffd700;
+  outline-offset: 2px;
+}
+
+.TravelRewards .back-button i {
+  font-size: 18px;
+}
+
+.TravelRewards .back-button span {
+  display: inline-block;
+}
+
+@media (max-width: 768px) {
+  .TravelRewards .back-button {
+    top: 15px;
+    left: 15px;
+    padding: 8px 12px;
+    font-size: 12px;
+  }
+  
+  .TravelRewards .back-button span {
+    display: none;
+  }
+  
+  .TravelRewards .back-button i {
+    font-size: 20px;
+  }
+}

@@ -1,10 +1,9 @@
-import React from "react";
-import NavBar from "../../components/NavBar/NavBar";
+import React, { useMemo } from "react";
 import Footer from "../../components/Footer/Footer";
 import "./joinOurBusinessDetail.css";
 
 const JoinOurBusinessDetail = ({ businessId, language, t, setCurrentPage, setLanguage }) => {
-  const businessData = [
+  const businessData = useMemo(() => [
     {
       id: 1,
       title: t.joinBusiness?.card1?.title || "Start Your Business with Happy MPM",
@@ -109,14 +108,13 @@ const JoinOurBusinessDetail = ({ businessId, language, t, setCurrentPage, setLan
       requirements: ["Business registration", "Bulk order commitment", "Contract agreement"],
       benefits: ["Custom bulk pricing", "Dedicated account manager", "Priority shipping", "Flexible payment terms"]
     }
-  ];
+  ], [t.joinBusiness, language]); // Add language dependency
 
   const business = businessData.find(item => item.id === businessId);
 
   if (!business) {
     return (
       <div className="join-business-detail-page">
-        <NavBar language={language} t={t} setCurrentPage={setCurrentPage} setLanguage={setLanguage} />
         <div className="container">
           <p className="no-found">Business opportunity not found</p>
         </div>
@@ -127,8 +125,6 @@ const JoinOurBusinessDetail = ({ businessId, language, t, setCurrentPage, setLan
 
   return (
     <div className="join-business-detail-page" data-business-id={businessId}>
-      <NavBar language={language} t={t} setCurrentPage={setCurrentPage} setLanguage={setLanguage} />
-
       <div className="join-business-detail-hero">
         <div className="join-business-detail-hero-content">
           <h1 className="join-business-detail-title">{business.title}</h1>
@@ -148,12 +144,12 @@ const JoinOurBusinessDetail = ({ businessId, language, t, setCurrentPage, setLan
             {/* Content Section */}
             <div className="join-business-detail-content">
               <div className="detail-card">
-                <h2 className="detail-heading">{language === "th" ? "เกี่ยวกับ" : "About"}</h2>
+                <h2 className="detail-heading">{t?.common?.about || "เกี่ยวกับ"}</h2>
                 <p className="detail-text">{business.details}</p>
               </div>
 
               <div className="detail-card">
-                <h2 className="detail-heading">{language === "th" ? "สิทธิประโยชน์" : "Benefits"}</h2>
+                <h2 className="detail-heading">{t?.common?.benefits || "สิทธิประโยชน์"}</h2>
                 <ul className="detail-list">
                   {business.benefits.map((benefit, idx) => (
                     <li key={idx} className="detail-list-item">
@@ -165,7 +161,7 @@ const JoinOurBusinessDetail = ({ businessId, language, t, setCurrentPage, setLan
               </div>
 
               <div className="detail-card">
-                <h2 className="detail-heading">{language === "th" ? "ข้อกำหนด" : "Requirements"}</h2>
+                <h2 className="detail-heading">{t?.common?.requirements || "ข้อกำหนด"}</h2>
                 <ul className="detail-list">
                   {business.requirements.map((req, idx) => (
                     <li key={idx} className="detail-list-item">
@@ -177,7 +173,7 @@ const JoinOurBusinessDetail = ({ businessId, language, t, setCurrentPage, setLan
               </div>
 
               <div className="detail-card highlights-card">
-                <h2 className="detail-heading">{language === "th" ? "ไฮไลท์" : "Highlights"}</h2>
+                <h2 className="detail-heading">{t?.common?.highlights || "ไฮไลท์"}</h2>
                 <div className="highlights-grid">
                   {business.highlights.map((highlight, idx) => (
                     <div key={idx} className="highlight-item">
@@ -190,10 +186,10 @@ const JoinOurBusinessDetail = ({ businessId, language, t, setCurrentPage, setLan
 
               <div className="detail-cta">
                 <button className="detail-cta-btn">
-                  {language === "th" ? "สนใจเข้าร่วม" : "Get Started"}
+                  {t?.common?.getStarted || "สนใจเข้าร่วม"}
                 </button>
                 <p className="detail-cta-text">
-                  {language === "th" ? "ติดต่อทีมงานของเราสำหรับข้อมูลเพิ่มเติม" : "Contact our team for more information"}
+                  {t?.common?.contactTeam || "ติดต่อทีมงานของเราสำหรับข้อมูลเพิ่มเติม"}
                 </p>
               </div>
             </div>

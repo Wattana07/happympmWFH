@@ -1,0 +1,499 @@
+/**
+ * Travel Rewards Editor - White & Blue Theme
+ */
+
+.travel-rewards-editor {
+  padding: 16px;
+}
+
+/* Cards Grid */
+.tr-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.tr-card-item {
+  position: relative;
+  background: #fff;
+  border-radius: 10px;
+  padding: 8px;
+  cursor: pointer;
+  transition: all 0.2s;
+  border: 2px solid #d0dae8;
+}
+
+.tr-card-item:hover {
+  border-color: #1a4b8c;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(26, 75, 140, 0.15);
+}
+
+.tr-card-item.selected {
+  border-color: #1a4b8c;
+  background: #e8f0f8;
+}
+
+.tr-card-item.hidden-card {
+  opacity: 0.5;
+}
+
+.tr-card-image {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16/9;
+  border-radius: 6px;
+  overflow: hidden;
+  background: #f5f8fc;
+  margin-bottom: 8px;
+}
+
+.tr-card-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: all 0.3s;
+}
+
+.tr-card-image .edit-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(26, 75, 140, 0.9);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 14px;
+  font-weight: 600;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.tr-card-item:hover .tr-card-image .edit-overlay {
+  opacity: 1;
+}
+
+.tr-card-item:hover .tr-card-image img {
+  filter: blur(2px);
+}
+
+.tr-card-image .hidden-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fbbf24;
+  font-weight: 600;
+  font-size: 12px;
+  z-index: 5;
+}
+
+.tr-card-title {
+  font-size: 11px;
+  color: #1a4b8c;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  padding: 4px 8px;
+}
+
+.tr-card-index {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  background: #1a4b8c;
+  color: white;
+  font-size: 10px;
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+/* Add Card Button */
+.tr-card-item.add-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 120px;
+  border: 2px dashed #a8c4e8;
+  background: transparent;
+  color: #7a9bc7;
+  gap: 8px;
+}
+
+.tr-card-item.add-card:hover {
+  border-color: #1a4b8c;
+  color: #1a4b8c;
+  background: #e8f0f8;
+}
+
+.tr-card-item.add-card span {
+  font-size: 12px;
+}
+
+/* Popup Modal Overlay */
+.tr-popup-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(26, 75, 140, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 20px;
+  animation: trFadeIn 0.2s ease;
+}
+
+@keyframes trFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Popup Modal */
+.tr-popup-modal {
+  background: #fff;
+  border-radius: 12px;
+  width: 100%;
+  max-width: 900px;
+  max-height: 90vh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  animation: trSlideUp 0.3s ease;
+  box-shadow: 0 20px 60px rgba(26, 75, 140, 0.3);
+}
+
+@keyframes trSlideUp {
+  from { 
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to { 
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Popup Header */
+.tr-popup-modal .popup-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 24px;
+  background: #1a4b8c;
+  border-bottom: 1px solid #d0dae8;
+}
+
+.tr-popup-modal .popup-header h3 {
+  margin: 0;
+  font-size: 18px;
+  color: white;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.tr-popup-modal .btn-close-popup {
+  background: rgba(255,255,255,0.2);
+  border: none;
+  color: white;
+  cursor: pointer;
+  padding: 8px;
+  border-radius: 6px;
+  transition: all 0.2s;
+}
+
+.tr-popup-modal .btn-close-popup:hover {
+  background: rgba(255,255,255,0.3);
+}
+
+/* Popup Body */
+.tr-popup-modal .popup-body {
+  display: flex;
+  gap: 24px;
+  padding: 24px;
+  overflow-y: auto;
+  flex: 1;
+  background: #f5f8fc;
+}
+
+/* Left Side - Image */
+.tr-popup-modal .popup-left {
+  width: 280px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.tr-popup-modal .popup-image-preview {
+  width: 100%;
+  aspect-ratio: 16/9;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid #d0dae8;
+}
+
+.tr-popup-modal .popup-image-preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.tr-popup-modal .popup-image-preview .uploading {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  color: #1a4b8c;
+}
+
+.tr-popup-modal .btn-upload-image {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 16px;
+  background: #1a4b8c;
+  border: none;
+  border-radius: 6px;
+  color: white;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.tr-popup-modal .btn-upload-image:hover {
+  background: #15407a;
+}
+
+/* Right Side - Fields */
+.tr-popup-modal .popup-right {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.tr-popup-modal .fields-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.tr-popup-modal .field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.tr-popup-modal .field-group.full-width {
+  grid-column: 1 / -1;
+}
+
+.tr-popup-modal .field-group label {
+  font-size: 12px;
+  color: #1a4b8c;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-weight: 500;
+}
+
+.tr-popup-modal .field-group input,
+.tr-popup-modal .field-group textarea {
+  padding: 10px 14px;
+  background: #fff;
+  border: 1px solid #d0dae8;
+  border-radius: 6px;
+  color: #1a4b8c;
+  font-size: 14px;
+  transition: all 0.2s;
+}
+
+.tr-popup-modal .field-group input:focus,
+.tr-popup-modal .field-group textarea:focus {
+  outline: none;
+  border-color: #1a4b8c;
+  box-shadow: 0 0 0 3px rgba(26, 75, 140, 0.1);
+}
+
+.tr-popup-modal .field-group textarea {
+  resize: vertical;
+  min-height: 80px;
+}
+
+/* Popup Footer */
+.tr-popup-modal .popup-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 24px;
+  background: #fff;
+  border-top: 1px solid #d0dae8;
+}
+
+.tr-popup-modal .footer-left,
+.tr-popup-modal .footer-right {
+  display: flex;
+  gap: 8px;
+}
+
+.tr-popup-modal .btn-action {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 16px;
+  background: #e8f0f8;
+  border: 1px solid #d0dae8;
+  border-radius: 6px;
+  color: #1a4b8c;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.tr-popup-modal .btn-action:hover:not(:disabled) {
+  background: #d0dae8;
+}
+
+.tr-popup-modal .btn-action:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.tr-popup-modal .btn-action.active {
+  background: #1a4b8c;
+  color: white;
+  border-color: #1a4b8c;
+}
+
+.tr-popup-modal .btn-action.danger {
+  background: #fef2f2;
+  border-color: #fecaca;
+  color: #c00;
+}
+
+.tr-popup-modal .btn-action.danger:hover {
+  background: #fee2e2;
+}
+
+.tr-popup-modal .btn-done {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 24px;
+  background: #22c55e;
+  border: none;
+  border-radius: 6px;
+  color: white;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.tr-popup-modal .btn-done:hover {
+  background: #16a34a;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .tr-popup-modal .popup-body {
+    flex-direction: column;
+  }
+
+  .tr-popup-modal .popup-left {
+    width: 100%;
+  }
+
+  .tr-popup-modal .fields-row {
+    grid-template-columns: 1fr;
+  }
+
+  .tr-popup-modal .popup-footer {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .tr-popup-modal .footer-left,
+  .tr-popup-modal .footer-right {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+/* Instructions */
+.travel-rewards-editor .instructions {
+  text-align: center;
+  padding: 24px;
+  color: #7a9bc7;
+}
+
+.travel-rewards-editor .instructions p {
+  margin: 4px 0;
+  font-size: 13px;
+}
+
+/* Spinning animation */
+@keyframes trSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.travel-rewards-editor .spinning {
+  animation: trSpin 1s linear infinite;
+}
+
+/* Language Fields Group - 5 Languages Support */
+.language-fields-group {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 12px;
+  margin-bottom: 12px;
+}
+
+.language-fields-group h4 {
+  font-size: 13px;
+  font-weight: 600;
+  color: #1a4b8c;
+  margin: 0 0 10px 0;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.language-fields-group .field-group {
+  margin-bottom: 8px;
+}
+
+.language-fields-group .field-group:last-child {
+  margin-bottom: 0;
+}
+
+.language-fields-group .field-group label {
+  font-size: 11px;
+  color: #64748b;
+  min-width: 120px;
+}
+
+.language-fields-group .field-group input,
+.language-fields-group .field-group textarea {
+  padding: 8px 10px;
+  font-size: 13px;
+}
+
+.language-fields-group .field-group input[dir="rtl"],
+.language-fields-group .field-group textarea[dir="rtl"] {
+  text-align: right;
+}
+

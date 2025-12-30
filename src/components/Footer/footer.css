@@ -1,230 +1,213 @@
-/* ========== FOOTER ========== */
-.footer {
-  background-color: #0043a8;
-  color: #ffffff;
-  padding: 60px 0 0;
+/* ===== FULL BLEED TECHNIQUE (กัน parent มี padding) ===== */
+.footer-full{
+  position: relative;
+  left: 50%;
+  right: 50%;
+  width: 100vw;
+  margin-left: -50vw;
+  margin-right: -50vw;
+  background: #0043a8;
+  color: #fff;
 }
 
-.footer-content {
+/* โซน content ด้านบน */
+.footer-full__inner{
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 60px 24px 40px;
+}
+
+.footer-full__grid{
   display: grid;
   grid-template-columns: 2fr 1fr 1fr 1.5fr 1fr;
   gap: 40px;
-  padding: 40px 0;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  border-bottom: 1px solid rgba(255,255,255,0.12);
+  padding-bottom: 40px;
 }
 
-.footer-section {
+.footer-full__section{
   display: flex;
   flex-direction: column;
   gap: 12px;
+  text-align: left;
 }
 
-/* ========== COMPANY INFO ========== */
-.footer-company {
-  grid-column: 1 / 2;
-}
-
-.footer-logo {
-  font-size: 20px;
+/* ===== COMPANY ===== */
+.footer-full__logo{
+  font-size: 24px;
   font-weight: 700;
   letter-spacing: 1px;
   margin-bottom: 8px;
 }
 
-.footer-company-name {
-  font-size: 12px;
-  font-weight: 600;
-  opacity: 0.9;
-}
-
-.footer-address {
-  font-size: 12px;
-  line-height: 1.6;
-  opacity: 0.8;
-  margin-top: 8px;
-}
-
-/* ========== FOOTER LINKS ========== */
-.footer-title {
+.footer-full__company-name{
   font-size: 14px;
+  font-weight: 600;
+  opacity: 0.92;
+  margin-bottom: 8px;
+}
+
+.footer-full__address{
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.7;
+  opacity: 0.86;
+}
+
+/* ===== LINKS ===== */
+.footer-full__title{
+  font-size: 15px;
   font-weight: 700;
-  margin-bottom: 12px;
+  margin: 0 0 16px;
   letter-spacing: 0.3px;
 }
 
-.footer-links {
+.footer-full__links{
   list-style: none;
+  padding: 0;
+  margin: 0;
   display: flex;
   flex-direction: column;
-  gap: 10px;
-}
-
-.footer-links a {
-  font-size: 12px;
-  color: rgba(255, 255, 255, 0.8);
-  text-decoration: none;
-  transition: all 0.3s ease;
-  letter-spacing: 0.2px;
-}
-
-.footer-links a:hover {
-  color: #ffffff;
-  padding-left: 4px;
-}
-
-/* ========== SOCIAL MEDIA ========== */
-.footer-social {
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-start;
-  gap: 16px;
-}
-
-.social-icons-footer {
-  display: flex;
   gap: 12px;
-  flex-wrap: wrap;
 }
 
-.social-icon-footer {
-  width: 44px;
-  height: 44px;
-  background-color: rgba(255, 255, 255, 0.1);
-  border-radius: 6px;
+.footer-full__links a{
+  font-size: 13px;
+  color: rgba(255,255,255,0.86);
+  text-decoration: none;
+  transition: 0.25s ease;
+}
+
+.footer-full__links a:hover{
+  color: #fff;
+}
+
+/* ===== SOCIAL ===== */
+.footer-full__social{
+  justify-self: end;
+  align-items: flex-end;
+  text-align: right;
+}
+
+.footer-full__social-grid{
+  display: grid;
+  grid-template-columns: repeat(2, 50px);
+  gap: 12px;
+  width: fit-content;
+}
+
+.footer-full__social-icon{
+  width: 50px;
+  height: 50px;
+  border-radius: 10px;
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #ffffff;
+  color: #fff;
   text-decoration: none;
-  transition: all 0.3s ease;
-  border: 2px solid transparent;
+  background: rgba(255,255,255,0.10);
+  border: 1px solid rgba(255,255,255,0.18);
+  transition: 0.25s ease;
 }
 
-.social-icon-footer:hover {
-  background-color: rgba(255, 255, 255, 0.2);
-  border-color: #ffffff;
-  transform: translateY(-3px);
+.footer-full__social-icon:hover{
+  background: rgba(255,255,255,0.18);
+  border-color: rgba(255,255,255,0.35);
+  transform: translateY(-2px);
 }
 
-/* ========== FOOTER BOTTOM ========== */
-.footer-bottom {
-  background-color: rgba(0, 0, 0, 0.2);
-  padding: 20px 0;
+/* ===== BOTTOM FULL BLEED ===== */
+.footer-full__bottom{
+  width: 100vw;
+  background: rgba(0,0,0,0.22);
+  padding: 18px 0;
 }
 
-.footer-copyright {
-  font-size: 12px;
-  color: rgba(255, 255, 255, 0.7);
+.footer-full__bottom-inner{
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.footer-full__copyright{
+  margin: 0;
   text-align: center;
-  letter-spacing: 0.2px;
+  font-size: 12px;
+  color: rgba(255,255,255,0.72);
 }
 
-/* ========== RESPONSIVE ========== */
-@media (max-width: 1200px) {
-  .footer-content {
+/* ===== RESPONSIVE ===== */
+@media (max-width: 1200px){
+  .footer-full__grid{
     grid-template-columns: 2fr 1fr 1fr 1fr;
     gap: 30px;
   }
-
-  .footer-company {
-    grid-column: 1 / 2;
-  }
-
-  .footer-social {
+  .footer-full__social{
     grid-column: 2 / 5;
+    justify-self: start;
+    align-items: flex-start;
+    text-align: left;
   }
 }
 
-@media (max-width: 1024px) {
-  .footer-content {
+@media (max-width: 1024px){
+  .footer-full__inner{
+    padding: 48px 20px 32px;
+  }
+  .footer-full__bottom-inner{
+    padding: 0 20px;
+  }
+  .footer-full__grid{
     grid-template-columns: 1fr 1fr 1fr;
-    gap: 30px;
-    padding: 30px 0;
+    gap: 28px;
   }
-
-  .footer-company {
+  .footer-full__company{
     grid-column: 1 / -1;
   }
-
-  .footer-social {
+  .footer-full__social{
     grid-column: 1 / -1;
   }
 }
 
-@media (max-width: 768px) {
-  .footer-content {
-    grid-template-columns: 1fr 1fr;
-    gap: 24px;
-    padding: 24px 0;
+@media (max-width: 768px){
+  .footer-full__inner{
+    padding: 40px 16px 28px;
   }
-
-  .footer-company {
+  .footer-full__bottom-inner{
+    padding: 0 16px;
+  }
+  .footer-full__grid{
+    grid-template-columns: 1fr 1fr;
+    gap: 22px;
+    padding-bottom: 28px;
+  }
+  .footer-full__company{
     grid-column: 1 / -1;
   }
-
-  .footer-title {
+  .footer-full__title{
     font-size: 13px;
     margin-bottom: 10px;
   }
-
-  .footer-links {
+  .footer-full__links{
     gap: 8px;
   }
-
-  .footer-links a {
+  .footer-full__links a{
     font-size: 11px;
-  }
-
-  .footer-social {
-    grid-column: 1 / -1;
-  }
-
-  .footer {
-    padding: 40px 0 0;
   }
 }
 
-@media (max-width: 480px) {
-  .footer-content {
+@media (max-width: 480px){
+  .footer-full__grid{
     grid-template-columns: 1fr;
-    gap: 20px;
-    padding: 20px 0;
+    gap: 18px;
   }
-
-  .footer-company {
-    grid-column: 1;
-  }
-
-  .footer-logo {
+  .footer-full__logo{
     font-size: 18px;
   }
-
-  .footer-title {
-    font-size: 12px;
-    margin-bottom: 8px;
-  }
-
-  .footer-links {
-    gap: 6px;
-  }
-
-  .footer-links a {
-    font-size: 10px;
-  }
-
-  .social-icons-footer {
-    justify-content: center;
-  }
-
-  .footer {
-    padding: 30px 0 0;
-  }
-
-  .footer-bottom {
-    padding: 16px 0;
-  }
-
-  .footer-copyright {
-    font-size: 11px;
+  .footer-full__social{
+    justify-self: center;
+    align-items: center;
+    text-align: center;
   }
 }

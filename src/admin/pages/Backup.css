@@ -1,0 +1,385 @@
+/**
+ * Backup/Export Styles
+ * Happy MPM CMS
+ */
+
+.backup-page {
+  padding: 24px;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+/* Page Header */
+.backup-page .page-header {
+  margin-bottom: 24px;
+}
+
+.backup-page .page-title {
+  font-size: 28px;
+  font-weight: 700;
+  color: #1e293b;
+  margin: 0;
+}
+
+.backup-page .page-subtitle {
+  color: #64748b;
+  margin: 4px 0 0;
+}
+
+/* Backup Info */
+.backup-info {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 24px;
+  border: 1px solid #bfdbfe;
+}
+
+.backup-info .info-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #3b82f6;
+}
+
+.backup-info .info-content {
+  flex: 1;
+}
+
+.backup-info .info-label {
+  display: block;
+  font-size: 13px;
+  color: #64748b;
+}
+
+.backup-info .info-value {
+  display: block;
+  font-size: 16px;
+  font-weight: 600;
+  color: #1e293b;
+}
+
+/* Backup Sections */
+.backup-section {
+  background: white;
+  border-radius: 12px;
+  padding: 24px;
+  margin-bottom: 24px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  border: 1px solid #e2e8f0;
+}
+
+.backup-section.import-section {
+  background: linear-gradient(135deg, #fefce8 0%, #fef9c3 100%);
+  border-color: #fde047;
+}
+
+.section-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.section-header svg {
+  color: #3b82f6;
+  flex-shrink: 0;
+  margin-top: 4px;
+}
+
+.import-section .section-header svg {
+  color: #ca8a04;
+}
+
+.section-header h2 {
+  margin: 0;
+  font-size: 18px;
+  color: #1e293b;
+}
+
+.section-header p {
+  margin: 4px 0 0;
+  font-size: 14px;
+  color: #64748b;
+}
+
+/* Table Selection */
+.table-selection {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.table-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px;
+  background: #f8fafc;
+  border: 2px solid #e2e8f0;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.table-card:hover {
+  border-color: #3b82f6;
+  background: #eff6ff;
+}
+
+.table-card.selected {
+  border-color: #3b82f6;
+  background: #eff6ff;
+}
+
+.table-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 10px;
+  background: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #64748b;
+}
+
+.table-card.selected .table-icon {
+  background: #3b82f6;
+  color: white;
+}
+
+.table-info {
+  flex: 1;
+}
+
+.table-info h4 {
+  margin: 0;
+  font-size: 14px;
+  color: #1e293b;
+}
+
+.table-info p {
+  margin: 4px 0 0;
+  font-size: 12px;
+  color: #64748b;
+}
+
+.table-checkbox {
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  border: 2px solid #e2e8f0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+}
+
+.table-card.selected .table-checkbox {
+  background: #3b82f6;
+  border-color: #3b82f6;
+}
+
+/* Section Actions */
+.section-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Import Zone */
+.import-zone {
+  margin-bottom: 20px;
+}
+
+.import-zone input[type="file"] {
+  display: none;
+}
+
+.import-label {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 40px;
+  background: white;
+  border: 2px dashed #cbd5e1;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.2s;
+  text-align: center;
+}
+
+.import-label:hover {
+  border-color: #3b82f6;
+  background: #eff6ff;
+}
+
+.import-label.disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.import-label svg {
+  color: #94a3b8;
+}
+
+.import-label span {
+  font-size: 14px;
+  color: #1e293b;
+}
+
+.import-label small {
+  font-size: 12px;
+  color: #94a3b8;
+}
+
+.import-progress {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 16px;
+  color: #64748b;
+}
+
+.import-warning {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 16px;
+  background: #fef2f2;
+  border-radius: 10px;
+  margin-top: 16px;
+}
+
+.import-warning svg {
+  color: #dc2626;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.import-warning div {
+  font-size: 13px;
+  color: #7f1d1d;
+}
+
+/* Status Messages */
+.status-message {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 16px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.status-message.success {
+  background: #d1fae5;
+  color: #065f46;
+}
+
+.status-message.error {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+/* Buttons */
+.backup-page .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 20px;
+  border-radius: 10px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  border: none;
+  font-size: 14px;
+}
+
+.backup-page .btn-lg {
+  padding: 14px 28px;
+  font-size: 15px;
+}
+
+.backup-page .btn-primary {
+  background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+  color: white;
+}
+
+.backup-page .btn-primary:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+}
+
+.backup-page .btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Tips */
+.backup-tips {
+  background: #f8fafc;
+  border-radius: 12px;
+  padding: 20px;
+  border: 1px solid #e2e8f0;
+}
+
+.backup-tips h3 {
+  margin: 0 0 12px;
+  font-size: 16px;
+  color: #1e293b;
+}
+
+.backup-tips ul {
+  margin: 0;
+  padding-left: 20px;
+}
+
+.backup-tips li {
+  font-size: 14px;
+  color: #64748b;
+  margin-bottom: 8px;
+}
+
+.backup-tips li:last-child {
+  margin-bottom: 0;
+}
+
+/* Loading */
+.spinning {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .backup-page {
+    padding: 16px;
+  }
+
+  .backup-info {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .table-selection {
+    grid-template-columns: 1fr;
+  }
+}
+

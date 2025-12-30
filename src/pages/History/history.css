@@ -1,0 +1,276 @@
+/* History Page - Match About Page Style */
+
+.history-page {
+  min-height: 100vh;
+  background-color: #ffffff;
+}
+
+/* Hero Section */
+.history-hero {
+  position: relative;
+  height: 400px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.history-hero-background {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+.history-hero-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(0.4);
+}
+
+.history-hero-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  color: #ffffff;
+  padding: 0 20px;
+}
+
+.history-hero-title {
+  font-size: 42px;
+  font-weight: 700;
+  margin: 0 0 16px 0;
+}
+
+.history-hero-subtitle {
+  font-size: 18px;
+  margin: 0;
+  opacity: 0.9;
+}
+
+/* Section Styles */
+.history-section {
+  padding: 80px 20px;
+}
+
+.history-section-alt {
+  background-color: #f8f9fa;
+}
+
+.history-section-inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: center;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.history-section-inner.reverse {
+  direction: rtl;
+}
+
+.history-section-inner.reverse > * {
+  direction: ltr;
+}
+
+.history-section-title {
+  font-size: 32px;
+  font-weight: 700;
+  color: #003da5;
+  margin: 0 0 16px 0;
+}
+
+.history-section-subtitle {
+  font-size: 24px;
+  font-weight: 600;
+  color: #333;
+  margin: 0 0 8px 0;
+}
+
+.history-section-date {
+  font-size: 16px;
+  color: #003da5;
+  font-weight: 600;
+  margin: 0 0 20px 0;
+}
+
+.history-section-label {
+  font-size: 14px;
+  color: #666;
+  margin: 0 0 20px 0;
+}
+
+.history-section-text {
+  font-size: 16px;
+  color: #555;
+  line-height: 1.8;
+  margin: 0 0 16px 0;
+}
+
+.history-section-image {
+  width: 100%;
+  height: 350px;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+.history-quote {
+  font-size: 18px;
+  font-style: italic;
+  color: #003da5;
+  border-left: 4px solid #003da5;
+  padding-left: 20px;
+  margin: 24px 0 0 0;
+}
+
+/* Center Title */
+.history-center-title {
+  font-size: 32px;
+  font-weight: 700;
+  color: #333;
+  text-align: center;
+  margin: 0 0 16px 0;
+}
+
+.history-center-subtitle {
+  font-size: 16px;
+  color: #666;
+  text-align: center;
+  margin: 0 0 40px 0;
+}
+
+/* Stats Grid */
+.history-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 30px;
+  max-width: 1000px;
+  margin: 40px auto 0;
+}
+
+.history-stat-card {
+  background: #f8f9fa;
+  padding: 30px 20px;
+  border-radius: 12px;
+  text-align: center;
+}
+
+.history-stat-number {
+  display: block;
+  font-size: 42px;
+  font-weight: 700;
+  color: #003da5;
+  margin-bottom: 8px;
+}
+
+.history-stat-label {
+  font-size: 14px;
+  color: #666;
+}
+
+/* Successors Grid */
+.history-successors-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 40px;
+  max-width: 600px;
+  margin: 0 auto 40px;
+}
+
+.history-successor-card {
+  text-align: center;
+}
+
+.history-successor-image {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  overflow: hidden;
+  margin: 0 auto 20px;
+  border: 3px solid #003da5;
+}
+
+.history-successor-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.history-successor-card h3 {
+  font-size: 18px;
+  font-weight: 600;
+  color: #333;
+  margin: 0 0 8px 0;
+}
+
+.history-successor-card p {
+  font-size: 14px;
+  color: #666;
+  margin: 0;
+}
+
+.history-succession-text {
+  font-size: 16px;
+  color: #555;
+  line-height: 1.8;
+  text-align: center;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+/* Responsive */
+@media (max-width: 992px) {
+  .history-section-inner {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+  
+  .history-section-inner.reverse {
+    direction: ltr;
+  }
+  
+  .history-stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .history-hero {
+    height: 300px;
+  }
+  
+  .history-hero-title {
+    font-size: 32px;
+  }
+  
+  .history-section {
+    padding: 50px 16px;
+  }
+  
+  .history-section-title,
+  .history-center-title {
+    font-size: 26px;
+  }
+  
+  .history-section-image {
+    height: 250px;
+  }
+  
+  .history-stats-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+  
+  .history-stat-number {
+    font-size: 32px;
+  }
+  
+  .history-successors-grid {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+}

@@ -1,0 +1,12 @@
+/**
+ * Products Section Styles
+ * ใช้สไตล์จาก App.css (ไม่ต้องเพิ่มอะไรเพิ่มเติม)
+ * CSS อยู่ใน App.css แล้ว
+ */
+
+.products-loading {
+  text-align: center;
+  padding: 40px;
+  color: #64748b;
+}
+

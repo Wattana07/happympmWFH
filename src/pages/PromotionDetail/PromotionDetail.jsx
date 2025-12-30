@@ -1,10 +1,11 @@
-import React from "react";
-import NavBar from "../../components/NavBar/NavBar";
+import React, { useMemo } from "react";
+import { useNavigate } from "react-router-dom";
 import Footer from "../../components/Footer/Footer";
 import "./promotionDetail.css";
 
 const PromotionDetail = ({ promotionId, language, t, setCurrentPage, setLanguage }) => {
-  const promotionsData = [
+  const navigate = useNavigate();
+  const promotionsData = useMemo(() => [
     {
       id: 1,
       title: t.promotions?.starterPackage?.title || "Starter Package",
@@ -59,7 +60,7 @@ const PromotionDetail = ({ promotionId, language, t, setCurrentPage, setLanguage
       audience: t.promotions?.specialDiscount?.audience || "For New Applicants",
       description: t.promotions?.specialDiscount?.description || "Get a special 30% discount on selected products exclusively for new applicants on their first purchase.",
       duration: t.promotions?.specialDiscount?.duration || "1 Jan 2025 - 28 Feb 2025",
-      image: "/promotions/special-discount.jpg",
+      image: "/promotions/starter-package.jpg",
       details: "Welcome to our family! Enjoy massive 30% discount on selected premium products during your first purchase. Limited time offer for new members only.",
       includes: ["30% discount on selected items", "Free shipping", "Extended return period", "Complimentary gift with purchase", "Loyalty points doubled"],
       terms: ["First purchase only", "Minimum purchase amount", "Valid on selected products only", "Cannot combine with other offers"],
@@ -71,22 +72,21 @@ const PromotionDetail = ({ promotionId, language, t, setCurrentPage, setLanguage
       audience: t.promotions?.referralProgram?.audience || "For New Members",
       description: t.promotions?.referralProgram?.description || "Invite friends, family, and acquaintances to join Happy MPM and earn rewards based on successful referrals.",
       duration: t.promotions?.referralProgram?.duration || "Throughout 2025",
-      image: "/promotions/referral-program.jpg",
+      image: "/promotions/welcome-bonus.jpg",
       details: "Share the opportunity and earn rewards! For every successful referral, you'll receive bonus points, commissions, and exclusive rewards. Unlimited earning potential!",
       includes: ["₹500 per successful referral", "Bonus points (500 points)", "Lifetime commission percentage", "Referral tracking dashboard", "Exclusive referrer badge"],
       terms: ["Referred person must be active", "Valid ID required for both parties", "No limit on referrals", "Commission credited monthly"],
       value: ["Up to ₹500 per referral", "Lifetime earnings potential", "Unlimited referral opportunity"]
     }
-  ];
+  ], [t.promotions, language]); // Add language dependency
 
   const promotion = promotionsData.find(item => item.id === promotionId);
 
   if (!promotion) {
     return (
       <div className="promotion-detail-page">
-        <NavBar language={language} t={t} setCurrentPage={setCurrentPage} setLanguage={setLanguage} />
         <div className="container">
-          <p className="no-found">Promotion not found</p>
+          <p className="no-found">{t.promotions?.notFound || "ไม่พบโปรโมชั่น"}</p>
         </div>
         <Footer language={language} t={t} />
       </div>
@@ -95,9 +95,23 @@ const PromotionDetail = ({ promotionId, language, t, setCurrentPage, setLanguage
 
   return (
     <div className="promotion-detail-page" data-promotion-id={promotionId}>
-      <NavBar language={language} t={t} setCurrentPage={setCurrentPage} setLanguage={setLanguage} />
-
       <div className="promotion-detail-hero">
+        <button 
+          className="back-to-home-button"
+          onClick={() => {
+            // remember to scroll back to promotions section on home
+            sessionStorage.setItem("scrollToSection", "promotions");
+            // reset hash and current page to home
+            if (typeof window !== "undefined") {
+              window.location.hash = "";
+            }
+            navigate("/");
+            // ensure state updates in App
+            setCurrentPage?.("home");
+          }}
+        >
+          ← {t.promotions?.backHome || t.common?.backToHome || "กลับหน้าหลัก"}
+        </button>
         <div className="promotion-detail-hero-content">
           <h1 className="promotion-detail-title">{promotion.title}</h1>
           <p className="promotion-detail-audience">{promotion.audience}</p>
@@ -116,12 +130,12 @@ const PromotionDetail = ({ promotionId, language, t, setCurrentPage, setLanguage
             {/* Content Section */}
             <div className="promotion-detail-content">
               <div className="detail-card">
-                <h2 className="detail-heading">{language === "th" ? "เกี่ยวกับ" : "About"}</h2>
+                <h2 className="detail-heading">{t.promotions?.about || "เกี่ยวกับ"}</h2>
                 <p className="detail-text">{promotion.details}</p>
               </div>
 
               <div className="detail-card">
-                <h2 className="detail-heading">{language === "th" ? "สิ่งที่รวมอยู่" : "What's Included"}</h2>
+                <h2 className="detail-heading">{t.promotions?.whatsIncluded || "สิ่งที่รวมอยู่"}</h2>
                 <ul className="detail-list">
                   {promotion.includes.map((item, idx) => (
                     <li key={idx} className="detail-list-item">
@@ -133,7 +147,7 @@ const PromotionDetail = ({ promotionId, language, t, setCurrentPage, setLanguage
               </div>
 
               <div className="detail-card value-card">
-                <h2 className="detail-heading">{language === "th" ? "มูลค่า" : "Value"}</h2>
+                <h2 className="detail-heading">{t.promotions?.value || "มูลค่า"}</h2>
                 <div className="value-list">
                   {promotion.value.map((val, idx) => (
                     <div key={idx} className="value-item">
@@ -145,7 +159,7 @@ const PromotionDetail = ({ promotionId, language, t, setCurrentPage, setLanguage
               </div>
 
               <div className="detail-card">
-                <h2 className="detail-heading">{language === "th" ? "เงื่อนไขและข้อกำหนด" : "Terms & Conditions"}</h2>
+                <h2 className="detail-heading">{t.promotions?.terms || "เงื่อนไขและข้อกำหนด"}</h2>
                 <ul className="detail-list">
                   {promotion.terms.map((term, idx) => (
                     <li key={idx} className="detail-list-item">
@@ -158,10 +172,10 @@ const PromotionDetail = ({ promotionId, language, t, setCurrentPage, setLanguage
 
               <div className="detail-cta">
                 <button className="detail-cta-btn">
-                  {language === "th" ? "เข้าร่วมตอนนี้" : "Claim Now"}
+                  {t.promotions?.claimNow || "เข้าร่วมตอนนี้"}
                 </button>
                 <p className="detail-cta-text">
-                  {language === "th" ? "ไม่พลาดโปรโมชั่นที่ยอดเยี่ยมนี้!" : "Don't miss this amazing promotion!"}
+                  {t.promotions?.dontMiss || "ไม่พลาดโปรโมชั่นที่ยอดเยี่ยมนี้!"}
                 </p>
               </div>
             </div>

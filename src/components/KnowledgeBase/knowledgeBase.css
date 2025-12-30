@@ -1,0 +1,679 @@
+/* Knowledge Base Section */
+.knowledge-base-section {
+  padding: 48px 0 56px;
+  background-color: #ffffff;
+}
+
+.knowledge-base-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 40px;
+  gap: 20px;
+}
+
+.knowledge-base-title-wrapper {
+  flex: 1;
+}
+
+.knowledge-base-title {
+  font-size: 36px;
+  font-weight: 700;
+  color: #333;
+  margin: 0 0 10px 0;
+  line-height: 1.2;
+}
+
+.knowledge-base-subtitle {
+  font-size: 16px;
+  color: #666;
+  margin: 0;
+  line-height: 1.6;
+}
+
+.knowledge-base-view-all {
+  color: #07369E;
+  background: none;
+  border: none;
+  font-weight: 600;
+  font-size: 14px;
+  white-space: nowrap;
+  transition: color 0.3s ease;
+  padding: 8px 0;
+  display: inline-block;
+  cursor: pointer;
+}
+
+.knowledge-base-view-all:hover {
+  color: #0a2a7a;
+}
+
+.knowledge-base-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.knowledge-base-row {
+  display: flex;
+  gap: 20px;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  flex: 1;
+  padding: 10px 0;
+  scrollbar-width: none;
+}
+
+.knowledge-base-row::-webkit-scrollbar {
+  display: none;
+}
+
+.knowledge-base-card {
+  flex: 0 0 900px;
+  background: #ffffff;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  cursor: pointer;
+  display: flex;
+  flex-direction: row;
+  height: 360px;
+  border: 1px solid #f0ebe5;
+}
+
+.knowledge-base-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 30px rgba(15, 23, 42, 0.15);
+}
+
+.knowledge-base-card-image {
+  position: relative;
+  width: 400px;
+  min-width: 400px;
+  height: 360px;
+  overflow: hidden;
+  background: #f0f0f0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 16px;
+}
+
+.knowledge-base-card-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.knowledge-base-card:hover .knowledge-base-card-image img {
+  transform: scale(1.05);
+}
+
+.knowledge-base-card-content {
+  padding: 40px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  flex: 1;
+}
+
+.knowledge-base-card-category {
+  background: #d4a574;
+  color: white;
+  padding: 8px 18px;
+  border-radius: 20px;
+  font-size: 14px;
+  font-weight: 600;
+  width: fit-content;
+  margin-bottom: 16px;
+}
+
+.knowledge-base-card-title {
+  font-size: 32px;
+  font-weight: 700;
+  margin: 0 0 16px 0;
+  line-height: 1.3;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.knowledge-base-card-description {
+  font-size: 16px;
+  margin: 0 0 20px 0;
+  line-height: 1.6;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.knowledge-base-card-link {
+  color: white;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 15px;
+  transition: all 0.3s ease;
+  align-self: flex-end;
+  background: #0a2a7a;
+  border: 2px solid #0a2a7a;
+  padding: 10px 24px;
+  border-radius: 8px;
+  display: inline-block;
+}
+
+.knowledge-base-card-link:hover {
+  color: white;
+  background: #071f52;
+  border-color: #071f52;
+}
+
+.knowledge-base-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  border: none;
+  background-color: #003b8e;
+  color: #ffffff;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0, 59, 142, 0.25);
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  transition: all 240ms cubic-bezier(0.4, 0, 0.2, 1);
+  pointer-events: auto;
+}
+
+.knowledge-base-arrow:hover {
+  background-color: #0052cc;
+  transform: translateY(-50%) scale(1.1);
+  box-shadow: 0 6px 16px rgba(0, 59, 142, 0.35);
+}
+
+.knowledge-base-arrow-prev {
+  left: 0;
+}
+
+.knowledge-base-arrow-next {
+  right: 0;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .knowledge-base-card {
+    flex: 0 0 750px;
+    height: 300px;
+  }
+
+  .knowledge-base-card-image {
+    width: 320px;
+    min-width: 320px;
+    height: 300px;
+  }
+
+  .knowledge-base-card-content {
+    padding: 35px;
+  }
+
+  .knowledge-base-card-title {
+    font-size: 28px;
+  }
+
+  .knowledge-base-card-description {
+    font-size: 15px;
+  }
+}
+
+@media (max-width: 768px) {
+  .knowledge-base-section {
+    padding: 40px 0;
+  }
+
+  .knowledge-base-header {
+    flex-direction: column;
+    align-items: flex-start;
+    margin-bottom: 30px;
+  }
+
+  .knowledge-base-title {
+    font-size: 28px;
+  }
+
+  .knowledge-base-subtitle {
+    font-size: 14px;
+  }
+
+  .knowledge-base-card {
+    flex: 0 0 100%;
+    height: auto;
+    flex-direction: row;
+  }
+
+  .knowledge-base-card-image {
+    width: 250px;
+    min-width: 250px;
+    height: 200px;
+  }
+
+  .knowledge-base-card-content {
+    padding: 20px;
+  }
+
+  .knowledge-base-card-title {
+    font-size: 18px;
+  }
+
+  .knowledge-base-card-description {
+    font-size: 13px;
+  }
+
+  .knowledge-base-arrow {
+    width: 36px;
+    height: 36px;
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 640px) {
+  .knowledge-base-section {
+    padding: 30px 0;
+  }
+
+  .knowledge-base-title {
+    font-size: 24px;
+  }
+
+  .knowledge-base-subtitle {
+    font-size: 12px;
+  }
+
+  .knowledge-base-card {
+    flex: 0 0 100%;
+    height: auto;
+    flex-direction: column;
+  }
+
+  .knowledge-base-card-image {
+    width: 100%;
+    min-width: 100%;
+    height: 180px;
+  }
+
+  .knowledge-base-card-content {
+    padding: 16px;
+  }
+
+  .knowledge-base-card-title {
+    font-size: 16px;
+  }
+
+  .knowledge-base-card-description {
+    font-size: 12px;
+  }
+
+  .knowledge-base-arrow {
+    width: 32px;
+    height: 32px;
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 480px) {
+  .knowledge-base-section {
+    padding: 20px 0;
+  }
+
+  .knowledge-base-title {
+    font-size: 22px;
+  }
+
+  .knowledge-base-subtitle {
+    font-size: 12px;
+  }
+
+  .knowledge-base-card {
+    flex: 0 0 100%;
+    height: auto;
+    flex-direction: column;
+    border-radius: 12px;
+  }
+
+  .knowledge-base-card-image {
+    width: 100%;
+    min-width: 100%;
+    height: 150px;
+  }
+
+  .knowledge-base-card-content {
+    padding: 12px;
+  }
+
+  .knowledge-base-card-title {
+    font-size: 14px;
+    margin: 8px 0 6px 0;
+  }
+
+  .knowledge-base-card-description {
+    font-size: 11px;
+    display: none;
+  }
+
+  .knowledge-base-arrow {
+    width: 28px;
+    height: 28px;
+    font-size: 12px;
+  }
+
+  .knowledge-base-card-category {
+    font-size: 12px;
+    padding: 4px 8px;
+  }
+}
+
+/* Knowledge Base Card Specific Colors */
+/* 1) หมวดพื้นฐาน — Light Blue */
+.knowledge-base-card:nth-child(1) {
+  background: #A8D5FF;
+}
+
+.knowledge-base-card:nth-child(1) .knowledge-base-card-image {
+  background: #D0E8FF;
+}
+
+.knowledge-base-card:nth-child(1) .knowledge-base-card-title {
+  color: #07369E;
+}
+
+.knowledge-base-card:nth-child(1) .knowledge-base-card-description {
+  color: #0D2B4D;
+}
+
+.knowledge-base-card:nth-child(1) .knowledge-base-card-category {
+  background: #5A9BFF;
+  color: white;
+}
+
+/* 2) หมวดการควบคุมน้ำหนัก — Light Green */
+.knowledge-base-card:nth-child(2) {
+  background: #B0E8D1;
+}
+
+.knowledge-base-card:nth-child(2) .knowledge-base-card-image {
+  background: #D4F4DF;
+}
+
+.knowledge-base-card:nth-child(2) .knowledge-base-card-title {
+  color: #0A4A3A;
+}
+
+.knowledge-base-card:nth-child(2) .knowledge-base-card-description {
+  color: #1F3A36;
+}
+
+.knowledge-base-card:nth-child(2) .knowledge-base-card-category {
+  background: #5CC99C;
+  color: white;
+}
+
+/* 3) หมวดทางเดินอาหาร — Light Peach */
+.knowledge-base-card:nth-child(3) {
+  background: #FFE0C4;
+}
+
+.knowledge-base-card:nth-child(3) .knowledge-base-card-image {
+  background: #FFF0E8;
+}
+
+.knowledge-base-card:nth-child(3) .knowledge-base-card-title {
+  color: #8C4A2F;
+}
+
+.knowledge-base-card:nth-child(3) .knowledge-base-card-description {
+  color: #3A2B1F;
+}
+
+.knowledge-base-card:nth-child(3) .knowledge-base-card-category {
+  background: #FFAA6F;
+  color: white;
+}
+
+/* 4) หมวดหัวใจและตับ — Light Pink */
+.knowledge-base-card:nth-child(4) {
+  background: #FFC0C6;
+}
+
+.knowledge-base-card:nth-child(4) .knowledge-base-card-image {
+  background: #FFD9DF;
+}
+
+.knowledge-base-card:nth-child(4) .knowledge-base-card-title {
+  color: #A03A5A;
+}
+
+.knowledge-base-card:nth-child(4) .knowledge-base-card-description {
+  color: #3D1F29;
+}
+
+.knowledge-base-card:nth-child(4) .knowledge-base-card-category {
+  background: #FF6B76;
+  color: white;
+}
+
+/* 5) หมวดกระดูก — Light Lavender */
+.knowledge-base-card:nth-child(5) {
+  background: #D4BFFF;
+}
+
+.knowledge-base-card:nth-child(5) .knowledge-base-card-image {
+  background: #E4D4FF;
+}
+
+.knowledge-base-card:nth-child(5) .knowledge-base-card-title {
+  color: #4A3AA6;
+}
+
+.knowledge-base-card:nth-child(5) .knowledge-base-card-description {
+  color: #2E2550;
+}
+
+.knowledge-base-card:nth-child(5) .knowledge-base-card-category {
+  background: #A887D4 !important;
+  color: white;
+}
+
+/* 6) หมวดภูมิคุ้มกัน — Light Mint Green */
+.knowledge-base-card:nth-child(6) {
+  background: #B0EDD9;
+}
+
+.knowledge-base-card:nth-child(6) .knowledge-base-card-image {
+  background: #D4F8EF;
+}
+
+.knowledge-base-card:nth-child(6) .knowledge-base-card-title {
+  color: #0E6B5C;
+}
+
+.knowledge-base-card:nth-child(6) .knowledge-base-card-description {
+  color: #1C3232;
+}
+
+.knowledge-base-card:nth-child(6) .knowledge-base-card-category {
+  background: #3DC292;
+  color: white;
+}
+
+/* 7) ผิวพรรณ — Light Beige */
+.knowledge-base-card:nth-child(7) {
+  background: #F0D5E0;
+}
+
+.knowledge-base-card:nth-child(7) .knowledge-base-card-image {
+  background: #F8E5EF;
+}
+
+.knowledge-base-card:nth-child(7) .knowledge-base-card-title {
+  color: #A05C68;
+}
+
+.knowledge-base-card:nth-child(7) .knowledge-base-card-description {
+  color: #3A2E30;
+}
+
+.knowledge-base-card:nth-child(7) .knowledge-base-card-category {
+  background: #E89DB2;
+  color: white;
+}
+
+/* 8) หมวดผู้หญิง — Light Rose Pink */
+.knowledge-base-card:nth-child(8) {
+  background: #E8BFE5;
+}
+
+.knowledge-base-card:nth-child(8) .knowledge-base-card-image {
+  background: #F5DDF1;
+}
+
+.knowledge-base-card:nth-child(8) .knowledge-base-card-title {
+  color: #A03F8F;
+}
+
+.knowledge-base-card:nth-child(8) .knowledge-base-card-description {
+  color: #3B1F35;
+}
+
+.knowledge-base-card:nth-child(8) .knowledge-base-card-category {
+  background: #E882C5;
+  color: white;
+}
+
+/* 9) หมวดอื่น ๆ — Light Sky Blue */
+.knowledge-base-card:nth-child(9) {
+  background: #B8D9FF;
+}
+
+.knowledge-base-card:nth-child(9) .knowledge-base-card-image {
+  background: #D4E8FF;
+}
+
+.knowledge-base-card:nth-child(9) .knowledge-base-card-title {
+  color: #07369E;
+}
+
+.knowledge-base-card:nth-child(9) .knowledge-base-card-description {
+  color: #102A42;
+}
+
+.knowledge-base-card:nth-child(9) .knowledge-base-card-category {
+  background: #7FB3FF;
+  color: white;
+}
+
+/* Individual Button Colors */
+/* Card 1 - Blue Button */
+.knowledge-base-card-link-1 {
+  background: #5A9BFF !important;
+  border-color: #5A9BFF !important;
+}
+
+.knowledge-base-card-link-1:hover {
+  background: #4a87e8 !important;
+  border-color: #4a87e8 !important;
+}
+
+/* Card 2 - Green Button */
+.knowledge-base-card-link-2 {
+  background: #5CC99C !important;
+  border-color: #5CC99C !important;
+}
+
+.knowledge-base-card-link-2:hover {
+  background: #4bb07e !important;
+  border-color: #4bb07e !important;
+}
+
+/* Card 3 - Orange Button */
+.knowledge-base-card-link-3 {
+  background: #FF9A54 !important;
+  border-color: #FF9A54 !important;
+}
+
+.knowledge-base-card-link-3:hover {
+  background: #e68540 !important;
+  border-color: #e68540 !important;
+}
+
+/* Card 4 - Pink Button */
+.knowledge-base-card-link-4 {
+  background: #FF6B76 !important;
+  border-color: #FF6B76 !important;
+}
+
+.knowledge-base-card-link-4:hover {
+  background: #e85a65 !important;
+  border-color: #e85a65 !important;
+}
+
+/* Card 5 - Lavender Button */
+.knowledge-base-card-link-5 {
+  background: #B89FE8 !important;
+  border-color: #B89FE8 !important;
+}
+
+.knowledge-base-card-link-5:hover {
+  background: #a589d4 !important;
+  border-color: #a589d4 !important;
+}
+
+/* Card 6 - Mint Green Button */
+.knowledge-base-card-link-6 {
+  background: #3DC292 !important;
+  border-color: #3DC292 !important;
+}
+
+.knowledge-base-card-link-6:hover {
+  background: #34a77a !important;
+  border-color: #34a77a !important;
+}
+
+/* Card 7 - Rose Button */
+.knowledge-base-card-link-7 {
+  background: #E89DB2 !important;
+  border-color: #E89DB2 !important;
+}
+
+.knowledge-base-card-link-7:hover {
+  background: #d97f99 !important;
+  border-color: #d97f99 !important;
+}
+
+/* Card 8 - Purple Pink Button */
+.knowledge-base-card-link-8 {
+  background: #E882C5 !important;
+  border-color: #E882C5 !important;
+}
+
+.knowledge-base-card-link-8:hover {
+  background: #d764ad !important;
+  border-color: #d764ad !important;
+}
+
+/* Card 9 - Sky Blue Button */
+.knowledge-base-card-link-9 {
+  background: #7FB3FF !important;
+  border-color: #7FB3FF !important;
+}
+
+.knowledge-base-card-link-9:hover {
+  background: #6a99e8 !important;
+  border-color: #6a99e8 !important;
+}

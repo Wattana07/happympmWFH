@@ -25,10 +25,41 @@
       Learn how to configure a non-root public URL by running `npm run build`.
     -->
     <title>React App</title>
+    <!-- IBM Plex Sans Thai Font - Load asynchronously to prevent blocking -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=IBM+Plex+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+    <noscript>
+      <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=IBM+Plex+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    </noscript>
+    <!-- Vendor CSS Files -->
+    <link href="%PUBLIC_URL%/assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+    <link href="%PUBLIC_URL%/assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+    <link href="%PUBLIC_URL%/assets/vendor/aos/aos.css" rel="stylesheet">
+    <link href="%PUBLIC_URL%/assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
+    <link href="%PUBLIC_URL%/assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
+    <!-- Template Main CSS File -->
+    <link href="%PUBLIC_URL%/assets/css/main.css" rel="stylesheet">
   </head>
   <body>
     <noscript>You need to enable JavaScript to run this app.</noscript>
     <div id="root"></div>
+    <!-- Vendor JS Files -->
+    <script src="%PUBLIC_URL%/assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script>
+      // Make Bootstrap available globally
+      if (typeof window !== 'undefined' && window.bootstrap === undefined) {
+        // Bootstrap 5 should be available via window.bootstrap when loaded
+        // This ensures it's accessible
+        window.bootstrap = window.bootstrap || {};
+      }
+    </script>
+    <script src="%PUBLIC_URL%/assets/vendor/aos/aos.js"></script>
+    <script src="%PUBLIC_URL%/assets/vendor/glightbox/js/glightbox.min.js"></script>
+    <script src="%PUBLIC_URL%/assets/vendor/swiper/swiper-bundle.min.js"></script>
+    <script src="%PUBLIC_URL%/assets/vendor/purecounter/purecounter_vanilla.js"></script>
+    <!-- Template Main JS File -->
+    <script src="%PUBLIC_URL%/assets/js/main.js"></script>
     <!--
       This HTML file is a template.
       If you open it directly in the browser, you will see an empty page.

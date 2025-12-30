@@ -3,6 +3,7 @@ import "./contactUs.css";
 import { FiPhone, FiMail, FiClock, FiHeadphones } from "react-icons/fi";
 import { FaFacebook, FaYoutube, FaTiktok } from "react-icons/fa";
 import { SiLine } from "react-icons/si";
+import { supabase } from "../../lib/supabase";
 
 const ContactUs = ({ language, t, setCurrentPage }) => {
   const [formData, setFormData] = useState({
@@ -13,6 +14,8 @@ const ContactUs = ({ language, t, setCurrentPage }) => {
     phone: "",
     message: "",
   });
+  const [submitting, setSubmitting] = useState(false);
+  const [submitStatus, setSubmitStatus] = useState(null);
 
   const handleInputChange = (e) => {
     const { name, value } = e.target;
@@ -22,18 +25,45 @@ const ContactUs = ({ language, t, setCurrentPage }) => {
     }));
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    console.log("Form submitted:", formData);
-    // Reset form
-    setFormData({
-      firstName: "",
-      lastName: "",
-      email: "",
-      countryCode: "+66",
-      phone: "",
-      message: "",
-    });
+    setSubmitting(true);
+    setSubmitStatus(null);
+
+    try {
+      const { error } = await supabase.from("contact_messages").insert([
+        {
+          first_name: formData.firstName,
+          last_name: formData.lastName,
+          email: formData.email,
+          phone: `${formData.countryCode} ${formData.phone}`,
+          message: formData.message,
+          status: "unread",
+          created_at: new Date().toISOString(),
+        },
+      ]);
+
+      if (error) {
+        console.error("Error saving message:", error);
+        setSubmitStatus("error");
+      } else {
+        setSubmitStatus("success");
+        setFormData({
+          firstName: "",
+          lastName: "",
+          email: "",
+          countryCode: "+66",
+          phone: "",
+          message: "",
+        });
+      }
+    } catch (err) {
+      console.error("Error:", err);
+      setSubmitStatus("error");
+    } finally {
+      setSubmitting(false);
+      setTimeout(() => setSubmitStatus(null), 5000);
+    }
   };
 
   return (
@@ -113,11 +143,13 @@ const ContactUs = ({ language, t, setCurrentPage }) => {
                         <option value="+1">+1</option>
                         <option value="+44">+44</option>
                         <option value="+81">+81</option>
+                        <option value="+65">+65</option>
+                        <option value="+60">+60</option>
                       </select>
                       <input
                         type="tel"
                         name="phone"
-                        placeholder="Enter your contact number"
+                        placeholder="xx-xxx-xxxx"
                         value={formData.phone}
                         onChange={handleInputChange}
                       />
@@ -137,9 +169,24 @@ const ContactUs = ({ language, t, setCurrentPage }) => {
                   ></textarea>
                 </div>
 
-                <button type="submit" className="btn-send-message">
-                  {t.contactUs.sendButton}
+                <button
+                  type="submit"
+                  className={`btn-send-message ${submitting ? "loading" : ""}`}
+                  disabled={submitting}
+                >
+                  {submitting ? "กำลังส่ง..." : t.contactUs.sendButton}
                 </button>
+
+                {submitStatus === "success" && (
+                  <div className="submit-success">
+                    ✅ ส่งข้อความเรียบร้อยแล้ว! เราจะติดต่อกลับโดยเร็ว
+                  </div>
+                )}
+                {submitStatus === "error" && (
+                  <div className="submit-error">
+                    ❌ เกิดข้อผิดพลาด กรุณาลองใหม่อีกครั้ง
+                  </div>
+                )}
               </form>
             </div>
           </div>
@@ -151,9 +198,7 @@ const ContactUs = ({ language, t, setCurrentPage }) => {
                 <div className="contact-header-icon">
                   <FiHeadphones size={32} />
                 </div>
-                <h3 className="contact-info-title">
-                  {t.contactUs.contactInfo}
-                </h3>
+                <h3 className="contact-info-title">{t.contactUs.contactInfo}</h3>
               </div>
 
               {/* Phone */}
@@ -174,7 +219,9 @@ const ContactUs = ({ language, t, setCurrentPage }) => {
                 </div>
                 <div className="contact-text">
                   <span className="label">{t.contactUs.emailLabel}</span>
-                  <span className="value"><a href="mailto:info@happympm.com">info@happympm.com</a></span>
+                  <span className="value">
+                    <a href="mailto:info@happympm.com">info@happympm.com</a>
+                  </span>
                 </div>
               </div>
 
@@ -193,16 +240,40 @@ const ContactUs = ({ language, t, setCurrentPage }) => {
               <div className="contact-social">
                 <span className="social-label">{t.contactUs.connectWithUs}</span>
                 <div className="social-icons">
-                  <a href="https://www.tiktok.com/@happympm.official" target="_blank" rel="noopener noreferrer" className="social-link" title="TikTok">
+                  <a
+                    href="https://www.tiktok.com/@happympm.official"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="social-link"
+                    title="TikTok"
+                  >
                     <FaTiktok size={20} />
                   </a>
-                  <a href="https://www.facebook.com/happympmofficial/?_rdc=2&_rdr" target="_blank" rel="noopener noreferrer" className="social-link" title="Facebook">
+                  <a
+                    href="https://www.facebook.com/happympmofficial/?_rdc=2&_rdr"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="social-link"
+                    title="Facebook"
+                  >
                     <FaFacebook size={20} />
                   </a>
-                  <a href="https://www.youtube.com/@happympmofficial/featured" target="_blank" rel="noopener noreferrer" className="social-link" title="YouTube">
+                  <a
+                    href="https://www.youtube.com/@happympmofficial/featured"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="social-link"
+                    title="YouTube"
+                  >
                     <FaYoutube size={20} />
                   </a>
-                  <a href="https://page.line.me/happympm?openQrModal=true" target="_blank" rel="noopener noreferrer" className="social-link" title="LINE">
+                  <a
+                    href="https://page.line.me/happympm?openQrModal=true"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="social-link"
+                    title="LINE"
+                  >
                     <SiLine size={20} />
                   </a>
                 </div>
@@ -213,7 +284,15 @@ const ContactUs = ({ language, t, setCurrentPage }) => {
                 <h4>{t.contactUs.branches}</h4>
                 <div className="branch-box">
                   <h5>{t.contactUs.headOffice}</h5>
-                  <button className="btn-click" onClick={() => { setCurrentPage("branches"); window.scrollTo({ top: 0, behavior: 'smooth' }); }}>Click →</button>
+                  <button
+                    className="btn-click"
+                    onClick={() => {
+                      setCurrentPage("branches");
+                      window.scrollTo({ top: 0, behavior: "smooth" });
+                    }}
+                  >
+                    Click →
+                  </button>
                 </div>
               </div>
             </div>

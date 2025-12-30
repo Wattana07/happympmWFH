@@ -1,520 +1,389 @@
-import React, { useState } from "react";
+import React, { useState, useEffect, useCallback, useMemo } from "react";
+import { RefreshCw } from "lucide-react";
 import Footer from "../../components/Footer/Footer";
+import { getAllHomeContent } from "../../lib/api/content";
+import { supabase } from "../../lib/supabase";
 import "./socialActivityDetail.css";
 
 const SocialActivityDetail = ({ activity = 1, language = "th", t, setCurrentPage, setLanguage, setSocialActivityId, setBusinessToolId }) => {
-  const [langDropdownOpen, setLangDropdownOpen] = useState(false);
-  const [desktopProductOpen, setDesktopProductOpen] = useState(false);
-  const [desktopBusinessOpen, setDesktopBusinessOpen] = useState(false);
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [mobileProductOpen, setMobileProductOpen] = useState(false);
-  const [mobileBusinessOpen, setMobileBusinessOpen] = useState(false);
-  const [mobileLangDropdownOpen, setMobileLangDropdownOpen] = useState(false);
+  const [activities, setActivities] = useState([]);
+  const [isLoading, setIsLoading] = useState(true);
 
-  const closeMobileMenu = () => {
-    setMobileMenuOpen(false);
-    setMobileProductOpen(false);
-    setMobileBusinessOpen(false);
+  const handleBackToSocialActivity = () => {
+    setCurrentPage("socialActivity");
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  const handleBackToAbout = () => {
-    setCurrentPage("about");
-    setTimeout(() => {
-      const socialActivitiesSection = document.querySelector(".about-social-activities");
-      if (socialActivitiesSection) {
-        socialActivitiesSection.scrollIntoView({ behavior: "smooth" });
+  // Load activities from CMS
+  const loadCMSData = useCallback(async () => {
+    if (!language) return; // Wait for language to be set
+    setIsLoading(true);
+    try {
+      const content = await getAllHomeContent();
+      
+      console.log('All content loaded:', content);
+      console.log('Social activities section:', content['social-activities']);
+      
+      const activitiesData = content['social-activities']?.activities || {};
+      console.log('Activities data:', activitiesData);
+      console.log('Current language:', language);
+      
+      let parsed = [];
+      
+      // Handle different data structures
+      if (activitiesData) {
+        // Case 1: Object with th/en/id/ms/ar properties (from getAllHomeContent) - MOST COMMON
+        if (typeof activitiesData === 'object' && !Array.isArray(activitiesData)) {
+          // Try current language first, then fallback to en, then th
+          const jsonString = activitiesData[language] || activitiesData.en || activitiesData.th;
+          console.log(`Trying to load language: ${language}, found:`, jsonString ? 'yes' : 'no');
+          
+          if (jsonString) {
+            if (typeof jsonString === 'string') {
+              try {
+                parsed = JSON.parse(jsonString);
+                console.log(`✅ Parsed activities for language ${language}:`, parsed.length, 'items');
+              } catch (e) {
+                console.warn('Failed to parse JSON string:', e, 'String:', jsonString?.substring(0, 100));
+              }
+            } else if (Array.isArray(jsonString)) {
+              parsed = jsonString;
+              console.log(`✅ Loaded activities array for language ${language}:`, parsed.length, 'items');
+            }
+          }
+        }
+        // Case 2: Direct array (legacy format)
+        else if (Array.isArray(activitiesData)) {
+          parsed = activitiesData;
+          console.log('Found direct array:', parsed.length, 'items');
+        }
+        // Case 3: Direct string (JSON) - legacy format
+        else if (typeof activitiesData === 'string') {
+          try {
+            parsed = JSON.parse(activitiesData);
+            console.log('Parsed from direct string:', parsed.length, 'items');
+          } catch (e) {
+            console.warn('Failed to parse direct string:', e);
+          }
+        }
       }
-    }, 100);
-  };
+      
+      if (Array.isArray(parsed) && parsed.length > 0) {
+        setActivities(parsed);
+        console.log('✅ SocialActivityDetail loaded successfully:', parsed.length, 'activities');
+        console.log('Activities:', parsed);
+      } else {
+        console.warn('⚠️ No activities found in database, using fallback');
+        setActivities([]);
+      }
+    } catch (error) {
+      console.error('❌ Error loading CMS:', error);
+      setActivities([]);
+    } finally {
+      setIsLoading(false);
+    }
+  }, [language]); // Add language dependency to reload when language changes
 
-  // Activity content
-  const activityContent = {
+  useEffect(() => {
+    loadCMSData();
+  }, [loadCMSData, activity]); // Reload when activity ID changes
+
+  // Set up real-time subscription to refresh when data changes
+  useEffect(() => {
+    let subscription = null;
+    
+    try {
+      subscription = supabase
+        .channel('social-activities-changes')
+        .on(
+          'postgres_changes',
+          {
+            event: '*',
+            schema: 'public',
+            table: 'site_content',
+            filter: `section_id=eq.social-activities`
+          },
+          (payload) => {
+            console.log('Social activities data changed, reloading...', payload);
+            // Reload data when changes detected
+            loadCMSData();
+          }
+        )
+        .subscribe();
+    } catch (error) {
+      console.error('Error setting up subscription:', error);
+    }
+
+    return () => {
+      if (subscription) {
+        subscription.unsubscribe();
+      }
+    };
+  }, [loadCMSData]);
+
+  // Get activity from CMS or fallback
+  const activityData = useMemo(() => {
+    const cmsActivity = activities.find(a => a.id === activity || a.id === parseInt(activity));
+    if (cmsActivity) {
+      console.log('✅ Found activity in CMS:', cmsActivity);
+      console.log('Activity details:', cmsActivity.details);
+      return cmsActivity;
+    }
+    
+    console.log('⚠️ Activity not found in CMS, using fallback');
+    // Fallback to translation data
+    const social = t?.socialActivity || {};
+    const fallback = social.activities?.[activity] || {};
+    console.log('Fallback activity:', fallback);
+    return fallback;
+  }, [activities, activity, t]);
+
+  const social = t?.socialActivity || {};
+
+  // Fallback activity content
+  const fallbackContent = {
     1: {
-      title: "Building the Road to Ban Kut Nam Sai School",
-      heroSubtitle: "Donating Funds for Educational Infrastructure",
-      mainTitle: "Happy MPM joins in donating funds to build the entrance road to Ban Kut Nam Sai School, Sakon Nakhon Province",
-      description1: "Happy MPM Co., Ltd. continues to contribute to society (CSR) with the project \"Fulfilling Dreams, Sharing Kindness to Children\" by donating 150,000 baht to build a road entrance to Ban Kut Nam Sai School, Sakon Nakhon Province, led by Mr. Naphawat Satphetprai, Chief Operating Officer, and a team of businessmen from Happy MPM Sakon Nakhon branch.",
+      title: "สร้างถนนสู่โรงเรียนบ้านกุดน้ำใส",
+      heroSubtitle: "บริจาคเงินเพื่อโครงสร้างพื้นฐานด้านการศึกษา",
+      mainTitle: "Happy MPM ร่วมบริจาคเงินสร้างถนนทางเข้าโรงเรียนบ้านกุดน้ำใส จังหวัดสกลนคร",
+      description1: "บริษัท แฮ็ปปี้ เอ็มพีเอ็ม จำกัด ดำเนินกิจกรรมเพื่อสังคม (CSR) ต่อเนื่องกับโครงการ \"เติมฝัน แบ่งปันน้ำใจสู่เด็ก\" ด้วยการบริจาคเงิน 150,000 บาท เพื่อสร้างถนนทางเข้าโรงเรียนบ้านกุดน้ำใส จังหวัดสกลนคร นำโดยคุณณพวัฒน์ สัตย์เพริศพราย ประธานเจ้าหน้าที่ฝ่ายปฏิบัติการ และทีมนักธุรกิจจากสาขาสกลนคร",
       details: [
-        "Project: Fulfilling Dreams, Sharing Kindness to Children",
-        "Donation Amount: 150,000 baht",
-        "Location: Ban Kut Nam Sai School, Sakon Nakhon Province",
-        "Led by: Mr. Naphawat Satphetprai, Chief Operating Officer",
-        "Objective: Building entrance road infrastructure for better school access"
+        "โครงการ: เติมฝัน แบ่งปันน้ำใจสู่เด็ก",
+        "จำนวนเงินบริจาค: 150,000 บาท",
+        "สถานที่: โรงเรียนบ้านกุดน้ำใส จังหวัดสกลนคร",
+        "นำโดย: คุณณพวัฒน์ สัตย์เพริศพราย ประธานเจ้าหน้าที่ฝ่ายปฏิบัติการ",
+        "วัตถุประสงค์: สร้างถนนทางเข้าเพื่อการเข้าถึงโรงเรียนที่ดีขึ้น"
       ],
-      closing: "This CSR initiative demonstrates Happy MPM's commitment to supporting education and improving quality of life for communities."
+      closing: "กิจกรรม CSR นี้แสดงให้เห็นถึงความมุ่งมั่นของ Happy MPM ในการสนับสนุนการศึกษาและพัฒนาคุณภาพชีวิตของชุมชน"
     },
     2: {
-      title: "Cultivate Ideas, Embrace Knowledge",
-      heroSubtitle: "Supporting Education and Scholarship Programs",
-      mainTitle: "Happy MPM continues to give back to society with the CSR project \"Cultivate Ideas, Embrace Knowledge\"",
-      description1: "Happy MPM continues to give back to society with a CSR project called \"Planting Ideas, Embracing Knowledge,\" aiming to ignite light in darkness and create life opportunities for developing knowledge potential. Held on Thursday, June 27th, at Thamikawittayaram School under the Royal Patronage in Phetchaburi Province, the event raised over 210,000 baht for scholarships and donations from Happy MPM businesspeople.",
+      title: "เพาะปัญญา โอบรับความรู้",
+      heroSubtitle: "สนับสนุนการศึกษาและโครงการทุนการศึกษา",
+      mainTitle: "Happy MPM ดำเนินกิจกรรมคืนกำไรสู่สังคมกับโครงการ CSR \"เพาะปัญญา โอบรับความรู้\"",
+      description1: "Happy MPM ดำเนินกิจกรรมคืนกำไรสู่สังคมกับโครงการ \"เพาะปัญญา โอบรับความรู้\" มุ่งจุดประกายแสงสว่างในความมืดและสร้างโอกาสในการพัฒนาศักยภาพทางความรู้ จัดขึ้นเมื่อวันพฤหัสบดีที่ 27 มิถุนายน ณ โรงเรียนธรรมิกาวิทยาราม ในพระบรมราชูปถัมภ์ จังหวัดเพชรบุรี ระดมทุนได้มากกว่า 210,000 บาท",
       details: [
-        "Project: Planting Ideas, Embracing Knowledge",
-        "Date: Thursday, June 27th",
-        "Location: Thamikawittayaram School under Royal Patronage, Phetchaburi Province",
-        "Funds Raised: Over 210,000 baht",
-        "Purpose: Scholarships and educational support for underprivileged students",
-        "Objective: Create opportunities to develop knowledge potential"
+        "โครงการ: เพาะปัญญา โอบรับความรู้",
+        "วันที่: วันพฤหัสบดีที่ 27 มิถุนายน",
+        "สถานที่: โรงเรียนธรรมิกาวิทยาราม ในพระบรมราชูปถัมภ์ จังหวัดเพชรบุรี",
+        "ระดมทุนได้: มากกว่า 210,000 บาท",
+        "วัตถุประสงค์: ทุนการศึกษาและการสนับสนุนการศึกษาสำหรับนักเรียนด้อยโอกาส"
       ],
-      closing: "This scholarship program reflects Happy MPM's belief in education as a pathway to brighter futures for Thailand's youth."
+      closing: "โครงการทุนการศึกษานี้สะท้อนความเชื่อของ Happy MPM ที่ว่าการศึกษาคือเส้นทางสู่อนาคตที่สดใสของเยาวชนไทย"
     },
     3: {
-      title: "Helping Flood Victims in Ubon Ratchathani",
-      heroSubtitle: "Emergency Relief and Community Support",
-      mainTitle: "Happy MPM joins in helping flood victims in Ubon Ratchathani",
-      description1: "Happy MPM Co., Ltd., led by Mr. Sukit and Ms. Araya Satperisaprai, Chairman and Vice Chairman, Mr. Noppawit Satperisaprai, Chief Marketing Officer, Mr. Napawat Satperisaprai, Chief Operating Officer, and executives, donated funds to assist flood victims. On Thursday, September 26th, Happy MPM Co., Ltd., represented by Mr. Peerapong Langpute, led a group of businesspeople and employees to deliver relief funds to flood victims in Ubon Ratchathani Province. The donations, along with essential consumer goods, were used to alleviate their suffering.",
+      title: "ช่วยเหลือผู้ประสบภัยน้ำท่วมอุบลราชธานี",
+      heroSubtitle: "การบรรเทาทุกข์ฉุกเฉินและการสนับสนุนชุมชน",
+      mainTitle: "Happy MPM ร่วมช่วยเหลือผู้ประสบภัยน้ำท่วมในจังหวัดอุบลราชธานี",
+      description1: "บริษัท แฮ็ปปี้ เอ็มพีเอ็ม จำกัด นำโดยคุณสุกิจและคุณอารยา สัตย์เพริศพราย ประธานและรองประธาน คุณณพวิทย์ สัตย์เพริศพราย ประธานเจ้าหน้าที่ฝ่ายการตลาด คุณณพวัฒน์ สัตย์เพริศพราย ประธานเจ้าหน้าที่ฝ่ายปฏิบัติการ และผู้บริหาร บริจาคเงินเพื่อช่วยเหลือผู้ประสบภัยน้ำท่วม",
       details: [
-        "Date: Thursday, September 26th",
-        "Location: Ubon Ratchathani Province",
-        "Leadership: Mr. Sukit & Ms. Araya Satperisaprai (Chairman & Vice Chairman)",
-        "Represented by: Mr. Peerapong Langpute",
-        "Relief Support: Funds and essential consumer goods",
-        "Participants: Businesspeople and employees from Happy MPM"
+        "วันที่: วันพฤหัสบดีที่ 26 กันยายน",
+        "สถานที่: จังหวัดอุบลราชธานี",
+        "นำโดย: คุณสุกิจและคุณอารยา สัตย์เพริศพราย (ประธานและรองประธาน)",
+        "ตัวแทน: คุณพีรพงษ์ ลางพูล",
+        "การช่วยเหลือ: เงินทุนและสิ่งของจำเป็น"
       ],
-      closing: "Happy MPM's swift response to natural disasters demonstrates our commitment to community resilience and mutual support during times of crisis."
+      closing: "การตอบสนองอย่างรวดเร็วของ Happy MPM ต่อภัยธรรมชาติแสดงให้เห็นถึงความมุ่งมั่นในการสนับสนุนชุมชนในยามวิกฤต"
     },
     4: {
-      title: "Supporting the Thai Archery Association for the Disabled",
-      heroSubtitle: "Empowering Athletes and Community Support",
-      mainTitle: "Happy MPM Co., Ltd. supports the Thai Archery Association for the Disabled",
-      description1: "On September 13th, Happy MPM Co., Ltd., led by Mr. Naphawat Satperisaprai, Chief Operating Officer, reaffirmed its commitment to returning happiness to society by donating 734,100 baht (seven hundred thirty-four thousand one hundred baht) to the Sports Association for the Disabled of Thailand under Royal Patronage. The donation was received by Colonel Prayut Niramitranon, Vice President of the Sports Association for the Disabled of Thailand under Royal Patronage and President of the Archery Association for the Disabled of Thailand. The donation aims to support archery for the disabled and prepare a team to compete in the 10th ASEAN Para Games in the Philippines.",
+      title: "สนับสนุนสมาคมยิงธนูคนพิการแห่งประเทศไทย",
+      heroSubtitle: "เสริมพลังนักกีฬาและสนับสนุนชุมชน",
+      mainTitle: "บริษัท แฮ็ปปี้ เอ็มพีเอ็ม จำกัด สนับสนุนสมาคมยิงธนูคนพิการแห่งประเทศไทย",
+      description1: "เมื่อวันที่ 13 กันยายน บริษัท แฮ็ปปี้ เอ็มพีเอ็ม จำกัด นำโดยคุณณพวัฒน์ สัตย์เพริศพราย ประธานเจ้าหน้าที่ฝ่ายปฏิบัติการ ยืนยันความมุ่งมั่นในการคืนความสุขสู่สังคมด้วยการบริจาคเงิน 734,100 บาท ให้แก่สมาคมกีฬาคนพิการแห่งประเทศไทย ในพระบรมราชูปถัมภ์",
       details: [
-        "Date: September 13th",
-        "Donation Amount: 734,100 baht",
-        "Recipient: Sports Association for the Disabled of Thailand (under Royal Patronage)",
-        "Led by: Mr. Naphawat Satperisaprai, Chief Operating Officer",
-        "Received by: Colonel Prayut Niramitranon, Vice President",
-        "Purpose: Supporting archery programs and ASEAN Para Games preparation"
+        "วันที่: 13 กันยายน",
+        "จำนวนเงินบริจาค: 734,100 บาท",
+        "ผู้รับ: สมาคมกีฬาคนพิการแห่งประเทศไทย ในพระบรมราชูปถัมภ์",
+        "นำโดย: คุณณพวัฒน์ สัตย์เพริศพราย ประธานเจ้าหน้าที่ฝ่ายปฏิบัติการ",
+        "วัตถุประสงค์: สนับสนุนกีฬายิงธนูและเตรียมทีมแข่งขัน ASEAN Para Games"
       ],
-      closing: "This donation showcases Happy MPM's dedication to empowering people with disabilities and supporting Thailand's para-sports development."
+      closing: "การบริจาคนี้แสดงให้เห็นถึงความมุ่งมั่นของ Happy MPM ในการเสริมพลังผู้พิการและสนับสนุนการพัฒนากีฬาพาราลิมปิกของไทย"
     }
   };
 
-  const content = activityContent[activity] || activityContent[1];
+  // Helper function to get field value based on language (supports 5 languages: th, en, id, ms, ar)
+  const getLangField = useCallback((field) => {
+    if (!activityData) return '';
+    const langSuffix = {
+      th: 'Th',
+      en: '',
+      id: 'Id',
+      ms: 'Ms',
+      ar: 'Ar'
+    };
+    const suffix = langSuffix[language] || '';
+    const langField = suffix ? field + suffix : field;
+    
+    // Try language-specific field first
+    if (activityData[langField]) {
+      return activityData[langField];
+    }
+    
+    // Fallback chain: requested language -> En -> Th -> base field
+    if (language !== 'en' && activityData[field]) {
+      return activityData[field]; // English (no suffix)
+    }
+    if (language !== 'th' && activityData[field + 'Th']) {
+      return activityData[field + 'Th']; // Thai
+    }
+    if (activityData[field + 'En']) {
+      return activityData[field + 'En']; // English (with suffix)
+    }
+    
+    // Last resort: base field
+    return activityData[field] || '';
+  }, [activityData, language]);
+
+  const content = useMemo(() => {
+    const fallback = fallbackContent[activity] || {};
+    return {
+      title: getLangField('title') || fallback.title || '',
+      heroSubtitle: getLangField('heroSubtitle') || fallback.heroSubtitle || '',
+      mainTitle: getLangField('mainTitle') || fallback.mainTitle || '',
+      description1: getLangField('description1') || fallback.description1 || '',
+      details: activityData?.details || fallback.details || [],
+      closing: getLangField('closing') || fallback.closing || '',
+      image: activityData?.image || "/images/8100_1643603010_65984 (1).jpg",
+    };
+  }, [activityData, activity, language, getLangField]);
+
+  if (isLoading) {
+    return (
+      <div className="social-activity-detail-page">
+        <div style={{ 
+          display: 'flex', 
+          justifyContent: 'center', 
+          alignItems: 'center', 
+          minHeight: '50vh',
+          flexDirection: 'column',
+          gap: '16px'
+        }}>
+          <div style={{
+            width: '40px',
+            height: '40px',
+            border: '4px solid #f3f3f3',
+            borderTop: '4px solid #0043a8',
+            borderRadius: '50%',
+            animation: 'spin 1s linear infinite'
+          }}></div>
+          <p>{t?.common?.loading || 'กำลังโหลด...'}</p>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="social-activity-detail-page">
-      {/* TOP BAR */}
-      <div className="top-bar">
-        <div className="container top-bar-inner">
-          <div className="top-left-links">
-            <a href="#join-business" onClick={(e) => { e.preventDefault(); document.getElementById('join-business')?.scrollIntoView({ behavior: 'smooth' }); }}>{t.topBar.startBusiness}</a>
-            <a href="#promotions" onClick={(e) => { e.preventDefault(); document.getElementById('promotions')?.scrollIntoView({ behavior: 'smooth' }); }}>{t.topBar.memberBenefits}</a>
-            <a href="#contact-us" onClick={(e) => { e.preventDefault(); document.getElementById('contact-us')?.scrollIntoView({ behavior: 'smooth' }); }}>{t.topBar.contact}</a>
-            <a href="#" onClick={(e) => { e.preventDefault(); setCurrentPage("about"); window.scrollTo({ top: 0, behavior: 'smooth' }); }}>{t.topBar.about}</a>
-          </div>
-          <div className="top-right-info">
-            <span>{t.topBar.email} info@happympm.com</span>
-            <span>{t.topBar.phone} 02-642-5425</span>
-            <div className="lang-dropdown-container">
-              <button 
-                className="lang-button"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  setLangDropdownOpen(!langDropdownOpen);
-                }}
-              >
-                {language === "th" ? "TH" : language === "en" ? "EN" : language === "id" ? "ID" : language === "ms" ? "MS" : language === "ar" ? "AR" : "EN"} ▾
-              </button>
-              {langDropdownOpen && (
-                <div 
-                  className="lang-dropdown-menu"
-                  onClick={(e) => e.stopPropagation()}
-                >
-                  <button
-                    className="lang-dropdown-item"
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      setLanguage("th");
-                      setLangDropdownOpen(false);
-                    }}
-                  >
-                    {t.lang.th}
-                  </button>
-                  <button
-                    className="lang-dropdown-item"
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      setLanguage("en");
-                      setLangDropdownOpen(false);
-                    }}
-                  >
-                    {t.lang.en}
-                  </button>
-                  <button
-                    className="lang-dropdown-item"
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      setLanguage("id");
-                      setLangDropdownOpen(false);
-                    }}
-                  >
-                    {t.lang.id}
-                  </button>
-                  <button
-                    className="lang-dropdown-item"
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      setLanguage("ms");
-                      setLangDropdownOpen(false);
-                    }}
-                  >
-                    {t.lang.ms}
-                  </button>
-                  <button
-                    className="lang-dropdown-item"
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      setLanguage("ar");
-                      setLangDropdownOpen(false);
-                    }}
-                  >
-                    {t.lang.ar}
-                  </button>
-                </div>
-              )}
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* NAVBAR */}
-      <header className="main-nav">
-        <div className="container nav-inner">
-          <div className="nav-left-group">
-            <div className="nav-logo" onClick={() => setCurrentPage("home")}>HAPPY MPM</div>
-
-            {/* DESKTOP MENU */}
-            <nav className="nav-center">
-              <a href="#" className="nav-link" onClick={(e) => { e.preventDefault(); setCurrentPage("home"); }}>
-                {t.nav.home}
-              </a>
-
-              <div 
-                className={`nav-dropdown ${desktopProductOpen ? "is-open" : ""}`}
-                onMouseEnter={() => {
-                  if (window.matchMedia("(hover: hover)").matches) {
-                    setDesktopProductOpen(true);
-                  }
-                }}
-                onMouseLeave={() => {
-                  if (window.matchMedia("(hover: hover)").matches) {
-                    setDesktopProductOpen(false);
-                  }
-                }}
-              >
-                <button 
-                  className="nav-link nav-link-button"
-                  onClick={(e) => {
-                    if (!window.matchMedia("(hover: hover)").matches) {
-                      e.preventDefault();
-                      setDesktopProductOpen(!desktopProductOpen);
-                    }
-                  }}
-                  onTouchStart={(e) => {
-                    e.stopPropagation();
-                    setDesktopProductOpen(!desktopProductOpen);
-                  }}
-                >
-                  {t.nav.product}▾
-                </button>
-                <div 
-                  className="nav-dropdown-menu"
-                  onMouseEnter={() => {
-                    if (window.matchMedia("(hover: hover)").matches) {
-                      setDesktopProductOpen(true);
-                    }
-                  }}
-                  onMouseLeave={() => {
-                    if (window.matchMedia("(hover: hover)").matches) {
-                      setDesktopProductOpen(false);
-                    }
-                  }}
-                >
-                  <a href="#" className="dropdown-item" onClick={(e) => { e.preventDefault(); sessionStorage.setItem("scrollToSection", "products"); setCurrentPage("home"); setDesktopProductOpen(false); }}>{t.products.pollitin}</a>
-                  <a href="#" className="dropdown-item" onClick={(e) => { e.preventDefault(); sessionStorage.setItem("scrollToSection", "products"); setCurrentPage("home"); setDesktopProductOpen(false); }}>{t.products.healthWellness}</a>
-                  <a href="#" className="dropdown-item" onClick={(e) => { e.preventDefault(); sessionStorage.setItem("scrollToSection", "products"); setCurrentPage("home"); setDesktopProductOpen(false); }}>{t.products.beautyBody}</a>
-                  <a href="#" className="dropdown-item" onClick={(e) => { e.preventDefault(); sessionStorage.setItem("scrollToSection", "products"); setCurrentPage("home"); setDesktopProductOpen(false); }}>{t.products.onlineMembership}</a>
-                  <a href="#" className="dropdown-item" onClick={(e) => { e.preventDefault(); sessionStorage.setItem("scrollToSection", "products"); setCurrentPage("home"); setDesktopProductOpen(false); }}>{t.products.agriculture}</a>
-                </div>
-              </div>
-
-              <a href="#" className="nav-link" onClick={(e) => { e.preventDefault(); sessionStorage.setItem("scrollToSection", "news-articles"); setCurrentPage("home"); }}>
-                {t.nav.news}
-              </a>
-
-              <div 
-                className={`nav-dropdown ${desktopBusinessOpen ? "is-open" : ""}`}
-                onMouseEnter={() => {
-                  if (window.matchMedia("(hover: hover)").matches) {
-                    setDesktopBusinessOpen(true);
-                  }
-                }}
-                onMouseLeave={() => {
-                  if (window.matchMedia("(hover: hover)").matches) {
-                    setDesktopBusinessOpen(false);
-                  }
-                }}
-              >
-                <button 
-                  className="nav-link nav-link-button"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    sessionStorage.setItem("scrollToSection", "business-tools");
-                    setCurrentPage("home");
-                  }}
-                >
-                  {t.nav.businessperson}▾
-                </button>
-                <div 
-                  className="nav-dropdown-menu"
-                  onMouseEnter={() => {
-                    if (window.matchMedia("(hover: hover)").matches) {
-                      setDesktopBusinessOpen(true);
-                    }
-                  }}
-                  onMouseLeave={() => {
-                    if (window.matchMedia("(hover: hover)").matches) {
-                      setDesktopBusinessOpen(false);
-                    }
-                  }}
-                >
-                  <a href="#" className="dropdown-item" onClick={(e) => { e.preventDefault(); setDesktopBusinessOpen(false); setBusinessToolId(1); setCurrentPage("businessToolDetail"); window.scrollTo({ top: 0, behavior: 'smooth' }); }}>{t.businessperson.businessPlan}</a>
-                  <a href="#" className="dropdown-item" onClick={(e) => { e.preventDefault(); setDesktopBusinessOpen(false); setBusinessToolId(2); setCurrentPage("businessToolDetail"); window.scrollTo({ top: 0, behavior: 'smooth' }); }}>{t.businessperson.onlineMarketing}</a>
-                  <a href="#" className="dropdown-item" onClick={(e) => { e.preventDefault(); setDesktopBusinessOpen(false); setCurrentPage("calendarOfEvents"); window.scrollTo({ top: 0, behavior: 'smooth' }); }}>{t.businessperson.calendar}</a>
-                  <a href="#" className="dropdown-item" onClick={(e) => { e.preventDefault(); setDesktopBusinessOpen(false); setBusinessToolId(4); setCurrentPage("businessToolDetail"); window.scrollTo({ top: 0, behavior: 'smooth' }); }}>{t.businessperson.promotions}</a>
-                  <a href="#" className="dropdown-item" onClick={(e) => { e.preventDefault(); setDesktopBusinessOpen(false); setBusinessToolId(5); setCurrentPage("businessToolDetail"); window.scrollTo({ top: 0, behavior: 'smooth' }); }}>{t.businessperson.lectureGuide}</a>
-                  <a href="#" className="dropdown-item" onClick={(e) => { e.preventDefault(); setDesktopBusinessOpen(false); setBusinessToolId(6); setCurrentPage("businessToolDetail"); window.scrollTo({ top: 0, behavior: 'smooth' }); }}>{t.businessperson.travelRewards}</a>
-                </div>
-              </div>
-
-              <a href="#" className="nav-link" onClick={(e) => { e.preventDefault(); sessionStorage.setItem("scrollToSection", "contact-us"); setCurrentPage("home"); }}>
-                {t.nav.contactUs}
-              </a>
-            </nav>
-          </div>
-
-          {/* DESKTOP BUTTONS */}
-          <div className="nav-right">
-            <a href="https://www.happympm.com/EROOM/form-login.php" target="_blank" rel="noopener noreferrer" className="btn-outline">{t.nav.onClassroom}</a>
-            <a href="https://www.myhmpm.com/member/index.php" target="_blank" rel="noopener noreferrer" className="btn-solid">{t.nav.logIn}</a>
-          </div>
-
-          {/* HAMBURGER (MOBILE ONLY) */}
-          <button
-            className="hamburger-menu"
-            aria-label="Open menu"
-            onClick={() => setMobileMenuOpen(true)}
+      <main className="social-activity-detail-content">
+        {/* Hero Image Section */}
+        <div className="activity-hero-image-wrapper">
+          <img 
+            src={content.image} 
+            alt={content.title} 
+            className="activity-hero-image"
+            onError={(e) => {
+              e.target.src = "/images/8100_1643603010_65984 (1).jpg";
+            }}
+          />
+          <button 
+            className="activity-back-button"
+            onClick={handleBackToSocialActivity}
           >
-            <span className="hamburger-line" />
-            <span className="hamburger-line" />
-            <span className="hamburger-line" />
+            ← {social.backToSocialActivity || "กลับไปหน้ากิจกรรมเพื่อสังคม"}
           </button>
         </div>
-      </header>
 
-      {/* MOBILE FULL-SCREEN MENU */}
-      <div className={`mobile-nav-backdrop ${mobileMenuOpen ? "is-open" : ""}`}>
-        <div className="mobile-nav-panel">
-          <div className="mobile-lang-bar">
-            <div className="mobile-lang-dropdown-container">
-              <button 
-                className="mobile-lang-button"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  setMobileLangDropdownOpen(!mobileLangDropdownOpen);
-                }}
-              >
-                {language === "th" ? "TH" : language === "en" ? "EN" : language === "id" ? "ID" : language === "ms" ? "MS" : language === "ar" ? "AR" : "EN"} ▾
-              </button>
-              {mobileLangDropdownOpen && (
-                <div className="mobile-lang-dropdown-menu">
+        {/* Article Content */}
+        <div className="activity-content-wrapper">
+          <div className="container">
+            <article className="activity-main-content">
+              {/* Article Header */}
+              <header className="activity-header">
+                <div className="activity-meta" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', width: '100%', flexWrap: 'wrap', gap: '12px' }}>
+                  <span className="activity-category">
+                    {social.title || t?.socialActivity?.title || 'กิจกรรมเพื่อสังคม'}
+                  </span>
                   <button
-                    className="mobile-lang-dropdown-item"
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      setLanguage("th");
-                      setMobileLangDropdownOpen(false);
+                    onClick={loadCMSData}
+                    disabled={isLoading}
+                    style={{
+                      display: 'flex',
+                      alignItems: 'center',
+                      gap: '6px',
+                      padding: '8px 16px',
+                      background: isLoading ? '#94a3b8' : '#0043a8',
+                      color: '#fff',
+                      border: 'none',
+                      borderRadius: '6px',
+                      fontSize: '14px',
+                      fontWeight: '600',
+                      cursor: isLoading ? 'not-allowed' : 'pointer',
+                      transition: 'all 0.3s ease',
+                      opacity: isLoading ? 0.7 : 1
                     }}
-                  >
-                    {t.lang.th}
-                  </button>
-                  <button
-                    className="mobile-lang-dropdown-item"
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      setLanguage("en");
-                      setMobileLangDropdownOpen(false);
+                    onMouseEnter={(e) => {
+                      if (!isLoading) {
+                        e.currentTarget.style.background = '#003285';
+                        e.currentTarget.style.transform = 'scale(1.05)';
+                      }
                     }}
-                  >
-                    {t.lang.en}
-                  </button>
-                  <button
-                    className="mobile-lang-dropdown-item"
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      setLanguage("id");
-                      setMobileLangDropdownOpen(false);
+                    onMouseLeave={(e) => {
+                      if (!isLoading) {
+                        e.currentTarget.style.background = '#0043a8';
+                        e.currentTarget.style.transform = 'scale(1)';
+                      }
                     }}
+                    title="รีเฟรชข้อมูลจากฐานข้อมูล"
                   >
-                    {t.lang.id}
-                  </button>
-                  <button
-                    className="mobile-lang-dropdown-item"
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      setLanguage("ms");
-                      setMobileLangDropdownOpen(false);
-                    }}
-                  >
-                    {t.lang.ms}
-                  </button>
-                  <button
-                    className="mobile-lang-dropdown-item"
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      setLanguage("ar");
-                      setMobileLangDropdownOpen(false);
-                    }}
-                  >
-                    {t.lang.ar}
+                    <RefreshCw size={16} style={{ animation: isLoading ? 'spin 1s linear infinite' : 'none' }} />
+                    {isLoading ? 'กำลังโหลด...' : 'รีเฟรช'}
                   </button>
                 </div>
-              )}
-            </div>
-            <button
-              className="mobile-close-btn"
-              onClick={() => closeMobileMenu()}
-            >
-              ✕
-            </button>
+                <h1 className="activity-title">{content.title}</h1>
+                <p className="activity-subtitle">{content.heroSubtitle}</p>
+              </header>
+
+              {/* Main Title */}
+              <h2 className="activity-main-title">{content.mainTitle}</h2>
+
+              {/* Article Body */}
+              <div className="activity-body">
+                <p className="activity-description">
+                  {content.description1}
+                </p>
+              </div>
+
+              {/* Details Section */}
+              <section className="activity-details-section">
+                <h3 className="activity-details-title">{social.details || "รายละเอียด"}</h3>
+                <div className="activity-details-grid">
+                  {content.details.map((detail, index) => {
+                    // แยก label และ value
+                    const parts = detail.split(':');
+                    const label = parts[0]?.trim() || '';
+                    const value = parts.slice(1).join(':').trim() || detail;
+                    
+                    return (
+                      <div key={index} className="activity-detail-card">
+                        <div className="activity-detail-header">
+                          <span className="activity-detail-icon">•</span>
+                          <span className="activity-detail-label">{label}</span>
+                        </div>
+                        <p className="activity-detail-value">{value}</p>
+                      </div>
+                    );
+                  })}
+                </div>
+              </section>
+
+              {/* Closing Statement */}
+              <div className="activity-closing">
+                <p className="activity-closing-text">
+                  {content.closing}
+                </p>
+              </div>
+            </article>
           </div>
-
-          <nav className="mobile-nav-menu">
-            <button 
-              className="mobile-link mobile-link-active"
-              onClick={() => { closeMobileMenu(); setCurrentPage("home"); }}
-            >
-              {t.mobile.home}
-            </button>
-
-            <div className="mobile-dropdown">
-              <button
-                className="mobile-link"
-                onClick={() => setMobileProductOpen((prev) => !prev)}
-              >
-                {t.mobile.product} ▾
-              </button>
-              {mobileProductOpen && (
-                <div className="mobile-dropdown-menu">
-                  <a href="#" className="mobile-dropdown-item" onClick={(e) => { e.preventDefault(); closeMobileMenu(); sessionStorage.setItem("scrollToSection", "products"); setCurrentPage("home"); }}>{t.products.pollitin}</a>
-                  <a href="#" className="mobile-dropdown-item" onClick={(e) => { e.preventDefault(); closeMobileMenu(); sessionStorage.setItem("scrollToSection", "products"); setCurrentPage("home"); }}>{t.products.healthWellness}</a>
-                  <a href="#" className="mobile-dropdown-item" onClick={(e) => { e.preventDefault(); closeMobileMenu(); sessionStorage.setItem("scrollToSection", "products"); setCurrentPage("home"); }}>{t.products.beautyBody}</a>
-                  <a href="#" className="mobile-dropdown-item" onClick={(e) => { e.preventDefault(); closeMobileMenu(); sessionStorage.setItem("scrollToSection", "products"); setCurrentPage("home"); }}>{t.products.onlineMembership}</a>
-                  <a href="#" className="mobile-dropdown-item" onClick={(e) => { e.preventDefault(); closeMobileMenu(); sessionStorage.setItem("scrollToSection", "products"); setCurrentPage("home"); }}>{t.products.agriculture}</a>
-                </div>
-              )}
-            </div>
-
-            <button 
-              className="mobile-link"
-              onClick={() => { closeMobileMenu(); sessionStorage.setItem("scrollToSection", "news-articles"); setCurrentPage("home"); }}
-            >
-              {t.mobile.news}
-            </button>
-
-            <div className="mobile-dropdown">
-              <button
-                className="mobile-link"
-                onClick={() => {
-                  if (mobileBusinessOpen) {
-                    closeMobileMenu();
-                    sessionStorage.setItem("scrollToSection", "business-tools");
-                    setCurrentPage("home");
-                  } else {
-                    setMobileBusinessOpen(true);
-                  }
-                }}
-              >
-                {t.mobile.businessperson} ▾
-              </button>
-              {mobileBusinessOpen && (
-                <div className="mobile-dropdown-menu">
-                  <a href="#" className="mobile-dropdown-item" onClick={(e) => { e.preventDefault(); closeMobileMenu(); setBusinessToolId(1); setCurrentPage("businessToolDetail"); window.scrollTo({ top: 0, behavior: 'smooth' }); }}>{t.businessperson.businessPlan}</a>
-                  <a href="#" className="mobile-dropdown-item" onClick={(e) => { e.preventDefault(); closeMobileMenu(); setBusinessToolId(2); setCurrentPage("businessToolDetail"); window.scrollTo({ top: 0, behavior: 'smooth' }); }}>{t.businessperson.onlineMarketing}</a>
-                  <a href="#" className="mobile-dropdown-item" onClick={(e) => { e.preventDefault(); closeMobileMenu(); setCurrentPage("calendarOfEvents"); window.scrollTo({ top: 0, behavior: 'smooth' }); }}>{t.businessperson.calendar}</a>
-                  <a href="#" className="mobile-dropdown-item" onClick={(e) => { e.preventDefault(); closeMobileMenu(); setBusinessToolId(4); setCurrentPage("businessToolDetail"); window.scrollTo({ top: 0, behavior: 'smooth' }); }}>{t.businessperson.promotions}</a>
-                  <a href="#" className="mobile-dropdown-item" onClick={(e) => { e.preventDefault(); closeMobileMenu(); setBusinessToolId(5); setCurrentPage("businessToolDetail"); window.scrollTo({ top: 0, behavior: 'smooth' }); }}>{t.businessperson.lectureGuide}</a>
-                  <a href="#" className="mobile-dropdown-item" onClick={(e) => { e.preventDefault(); closeMobileMenu(); setBusinessToolId(6); setCurrentPage("businessToolDetail"); window.scrollTo({ top: 0, behavior: 'smooth' }); }}>{t.businessperson.travelRewards}</a>
-                </div>
-              )}
-            </div>
-
-            <button 
-              className="mobile-link"
-              onClick={() => { closeMobileMenu(); setCurrentPage("home"); }}
-            >
-              {t.mobile.contactUs}
-            </button>
-          </nav>
         </div>
-      </div>
-
-      {/* SOCIAL ACTIVITY DETAIL CONTENT */}
-      <main className="social-activity-detail-content">
-        {/* Hero Section */}
-        <section className="social-activity-detail-hero">
-          <div className="container">
-            <h1 className="social-activity-detail-title">{content.title}</h1>
-            <p className="social-activity-detail-subtitle">{content.heroSubtitle}</p>
-          </div>
-        </section>
-
-        {/* Main Content Section */}
-        <section className="social-activity-detail-main">
-          <div className="container">
-            <h2 className="social-activity-detail-main-title">{content.mainTitle}</h2>
-            
-            <div className="social-activity-detail-image">
-              <img src="/images/8100_1643603010_65984 (1).jpg" alt="Social Activity" />
-            </div>
-
-            <p className="social-activity-detail-description">
-              {content.description1}
-            </p>
-          </div>
-        </section>
-
-        {/* Details Section */}
-        <section className="social-activity-detail-info">
-          <div className="container">
-            <h2 className="social-activity-detail-info-title">Activity Details</h2>
-            
-            <div className="social-activity-detail-list">
-              {content.details.map((detail, index) => (
-                <div key={index} className="social-activity-detail-item">
-                  <span className="social-activity-detail-icon">✓</span>
-                  <p className="social-activity-detail-text">{detail}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* Closing Section */}
-        <section className="social-activity-detail-closing">
-          <div className="container">
-            <p className="social-activity-detail-closing-text">
-              {content.closing}
-            </p>
-            <button 
-              className="social-activity-detail-back-button"
-              onClick={handleBackToAbout}
-            >
-              ← Back to About
-            </button>
-          </div>
-        </section>
       </main>
 
       <Footer t={t} language={language} setCurrentPage={setCurrentPage} />

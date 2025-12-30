@@ -1,9 +1,9 @@
 import React, { useState } from "react";
-import NavBar from "../../components/NavBar/NavBar";
 import Footer from "../../components/Footer/Footer";
+import BusinessOpportunity from "../../components/BusinessOpportunity/BusinessOpportunity";
 import "./executiveDetail.css";
 
-const ExecutiveDetail = ({ language = "en", t, setCurrentPage, setLanguage, setBusinessToolId }) => {
+const ExecutiveDetail = ({ language = "th", t, setCurrentPage, setLanguage, setBusinessToolId }) => {
   const [selectedRole, setSelectedRole] = useState("all");
   const [expandedCard, setExpandedCard] = useState(null);
 
@@ -76,10 +76,38 @@ const ExecutiveDetail = ({ language = "en", t, setCurrentPage, setLanguage, setB
   ];
 
   const roleFilters = [
-    { value: 'all', label: 'All' },
-    { value: 'leadership', label: 'Leadership' },
-    { value: 'executive', label: 'Executives' },
-    { value: 'board', label: 'Board' }
+    { 
+      value: 'all', 
+      label: language === 'th' ? 'ทั้งหมด' :
+             language === 'en' ? 'All' :
+             language === 'id' ? 'Semua' :
+             language === 'ms' ? 'Semua' :
+             'الكل'
+    },
+    { 
+      value: 'leadership', 
+      label: language === 'th' ? 'ผู้นำ' :
+             language === 'en' ? 'Leadership' :
+             language === 'id' ? 'Kepemimpinan' :
+             language === 'ms' ? 'Kepimpinan' :
+             'القيادة'
+    },
+    { 
+      value: 'executive', 
+      label: language === 'th' ? 'ผู้บริหาร' :
+             language === 'en' ? 'Executives' :
+             language === 'id' ? 'Eksekutif' :
+             language === 'ms' ? 'Eksekutif' :
+             'المديرون التنفيذيون'
+    },
+    { 
+      value: 'board', 
+      label: language === 'th' ? 'คณะกรรมการ' :
+             language === 'en' ? 'Board' :
+             language === 'id' ? 'Dewan' :
+             language === 'ms' ? 'Lembaga' :
+             'المجلس'
+    }
   ];
 
   const filteredExecutives = selectedRole === 'all' 
@@ -88,46 +116,25 @@ const ExecutiveDetail = ({ language = "en", t, setCurrentPage, setLanguage, setB
 
   return (
     <div className="executive-detail-page">
-      {/* TOP BAR */}
-      <div className="top-bar">
-        <div className="container top-bar-inner">
-          <div className="top-left-links">
-            <a href="#join-business" onClick={(e) => { e.preventDefault(); document.getElementById('join-business')?.scrollIntoView({ behavior: 'smooth' }); }}>{t.topBar.startBusiness}</a>
-            <a href="#promotions" onClick={(e) => { e.preventDefault(); document.getElementById('promotions')?.scrollIntoView({ behavior: 'smooth' }); }}>{t.topBar.memberBenefits}</a>
-            <a href="#contact-us" onClick={(e) => { e.preventDefault(); document.getElementById('contact-us')?.scrollIntoView({ behavior: 'smooth' }); }}>{t.topBar.contact}</a>
-            <a href="#" onClick={(e) => { e.preventDefault(); setCurrentPage("about"); window.scrollTo({ top: 0, behavior: 'smooth' }); }}>{t.topBar.about}</a>
-          </div>
-          <div className="top-right-info">
-            <span>{t.topBar.email} info@happympm.com</span>
-            <span>{t.topBar.phone} 02-642-5425</span>
-          </div>
-        </div>
-      </div>
-
-      {/* NAVBAR */}
-      <NavBar language={language} t={t} setCurrentPage={setCurrentPage} setLanguage={setLanguage} setBusinessToolId={setBusinessToolId} />
-
       {/* MAIN CONTENT */}
       <main className="executive-detail-main">
         <div className="container">
           {/* HERO SECTION */}
           <section className="executive-detail-hero">
-            <h1 className="executive-detail-hero-title">Leadership Team</h1>
+            <h1 className="executive-detail-hero-title">
+              {language === 'th' ? 'ทีมผู้นำ' :
+               language === 'en' ? 'Leadership Team' :
+               language === 'id' ? 'Tim Kepemimpinan' :
+               language === 'ms' ? 'Pasukan Kepimpinan' :
+               'فريق القيادة'}
+            </h1>
             <p className="executive-detail-hero-subtitle">
-              Meet the visionary leaders driving Happy MPM's mission to deliver excellence and innovation.
+              {language === 'th' ? 'พบกับผู้นำที่มีวิสัยทัศน์ที่ขับเคลื่อนภารกิจของ Happy MPM ในการส่งมอบความเป็นเลิศและนวัตกรรม' :
+               language === 'en' ? "Meet the visionary leaders driving Happy MPM's mission to deliver excellence and innovation." :
+               language === 'id' ? 'Temui para pemimpin visioner yang mendorong misi Happy MPM untuk memberikan keunggulan dan inovasi.' :
+               language === 'ms' ? 'Temui pemimpin visioner yang mendorong misi Happy MPM untuk menyampaikan kecemerlangan dan inovasi.' :
+               'تعرف على القادة ذوي الرؤية الذين يقودون مهمة Happy MPM لتقديم التميز والابتكار.'}
             </p>
-          </section>
-
-          {/* ABOUT TEAM SECTION */}
-          <section className="executive-detail-about-team">
-            <div className="about-team-content">
-              <h2 className="about-team-title">Our Leadership Philosophy</h2>
-              <p className="about-team-text">
-                We believe in transparent, collaborative leadership that empowers our team to achieve excellence. 
-                Our executive team combines decades of industry experience with a commitment to innovation, 
-                customer satisfaction, and sustainable growth.
-              </p>
-            </div>
           </section>
 
           {/* FILTER SECTION */}
@@ -251,24 +258,11 @@ const ExecutiveDetail = ({ language = "en", t, setCurrentPage, setLanguage, setB
             </section>
           )}
 
-          {/* CTA SECTION */}
-          <section className="executive-detail-cta">
-            <div className="cta-content">
-              <h2 className="cta-title">Want to join our team?</h2>
-              <p className="cta-text">We're always looking for talented individuals to grow with us.</p>
-              <button 
-                className="cta-button"
-                onClick={() => {
-                  window.scrollTo(0, 0);
-                  setTimeout(() => { setCurrentPage("home"); }, 0);
-                }}
-              >
-                View Opportunities
-              </button>
-            </div>
-          </section>
         </div>
       </main>
+
+      {/* BUSINESS OPPORTUNITY SECTION */}
+      <BusinessOpportunity language={language} t={t} setCurrentPage={setCurrentPage} />
 
       {/* FOOTER */}
       <Footer t={t} language={language} setLanguage={setLanguage} setCurrentPage={setCurrentPage} />

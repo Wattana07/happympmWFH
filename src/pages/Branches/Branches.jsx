@@ -1,6 +1,5 @@
-import React, { useState, useMemo } from "react";
+import React, { useState } from "react";
 import "./branches.css";
-import NavBar from "../../components/NavBar/NavBar";
 import Footer from "../../components/Footer/Footer";
 
 const Branches = ({ language, t, setCurrentPage, setLanguage, setBusinessToolId }) => {
@@ -250,6 +249,50 @@ const Branches = ({ language, t, setCurrentPage, setLanguage, setBusinessToolId 
     "International branches": [
       {
         id: 20,
+        name: "Happy MPM Vientiane Branch (Laos)",
+        region: "International branches",
+        address: "Vientiane, Lao PDR",
+        phone: "020-5575-7776",
+        email: "laos@happympm.com",
+        businessHours: "9:00 a.m. - 6:00 p.m. *Closed: Every Thursday",
+        mapLink: "https://maps.google.com/?q=Happy+MPM+Vientiane+Laos",
+        logo: "🇱🇦",
+      },
+      {
+        id: 21,
+        name: "Happy MPM Pakse Branch (Laos)",
+        region: "International branches",
+        address: "Pakse, Champasak Province, Lao PDR",
+        phone: "020-5590-7177",
+        email: "pakse@happympm.com",
+        businessHours: "9:00 a.m. - 6:00 p.m. *Closed: Every Thursday",
+        mapLink: "https://maps.google.com/?q=Happy+MPM+Pakse+Laos",
+        logo: "🇱🇦",
+      },
+      {
+        id: 22,
+        name: "Happy MPM Savannakhet Branch (Laos)",
+        region: "International branches",
+        address: "Savannakhet Province, Lao PDR",
+        phone: "020-5554-3363",
+        email: "savannakhet@happympm.com",
+        businessHours: "9:00 a.m. - 6:00 p.m. *Closed: Every Thursday",
+        mapLink: "https://maps.google.com/?q=Happy+MPM+Savannakhet+Laos",
+        logo: "🇱🇦",
+      },
+      {
+        id: 23,
+        name: "Happy MPM Xieng Khouang Branch (Laos)",
+        region: "International branches",
+        address: "Xieng Khouang Province, Lao PDR",
+        phone: "020-5459-6199",
+        email: "xiengkhouang@happympm.com",
+        businessHours: "9:00 a.m. - 6:00 p.m. *Closed: Every Thursday",
+        mapLink: "https://maps.google.com/?q=Happy+MPM+Xieng+Khouang+Laos",
+        logo: "🇱🇦",
+      },
+      {
+        id: 24,
         name: "Happy MPM (Cambodia) Co., Ltd.",
         region: "International branches",
         address: "Otkide the Royal Villa [2004], No. SHK2-061, St Nakthe, Tragsang Chhouk Village, Sangkat Teuk Thla, Khan Sen Sok, Phnom Penh",
@@ -257,7 +300,7 @@ const Branches = ({ language, t, setCurrentPage, setLanguage, setBusinessToolId 
         email: "peh.cambodia@happympm.com",
         businessHours: "9:00 a.m. - 6:00 p.m.",
         mapLink: "https://maps.google.com/?q=Happy+MPM+Cambodia+Phnom+Penh",
-        logo: "🏢",
+        logo: "🇰🇭",
       },
     ],
   };
@@ -266,13 +309,20 @@ const Branches = ({ language, t, setCurrentPage, setLanguage, setBusinessToolId 
 
   return (
     <div className="branches-page">
-      <NavBar language={language} setLanguage={setLanguage} t={t} setCurrentPage={setCurrentPage} setBusinessToolId={setBusinessToolId} />
-      
       {/* Header */}
       <div className="branches-header">
         <div className="container">
-          <h1>{t.contactUs?.branches || "Office branches nationwide"}</h1>
-          <p>Find a Happy MPM office near you</p>
+          <h1>{t.contactUs?.branches || 
+               (language === 'th' ? 'สาขาทั่วประเทศ' :
+                language === 'en' ? 'Office branches nationwide' :
+                language === 'id' ? 'Cabang kantor di seluruh negeri' :
+                language === 'ms' ? 'Cawangan pejabat di seluruh negara' :
+                'فروع المكاتب في مختلف البلدان')}</h1>
+          <p>{language === 'th' ? 'ค้นหาสาขา Happy MPM ที่ใกล้คุณ' :
+              language === 'en' ? 'Find a Happy MPM office near you' :
+              language === 'id' ? 'Temukan kantor Happy MPM di dekat Anda' :
+              language === 'ms' ? 'Cari pejabat Happy MPM berhampiran anda' :
+              'ابحث عن مكتب Happy MPM بالقرب منك'}</p>
         </div>
       </div>
 
@@ -282,7 +332,11 @@ const Branches = ({ language, t, setCurrentPage, setLanguage, setBusinessToolId 
           <div className="branches-layout">
           {/* Sidebar - Region List */}
           <div className="branches-sidebar">
-            <h2>Region</h2>
+            <h2>{language === 'th' ? 'ภูมิภาค' :
+                 language === 'en' ? 'Region' :
+                 language === 'id' ? 'Wilayah' :
+                 language === 'ms' ? 'Wilayah' :
+                 'المنطقة'}</h2>
             <div className="region-list">
               {regionList.map((region) => (
                 <button
@@ -302,7 +356,11 @@ const Branches = ({ language, t, setCurrentPage, setLanguage, setBusinessToolId 
             <div className="region-header">
               <h2>{expandedRegion}</h2>
               <p className="branch-count">
-                {branchesData[expandedRegion].length} branch{branchesData[expandedRegion].length !== 1 ? "es" : ""}
+                {language === 'th' ? `${branchesData[expandedRegion].length} สาขา` :
+                 language === 'en' ? `${branchesData[expandedRegion].length} branch${branchesData[expandedRegion].length !== 1 ? "es" : ""}` :
+                 language === 'id' ? `${branchesData[expandedRegion].length} cabang` :
+                 language === 'ms' ? `${branchesData[expandedRegion].length} cawangan` :
+                 `${branchesData[expandedRegion].length} فرع`}
               </p>
             </div>
 
@@ -317,35 +375,75 @@ const Branches = ({ language, t, setCurrentPage, setLanguage, setBusinessToolId 
 
                   <div className="branch-card-body">
                     <div className="branch-info-item">
-                      <span className="branch-label">Address</span>
+                      <span className="branch-label">
+                        {language === 'th' ? 'ที่อยู่' :
+                         language === 'en' ? 'Address' :
+                         language === 'id' ? 'Alamat' :
+                         language === 'ms' ? 'Alamat' :
+                         'العنوان'}
+                      </span>
                       <p>{branch.address}</p>
                     </div>
 
                     <div className="branch-info-item">
-                      <span className="branch-label">Phone</span>
+                      <span className="branch-label">
+                        {language === 'th' ? 'โทรศัพท์' :
+                         language === 'en' ? 'Phone' :
+                         language === 'id' ? 'Telepon' :
+                         language === 'ms' ? 'Telefon' :
+                         'الهاتف'}
+                      </span>
                       <a href={`tel:${branch.phone}`}>{branch.phone}</a>
                     </div>
 
                     <div className="branch-info-item">
-                      <span className="branch-label">Email</span>
+                      <span className="branch-label">
+                        {language === 'th' ? 'อีเมล' :
+                         language === 'en' ? 'Email' :
+                         language === 'id' ? 'Email' :
+                         language === 'ms' ? 'E-mel' :
+                         'البريد الإلكتروني'}
+                      </span>
                       <a href={`mailto:${branch.email}`}>{branch.email}</a>
                     </div>
 
                     <div className="branch-info-item">
-                      <span className="branch-label">Business Hours</span>
+                      <span className="branch-label">
+                        {language === 'th' ? 'เวลาทำการ' :
+                         language === 'en' ? 'Business Hours' :
+                         language === 'id' ? 'Jam Kerja' :
+                         language === 'ms' ? 'Waktu Operasi' :
+                         'ساعات العمل'}
+                      </span>
                       <p>{branch.businessHours}</p>
                     </div>
 
                     <div className="branch-info-item">
-                      <span className="branch-label">Map</span>
+                      <span className="branch-label">
+                        {language === 'th' ? 'แผนที่' :
+                         language === 'en' ? 'Map' :
+                         language === 'id' ? 'Peta' :
+                         language === 'ms' ? 'Peta' :
+                         'الخريطة'}
+                      </span>
                       <a href={branch.mapLink} target="_blank" rel="noopener noreferrer" className="map-link">
-                        Click
+                        {language === 'th' ? 'คลิก' :
+                         language === 'en' ? 'Click' :
+                         language === 'id' ? 'Klik' :
+                         language === 'ms' ? 'Klik' :
+                         'انقر'}
                       </a>
                     </div>
                   </div>
 
                   <div className="branch-card-footer">
-                    <button className="btn-contact">Get Directions</button>
+                    <button className="btn-contact">
+                      {language === 'th' ? 'ดูเส้นทาง' :
+                       language === 'en' ? 'Get Directions' :
+                       language === 'id' ? 'Dapatkan Arah' :
+                       language === 'ms' ? 'Dapatkan Arah' :
+                       'الحصول على الاتجاهات'}
+                    </button>
                   </div>
                 </div>
               ))}
