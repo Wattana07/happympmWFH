@@ -1,0 +1,17 @@
+# Supabase Configuration
+VITE_SUPABASE_URL=https://YOUR_PROJECT_ID.supabase.co
+VITE_SUPABASE_ANON_KEY=your_supabase_anon_key_here
+
+# หรือใช้ชื่อนี้แทน
+# SUPABASE_URL=https://YOUR_PROJECT_ID.supabase.co
+# SUPABASE_ANON_KEY=your_supabase_anon_key_here
+
+# API Server Configuration
+API_PORT=3002
+
+# Allowed Origins (comma-separated)
+ALLOWED_ORIGINS=http://localhost:3000,https://yourdomain.com
+
+# API Keys (optional - comma-separated)
+# API_KEYS=key1,key2,key3
+

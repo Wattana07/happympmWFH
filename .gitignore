@@ -25,6 +25,5 @@ yarn-error.log*
 .vercel
 .env*.local
 
-# Large files
-*.pdf
-Manual MPM 2024.pdf
+.vercel
+.env*.local

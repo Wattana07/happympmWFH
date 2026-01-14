@@ -1,31 +1,13 @@
 {
-  "name": "happympm-admin",
   "version": 2,
-  "builds": [
+  "buildCommand": "npm run vercel-build",
+  "outputDirectory": "build",
+  "installCommand": "npm install",
+  "framework": "create-react-app",
+  "rewrites": [
     {
-      "src": "package.json",
-      "use": "@vercel/static-build",
-      "config": {
-        "distDir": "build"
-      }
-    }
-  ],
-  "routes": [
-    {
-      "src": "^/static/(.*)",
-      "dest": "/static/$1"
-    },
-    {
-      "src": "^/images/(.*)",
-      "dest": "/images/$1"
-    },
-    {
-      "src": "^/(.*)\\.(js|css|ico|png|jpg|jpeg|svg|webp|gif|woff|woff2)$",
-      "dest": "/$1.$2"
-    },
-    {
-      "src": ".*",
-      "dest": "/index.html"
+      "source": "/(.*)",
+      "destination": "/index.html"
     }
   ],
   "env": {
@@ -38,4 +20,3 @@
     }
   }
 }
-

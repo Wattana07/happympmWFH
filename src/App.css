@@ -365,6 +365,7 @@ body {
 /* News Dropdown Grid Layout - Amway Style */
 .news-dropdown-menu {
   min-width: 900px !important;
+  max-width: 95vw; /* Prevent overflow on smaller desktop */
   padding: 0 !important;
   display: grid !important;
   grid-template-columns: repeat(5, 1fr) !important;
@@ -636,7 +637,9 @@ body {
   position: absolute;
   left: calc(100% + 8px);
   top: 0;
-  min-width: 200px;
+  min-width: 240px; /* Increased width slightly for scrollbar */
+  max-height: 380px; /* Limit height to show approx 4 items + header */
+  overflow-y: auto; /* Enable vertical scrolling */
   background: rgba(255, 255, 255, 0.98);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
@@ -645,6 +648,26 @@ body {
     0 0 0 1px rgba(0, 67, 168, 0.08);
   padding: 6px;
   z-index: 50;
+  scrollbar-width: thin; /* Firefox */
+  scrollbar-color: #cbd5e1 transparent; /* Firefox */
+}
+
+/* Custom Scrollbar for Webkit */
+.news-submenu::-webkit-scrollbar {
+  width: 6px;
+}
+
+.news-submenu::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.news-submenu::-webkit-scrollbar-thumb {
+  background-color: #cbd5e1;
+  border-radius: 20px;
+}
+
+.news-submenu::-webkit-scrollbar-thumb:hover {
+  background-color: #94a3b8;
 }
 
 .news-submenu-item:hover .news-submenu {
@@ -1766,8 +1789,8 @@ body {
 
 /* ---------- RESPONSIVE ---------- */
 
-/* Desktop ≥ 769px */
-@media (min-width: 769px) {
+/* Desktop ≥ 1025px */
+@media (min-width: 1025px) {
   .hamburger-menu {
     display: none;
   }
@@ -1778,19 +1801,81 @@ body {
   }
 }
 
-/* Tablet / Mobile */
-@media (max-width: 1024px) {
+/* Laptop / Tablet Landscape (1025px - 1280px) */
+@media (min-width: 1025px) and (max-width: 1280px) {
   .container {
     padding: 0 24px;
+  }
+
+  .nav-link {
+    padding: 6px 8px;
+    font-size: 12px;
+  }
+
+  .nav-left-group {
+    gap: 16px;
+  }
+
+  .news-dropdown-menu {
+    min-width: 800px !important;
+    grid-template-columns: repeat(4, 1fr) !important;
+  }
+  
+  .product-grid {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    min-width: auto;
+  }
+}
+
+/* Tablet / Mobile (≤ 1024px) */
+@media (max-width: 1024px) {
+  .container {
+    padding: 0 20px;
   }
 
   .top-right-info span:first-child {
     display: none;
   }
 
-  .nav-link {
-    font-size: 12px;
-    padding: 6px 12px;
+  /* Switch to Mobile Menu logic earlier for Tablets */
+  .nav-center {
+    display: none;
+  }
+
+  .nav-right .btn-outline {
+    display: none;
+  }
+
+  .nav-right .btn-solid {
+    display: none;
+  }
+
+  .hamburger-menu {
+    display: flex;
+  }
+
+  .mobile-nav-backdrop.is-open {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.45);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    z-index: 200;
+  }
+
+  /* Adjust grids for Tablet */
+  .product-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    min-width: auto;
+    padding: 16px;
+  }
+
+  .brand-grid {
+    grid-template-columns: repeat(4, 1fr);
+    min-width: auto;
   }
 
   .products-row {
@@ -1805,20 +1890,6 @@ body {
   .product-image {
     width: 100px;
     height: 100px;
-  }
-
-  .products-arrow-next {
-    right: 8px;
-  }
-
-  .products-arrow-prev {
-    left: 8px;
-  }
-
-  .products-arrow {
-    width: 32px;
-    height: 32px;
-    font-size: 14px;
   }
 }
 
@@ -1897,16 +1968,37 @@ body {
 
   .hero {
     height: 50vh;
+    min-height: 400px;
+  }
+
+  .product-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    padding: 12px;
+  }
+
+  .brand-grid {
+    grid-template-columns: repeat(2, 1fr);
   }
 
   .product-card {
-    width: 110px;
-    min-width: 110px;
+    width: 130px;
+    min-width: 130px;
   }
 
   .product-image {
-    width: 90px;
-    height: 90px;
+    width: 100px;
+    height: 100px;
+  }
+  
+  .promotion-card {
+    min-width: 260px;
+    width: 260px;
+  }
+  
+  .join-business-card {
+    min-width: 260px;
+    width: 260px;
   }
 }
 

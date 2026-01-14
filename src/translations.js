@@ -255,6 +255,22 @@ export const translations = {
         },
         text: "ทายาทฝาแฝดได้เข้ารับตำแหน่งบริหารระดับสูง โดยหนึ่งในผู้บริหารดำรงตำแหน่งเลขาธิการสมาคมอุตสาหกรรมขายตรงไทย (TDIA) มีบทบาทสำคัญในการขับเคลื่อนธุรกิจยุคดิจิทัล",
       },
+      videos: {
+        sectionTitle: "วิดีโอความสำเร็จ",
+        sectionSubtitle: "ชมเรื่องราวการส่งต่อความสำเร็จและวิสัยทัศน์ของ Happy MPM จากรุ่นสู่รุ่น",
+        left: {
+          src: "https://youtu.be/VdnHNnMdhnw?si=5solmyIsGdb1sJ8h",
+          poster: "",
+          title: "การส่งต่อธุรกิจสู่รุ่นใหม่",
+          description: "เรื่องราวการพัฒนาธุรกิจและวิสัยทัศน์ในการขับเคลื่อน Happy MPM สู่ความสำเร็จในยุคดิจิทัล",
+        },
+        right: {
+          src: "https://youtu.be/v0opxNPCgP4?si=ziEozypM6zX8hm5N",
+          poster: "",
+          title: "พันธกิจและคุณค่าของเรา",
+          description: "การสร้างคุณค่าและส่งต่อความสำเร็จให้กับพันธมิตรและสมาชิกทุกคนในเครือข่าย Happy MPM",
+        },
+      },
     },
     // Vision Page
     visionPage: {
@@ -976,6 +992,22 @@ export const translations = {
           position: "Chief Marketing Officer (CMO)",
         },
         text: "The twin heirs have taken senior executive positions, with one serving as Secretary General of the Thai Direct Selling Industry Association (TDIA), playing a crucial role in driving digital-era business.",
+      },
+      videos: {
+        sectionTitle: "Success Videos",
+        sectionSubtitle: "Watch the stories of passing success and vision of Happy MPM from generation to generation",
+        left: {
+          src: "",
+          poster: "",
+          title: "",
+          description: "",
+        },
+        right: {
+          src: "",
+          poster: "",
+          title: "",
+          description: "",
+        },
       },
     },
     // Vision Page

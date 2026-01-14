@@ -1,38 +1,20 @@
 @echo off
 echo ========================================
-echo   Deploying Happy MPM - Admin Backend
+echo   Deploy Happy MPM - Admin (Backend)
+echo   Project ID: prj_Fyf2krDGJixz32zLnTrnV9VRGKvv
 echo ========================================
 echo.
 
-REM Copy vercel config for admin
-copy vercel-admin.json vercel.json
+echo Linking to Vercel project...
+vercel link --project prj_Fyf2krDGJixz32zLnTrnV9VRGKvv --yes
 
-echo Building for production (ADMIN)...
-set REACT_APP_MODE=admin
-call npm run build
-
-if %ERRORLEVEL% NEQ 0 (
-    echo.
-    echo ❌ Build failed!
-    pause
-    exit /b 1
-)
+echo.
+echo Deploying to production...
+vercel --prod --local-config vercel-admin.json
 
 echo.
 echo ========================================
-echo   Deploying to Vercel...
+echo   Deploy Complete!
 echo ========================================
-echo.
-
-vercel --prod
-
-echo.
-echo ========================================
-echo   Deployment Complete!
-echo ========================================
-echo.
-echo Admin site should be live at:
-echo https://happympm-admin.vercel.app
 echo.
 pause
-

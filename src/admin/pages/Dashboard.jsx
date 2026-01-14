@@ -3,9 +3,14 @@
  * Happy MPM CMS
  */
 
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext';
+import { supabase } from '../../lib/supabase';
+import {
+  getTotalPageViews,
+  getUniqueVisitors,
+} from '../../lib/api/analytics';
 import {
   Image,
   Eye,
@@ -15,11 +20,57 @@ import {
   UserCheck,
   Mail,
   Monitor,
+  Users,
+  FileText,
+  Calendar,
+  TrendingUp,
+  RefreshCw,
+  BarChart3,
 } from 'lucide-react';
 import './Dashboard.css';
 
 const Dashboard = () => {
   const { profile, user, isAdmin } = useAuth();
+  const [loading, setLoading] = useState(true);
+  const [stats, setStats] = useState({
+    totalViews: 0,
+    uniqueVisitors: 0,
+    totalUsers: 0,
+    totalNews: 0,
+    totalEvents: 0,
+  });
+
+  // Load dashboard stats
+  useEffect(() => {
+    const loadStats = async () => {
+      try {
+        setLoading(true);
+        
+        // Load all stats in parallel
+        const [totalViews, uniqueVisitors, usersCount, newsCount, eventsCount] = await Promise.all([
+          getTotalPageViews({ period: 'all' }).catch(() => 0),
+          getUniqueVisitors({ period: 'all' }).catch(() => 0),
+          supabase.from('profiles').select('id', { count: 'exact', head: true }).then(({ count }) => count || 0).catch(() => 0),
+          supabase.from('news').select('id', { count: 'exact', head: true }).then(({ count }) => count || 0).catch(() => 0),
+          supabase.from('calendar_events').select('id', { count: 'exact', head: true }).then(({ count }) => count || 0).catch(() => 0),
+        ]);
+
+        setStats({
+          totalViews: totalViews || 0,
+          uniqueVisitors: uniqueVisitors || 0,
+          totalUsers: usersCount || 0,
+          totalNews: newsCount || 0,
+          totalEvents: eventsCount || 0,
+        });
+      } catch (error) {
+        console.error('Error loading dashboard stats:', error);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    loadStats();
+  }, []);
 
   const getGreeting = () => {
     const hour = new Date().getHours();
@@ -102,6 +153,55 @@ const Dashboard = () => {
             ✨ คุณมีสิทธิ์เข้าถึงทุกฟีเจอร์รวมถึง ผู้ใช้งาน และ ตั้งค่าเว็บไซต์
           </div>
         )}
+      </div>
+
+      {/* Stats Grid */}
+      <div className="stats-grid">
+        <Link to="/admin/analytics" className="stat-card" style={{ textDecoration: 'none', color: 'inherit' }}>
+          <div className="stat-icon blue">
+            <Eye size={24} />
+          </div>
+          <div className="stat-content">
+            <div className="stat-value">{loading ? '...' : stats.totalViews.toLocaleString()}</div>
+            <div className="stat-label">จำนวนการเข้าชม</div>
+          </div>
+        </Link>
+        <Link to="/admin/analytics" className="stat-card" style={{ textDecoration: 'none', color: 'inherit' }}>
+          <div className="stat-icon green">
+            <Users size={24} />
+          </div>
+          <div className="stat-content">
+            <div className="stat-value">{loading ? '...' : stats.uniqueVisitors.toLocaleString()}</div>
+            <div className="stat-label">ผู้เข้าชมไม่ซ้ำ</div>
+          </div>
+        </Link>
+        <Link to="/admin/users" className="stat-card" style={{ textDecoration: 'none', color: 'inherit' }}>
+          <div className="stat-icon purple">
+            <UserCheck size={24} />
+          </div>
+          <div className="stat-content">
+            <div className="stat-value">{loading ? '...' : stats.totalUsers.toLocaleString()}</div>
+            <div className="stat-label">จำนวนผู้ใช้</div>
+          </div>
+        </Link>
+        <Link to="/admin/news" className="stat-card" style={{ textDecoration: 'none', color: 'inherit' }}>
+          <div className="stat-icon yellow">
+            <FileText size={24} />
+          </div>
+          <div className="stat-content">
+            <div className="stat-value">{loading ? '...' : stats.totalNews.toLocaleString()}</div>
+            <div className="stat-label">จำนวนข่าวสาร</div>
+          </div>
+        </Link>
+        <Link to="/admin/calendar-editor" className="stat-card" style={{ textDecoration: 'none', color: 'inherit' }}>
+          <div className="stat-icon blue">
+            <Calendar size={24} />
+          </div>
+          <div className="stat-content">
+            <div className="stat-value">{loading ? '...' : stats.totalEvents.toLocaleString()}</div>
+            <div className="stat-label">จำนวนกิจกรรม</div>
+          </div>
+        </Link>
       </div>
 
       {/* Quick Actions */}

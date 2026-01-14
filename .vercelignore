@@ -16,10 +16,14 @@ build
 *.md
 !README.md
 deploy-*.bat
+deploy-*.ps1
 DEPLOY*.md
-vercel-*.json
-!vercel.json
+VERCEL*.md
+*.pdf
+*.rar
+*.zip
 .pnp
 .pnp.js
-coverage
 .eslintcache
+TravelRewards-main
+httpshappympm.netlify.app

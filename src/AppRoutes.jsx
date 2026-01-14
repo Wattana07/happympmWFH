@@ -2,6 +2,7 @@ import React, { useState, useEffect } from "react";
 import { Routes, Route, useLocation, useNavigate } from "react-router-dom";
 import { translations } from "./translations";
 import { useTranslations } from "./hooks/useTranslations";
+import { usePageTracking } from "./hooks/usePageTracking";
 import NavBar from "./components/NavBar/NavBar";
 import App from "./App";
 import { ROUTES } from "./routes";
@@ -54,8 +55,26 @@ const AppRoutes = () => {
   
   const isDetailPage = location.pathname !== "/";
   
-  // Check if we're on TravelRewards pages - hide main NavBar
-  const isTravelRewardsPage = location.pathname.startsWith('/travel-rewards');
+  // Check if we're on admin routes
+  // Include standalone admin routes (live-editor, login, builder, section-order, article-editor, social-activity-editor, etc.)
+  const adminPaths = [
+    '/admin', 
+    '/live-editor', 
+    '/login', 
+    '/builder', 
+    '/section-order', 
+    '/article-editor',
+    '/social-activity-editor',
+    '/knowledge-base-editor',
+    '/business-tool-editor'
+  ];
+  const isAdminRoute = adminPaths.some(path => location.pathname.startsWith(path));
+
+  // Check if we're on TravelRewards routes (standalone page, no NavBar)
+  const isTravelRewardsRoute = location.pathname.startsWith('/TravelRewards');
+
+  // Track page views for public site
+  usePageTracking({ userType: 'public', enabled: !isAdminRoute && !isTravelRewardsRoute });
 
   // Scroll detection for sections on home page
   useEffect(() => {
@@ -181,24 +200,6 @@ const AppRoutes = () => {
   // Debug: แสดงชื่อหน้าปัจจุบัน (สามารถใช้สำหรับ analytics หรือ breadcrumb)
   // console.log('Current Page:', currentPageName, '| Path:', location.pathname);
 
-  // Check if we're on admin routes
-  // Include standalone admin routes (live-editor, login, builder, section-order, article-editor, social-activity-editor, etc.)
-  const adminPaths = [
-    '/admin', 
-    '/live-editor', 
-    '/login', 
-    '/builder', 
-    '/section-order', 
-    '/article-editor',
-    '/social-activity-editor',
-    '/knowledge-base-editor',
-    '/business-tool-editor'
-  ];
-  const isAdminRoute = adminPaths.some(path => location.pathname.startsWith(path));
-
-  // Check if we're on Travel Rewards routes (standalone page, no NavBar)
-  const isTravelRewardsRoute = location.pathname.startsWith('/TravelRewards');
-
   // If admin route, render AdminApp directly (it has its own Routes)
   if (isAdminRoute) {
     return <AdminApp />;
@@ -216,7 +217,7 @@ const AppRoutes = () => {
   return (
     <>
       {/* Hide main NavBar on TravelRewards pages */}
-      {!isTravelRewardsPage && (
+      {!isTravelRewardsRoute && (
         <NavBar 
           language={language}
           t={navBarT}

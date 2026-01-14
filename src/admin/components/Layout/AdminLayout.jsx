@@ -8,6 +8,7 @@
 import React, { useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../contexts/AuthContext';
+import { usePageTracking } from '../../../hooks/usePageTracking';
 import {
   LayoutDashboard,
   Image,
@@ -27,6 +28,8 @@ import {
   MessageCircle,
   BookOpen,
   Languages,
+  BarChart3,
+  Server,
 } from 'lucide-react';
 import './AdminLayout.css';
 
@@ -52,6 +55,9 @@ const AdminLayout = ({ children, basePath = '/admin' }) => {
   const navigate = useNavigate();
   const [sidebarOpen, setSidebarOpen] = useState(true);
   const [userMenuOpen, setUserMenuOpen] = useState(false);
+
+  // Track page views for admin panel
+  usePageTracking({ userType: 'admin', enabled: true });
 
   // Use basePath for navigation
   const adminPath = isStandalone ? '' : basePath;
@@ -111,6 +117,18 @@ const AdminLayout = ({ children, basePath = '/admin' }) => {
       path: `${adminPath}/users`,
       label: 'ผู้ใช้งาน',
       icon: Users,
+      adminOnly: true,
+    },
+    {
+      path: `${adminPath}/analytics`,
+      label: 'สถิติการเข้าชม',
+      icon: BarChart3,
+      adminOnly: true,
+    },
+    {
+      path: `${adminPath}/status`,
+      label: 'สถานะเว็บไซต์',
+      icon: Server,
       adminOnly: true,
     },
     {

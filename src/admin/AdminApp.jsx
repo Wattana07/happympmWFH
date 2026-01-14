@@ -39,6 +39,8 @@ const ActivityLog = lazy(() => import('./pages/ActivityLog'));
 const Backup = lazy(() => import('./pages/Backup'));
 const ChatManager = lazy(() => import('./pages/ChatManager'));
 const HelpGuide = lazy(() => import('./pages/HelpGuide'));
+const Analytics = lazy(() => import('./pages/Analytics'));
+const Status = lazy(() => import('./pages/Status'));
 
 // Loading component
 const LoadingSpinner = () => (
@@ -303,6 +305,58 @@ const AdminApp = () => {
         {/* Chat Manager */}
         <Route path="/chat" element={<PagesWithLayout><Suspense fallback={<LoadingSpinner />}><ChatManager /></Suspense></PagesWithLayout>} />
         <Route path="/admin/chat" element={<PagesWithLayout><Suspense fallback={<LoadingSpinner />}><ChatManager /></Suspense></PagesWithLayout>} />
+        
+        {/* Analytics (Admin only) */}
+        <Route 
+          path="/analytics" 
+          element={
+            <PagesWithLayout>
+              <ProtectedRoute requiredRoles={['admin']}>
+                <Suspense fallback={<LoadingSpinner />}>
+                  <Analytics />
+                </Suspense>
+              </ProtectedRoute>
+            </PagesWithLayout>
+          } 
+        />
+        <Route 
+          path="/admin/analytics" 
+          element={
+            <PagesWithLayout>
+              <ProtectedRoute requiredRoles={['admin']}>
+                <Suspense fallback={<LoadingSpinner />}>
+                  <Analytics />
+                </Suspense>
+              </ProtectedRoute>
+            </PagesWithLayout>
+          } 
+        />
+        
+        {/* Status (Admin only) */}
+        <Route 
+          path="/status" 
+          element={
+            <PagesWithLayout>
+              <ProtectedRoute requiredRoles={['admin']}>
+                <Suspense fallback={<LoadingSpinner />}>
+                  <Status />
+                </Suspense>
+              </ProtectedRoute>
+            </PagesWithLayout>
+          } 
+        />
+        <Route 
+          path="/admin/status" 
+          element={
+            <PagesWithLayout>
+              <ProtectedRoute requiredRoles={['admin']}>
+                <Suspense fallback={<LoadingSpinner />}>
+                  <Status />
+                </Suspense>
+              </ProtectedRoute>
+            </PagesWithLayout>
+          } 
+        />
         
         {/* Activity Log (Admin only) */}
         <Route 
