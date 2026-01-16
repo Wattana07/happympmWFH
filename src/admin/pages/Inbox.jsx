@@ -19,11 +19,7 @@ import {
   User,
   Phone,
   Calendar,
-  ChevronDown,
-  ChevronUp,
   X,
-  Check,
-  Filter,
 } from 'lucide-react';
 import './Inbox.css';
 
@@ -33,7 +29,7 @@ const Inbox = () => {
   const [searchTerm, setSearchTerm] = useState('');
   const [filterStatus, setFilterStatus] = useState('all');
   const [selectedMessage, setSelectedMessage] = useState(null);
-  const [expandedId, setExpandedId] = useState(null);
+  // const [expandedId, setExpandedId] = useState(null); // Not used
 
   // Load messages from Supabase
   const loadMessages = useCallback(async () => {

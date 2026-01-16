@@ -3,7 +3,7 @@
  * ระบบแชทแบบ Realtime - เชื่อมต่อกับหลังบ้านผ่าน Supabase
  */
 
-import React, { useState, useEffect, useRef, useCallback } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import { supabase } from "../../lib/supabase";
 import "./chatSystem.css";
 

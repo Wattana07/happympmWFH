@@ -17,7 +17,6 @@ import {
   X,
   RefreshCw,
   Link,
-  Calendar,
 } from 'lucide-react';
 import { supabase } from '../../lib/supabase';
 import './PromotionsEditor.css';

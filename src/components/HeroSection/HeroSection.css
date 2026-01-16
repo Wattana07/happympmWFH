@@ -3,46 +3,77 @@
  * สไตล์สำหรับ Hero Section ที่ดึงจาก CMS
  */
 
+/* Hero Section - Override App.css */
+main.hero,
 .hero {
-  position: relative;
-  width: 100%;
-  height: 100vh;
-  min-height: 500px;
-  overflow: hidden;
+  position: relative !important;
+  width: 100% !important;
+  height: 100vh !important;
+  min-height: 500px !important;
+  overflow: hidden !important;
+  /* ปรับ display เป็น block เพื่อไม่ให้โดน Flexbox บีบ */
+  display: block !important; 
+  background: #000000 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  left: 0 !important;
 }
 
 .hero-video,
 .hero-image {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  z-index: 1;
+  position: absolute !important;
+  top: 50% !important;
+  left: 50% !important;
+  transform: translate(-50%, -50%) !important; /* จัดให้อยู่กึ่งกลางเสมอ */
+  width: 100% !important;
+  height: 100% !important;
+  min-width: 100% !important;
+  min-height: 100% !important;
+  object-fit: cover !important; /* สำคัญ: ตัดขอบวิดีโอให้เต็มจอพอดี */
+  z-index: 1 !important;
 }
 
+/* Ensure video fills container properly - override App.css */
+.hero-video {
+  width: 100% !important;
+  height: 100% !important;
+  min-width: 100% !important;
+  min-height: 100% !important;
+  top: 0 !important;
+  left: 0 !important;
+  transform: none !important; /* Override App.css translate */
+}
+
+/* Ensure image fills container properly */
+.hero-image {
+  width: 100% !important;
+  height: 100% !important;
+  min-width: 100% !important;
+  min-height: 100% !important;
+  top: 0 !important;
+  left: 0 !important;
+}
 .hero-overlay {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
+  position: absolute !important;
+  top: 0 !important;
+  left: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
   background: #000000;
-  /* opacity controlled by inline style from CMS */
-  z-index: 2;
+  z-index: 2 !important;
 }
 
 .hero-content {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
+  position: absolute !important;
+  top: 50% !important;
+  left: 50% !important;
+  transform: translate(-50%, -50%) !important;
+  width: 100% !important;
+  max-width: 800px !important;
   text-align: center;
   color: white;
-  z-index: 3;
-  max-width: 800px;
-  padding: 20px;
+  z-index: 3 !important;
+  padding: 0 20px;
 }
 
 .hero-title {
@@ -124,6 +155,9 @@
   background: white;
   color: #1e293b;
 }
+
+
+
 
 @keyframes fadeInUp {
   from {

@@ -5,7 +5,7 @@
 
 import React, { useState, useEffect, useRef } from 'react';
 import { 
-  Calendar, Plus, Edit2, Trash2, Save, X, Clock, MapPin, User, FileText,
+  Calendar, Plus, Edit2, Trash2, Save, X, Clock, MapPin, User,
   ChevronLeft, ChevronRight, Check, AlertCircle, Eye, EyeOff, Image, Upload
 } from 'lucide-react';
 import { uploadFile } from '../../lib/api/media';
@@ -79,6 +79,7 @@ const CalendarEditor = () => {
   // Load events
   useEffect(() => {
     loadEvents();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [currentMonth, currentYear]);
 
   // Close popup when clicking outside

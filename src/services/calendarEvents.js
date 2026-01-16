@@ -329,7 +329,7 @@ export const formatEventsForFrontend = (dbEvents) => {
   return dbEvents.map(formatEventForFrontend);
 };
 
-export default {
+const calendarEventsService = {
   getCalendarEvents,
   getCalendarEventById,
   getEventsByMonth,
@@ -345,4 +345,6 @@ export default {
   formatEventForFrontend,
   formatEventsForFrontend,
 };
+
+export default calendarEventsService;
 

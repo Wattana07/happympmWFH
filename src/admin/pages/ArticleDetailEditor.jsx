@@ -66,7 +66,7 @@ const ArticleDetailEditor = () => {
   const [isUploading, setIsUploading] = useState(false);
   const [publicPort, setPublicPort] = useState(3000);
   const [previewKey, setPreviewKey] = useState(0); // For forcing iframe refresh
-  const [editorContent, setEditorContent] = useState(''); // Separate state for editor display
+  const [, setEditorContent] = useState(''); // Separate state for editor display (only setter used)
   const [customPreviewUrl, setCustomPreviewUrl] = useState('');
   const [showUrlInput, setShowUrlInput] = useState(false);
 

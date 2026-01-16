@@ -14,7 +14,6 @@ import {
   ChevronUp,
   ChevronDown,
   X,
-  Link,
   Wrench,
   Search,
 } from 'lucide-react';

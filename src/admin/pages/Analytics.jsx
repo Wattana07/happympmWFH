@@ -11,8 +11,6 @@ import {
   Bar,
   LineChart,
   Line,
-  PieChart,
-  Pie,
   Cell,
   XAxis,
   YAxis,
@@ -25,15 +23,12 @@ import {
   Eye,
   Users,
   Calendar,
-  MapPin,
-  User,
   RefreshCw,
   TrendingUp,
   Clock,
   Globe,
 } from 'lucide-react';
 import {
-  getAnalyticsStats,
   getTotalPageViews,
   getUniqueVisitors,
   getDailyStats,
@@ -111,7 +106,7 @@ const Analytics = () => {
 
   // Colors for charts
   const COLORS = ['#3b82f6', '#10b981', '#f59e0b', '#ef4444', '#8b5cf6', '#ec4899'];
-  const PIE_COLORS = ['#3b82f6', '#10b981', '#f59e0b', '#ef4444', '#8b5cf6', '#ec4899', '#06b6d4', '#f97316'];
+  // const PIE_COLORS = ['#3b82f6', '#10b981', '#f59e0b', '#ef4444', '#8b5cf6', '#ec4899', '#06b6d4', '#f97316']; // Not used
 
   // Format date for display
   const formatDate = (dateString) => {

@@ -16,7 +16,6 @@ import {
   Mail,
   Calendar,
   Search,
-  Plus,
   Trash2,
   X,
   Check,

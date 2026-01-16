@@ -58,7 +58,7 @@ export const uploadFile = async (file, folder = 'uploads', userId) => {
   const fileName = `${folder}/${Date.now()}-${Math.random().toString(36).substring(7)}.${fileExt}`;
 
   // Upload to Supabase Storage
-  const { data: uploadData, error: uploadError } = await supabase.storage
+  const { error: uploadError } = await supabase.storage
     .from(BUCKET_NAME)
     .upload(fileName, file, {
       cacheControl: '3600',

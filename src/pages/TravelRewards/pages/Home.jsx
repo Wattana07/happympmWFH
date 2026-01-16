@@ -179,7 +179,9 @@ const Home = () => {
 
                   <div className="position-relative mt-4">
                     <img src="/assets/img/Image_25680304_110734_982.png" className="img-fluid" alt="" />
-                    <a href="https://www.youtube.com/watch?v=wpUE_C7_Br8" className="glightbox play-btn"></a>
+                    <a href="https://www.youtube.com/watch?v=wpUE_C7_Br8" className="glightbox play-btn" aria-label="Play video">
+                      <span className="sr-only">Play video</span>
+                    </a>
                   </div>
                 </div>
               </div>

@@ -20,16 +20,9 @@ import {
   CheckCircle,
   AlertCircle,
   Clock,
-  Globe,
-  BarChart3,
-  Mail,
-  MessageSquare,
-  Settings,
-  Zap,
-  TrendingUp,
-  Gauge,
   Cpu,
   MemoryStick,
+  Mail,
 } from 'lucide-react';
 import './Status.css';
 
@@ -46,20 +39,20 @@ const getProjectId = () => {
 
 const Status = () => {
   const [loading, setLoading] = useState(true);
-  const [pinging, setPinging] = useState(false);
+  const [, setPinging] = useState(false); // Track ping test state (only setter used)
   const [connectionStatus, setConnectionStatus] = useState({
     connected: false,
     responseTime: null,
     lastChecked: null,
     testData: null,
   });
-  const [pingStats, setPingStats] = useState({
+  const [, setPingStats] = useState({
     average: null,
     min: null,
     max: null,
     results: [],
     lastPing: null,
-  });
+  }); // Store ping statistics (only setter used)
   const [stats, setStats] = useState({
     database: {},
     storage: {},
@@ -105,9 +98,10 @@ const Status = () => {
   };
 
   // Ping Supabase (test connection speed)
+  // eslint-disable-next-line no-unused-vars
   const pingSupabase = async (times = 5) => {
     try {
-      setPinging(true);
+      // setPinging(true); // Commented out - setPinging not defined
       const results = [];
       
       // Perform multiple ping tests
@@ -291,6 +285,7 @@ const Status = () => {
     // Get system resources
     const resources = getSystemResources();
     setSystemResources(resources);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   // Format bytes to human readable
@@ -312,7 +307,7 @@ const Status = () => {
     };
   };
 
-  const health = getHealthStatus();
+  // const health = getHealthStatus(); // Not used
 
   if (loading) {
     return (

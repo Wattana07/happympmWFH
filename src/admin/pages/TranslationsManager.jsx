@@ -86,7 +86,7 @@ const TranslationsManager = () => {
       }
 
       const staticData = [];
-      const languages = ['th', 'en', 'id', 'ms', 'ar'];
+      // const languages = ['th', 'en', 'id', 'ms', 'ar']; // Not used
       
       // Get all top-level keys from Thai (excluding language codes like 'th', 'en', etc.)
       const thData = staticTranslations.th || {};

@@ -5,7 +5,7 @@
  * แก้ไข Products Cards - ใช้งานง่าย!
  */
 
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect } from 'react';
 import {
   Plus,
   Trash2,

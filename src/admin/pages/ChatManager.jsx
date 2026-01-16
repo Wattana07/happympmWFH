@@ -17,11 +17,7 @@ import {
   User,
   Phone,
   Mail,
-  Clock,
-  Check,
   X,
-  Archive,
-  Filter,
   Circle,
 } from 'lucide-react';
 import './ChatManager.css';

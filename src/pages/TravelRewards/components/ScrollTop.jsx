@@ -24,16 +24,13 @@ const ScrollTop = () => {
   }
 
   return (
-    <a
-      href="#"
+    <button
+      type="button"
       className={`scroll-top d-flex align-items-center justify-content-center ${isVisible ? 'active' : ''}`}
-      onClick={(e) => {
-        e.preventDefault()
-        scrollToTop()
-      }}
+      onClick={scrollToTop}
     >
       <i className="bi bi-arrow-up-short"></i>
-    </a>
+    </button>
   )
 }
 

@@ -120,7 +120,7 @@ export const logDelete = async (entityType, entityId, entityName) => {
   });
 };
 
-export default {
+const activityLogger = {
   logActivity,
   logLogin,
   logLogout,
@@ -128,4 +128,6 @@ export default {
   logUpdate,
   logDelete,
 };
+
+export default activityLogger;
 

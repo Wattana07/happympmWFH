@@ -13,7 +13,6 @@ import {
   Edit,
   Trash2,
   Copy,
-  Eye,
   EyeOff,
   MoreVertical,
   FileText,

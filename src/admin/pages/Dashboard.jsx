@@ -23,9 +23,6 @@ import {
   Users,
   FileText,
   Calendar,
-  TrendingUp,
-  RefreshCw,
-  BarChart3,
 } from 'lucide-react';
 import './Dashboard.css';
 

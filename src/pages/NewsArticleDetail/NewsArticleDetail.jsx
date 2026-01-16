@@ -6,7 +6,6 @@
 import React, { useState, useEffect, useMemo, useCallback } from "react";
 import { useNavigate } from "react-router-dom";
 import Footer from "../../components/Footer/Footer";
-import { supabase } from "../../lib/supabase";
 import { getAllHomeContent } from "../../lib/api/content";
 import "./newsArticleDetail.css";
 

@@ -3,7 +3,6 @@
  * API สำหรับดึงข้อมูลกิจกรรมเพื่อสังคม (CSR) และแปลงเป็นข่าว
  */
 
-import { supabase } from '../supabase';
 import { getAllHomeContent } from './content';
 
 /**
@@ -153,8 +152,10 @@ export const getSocialActivities = async (language = 'th') => {
   }
 };
 
-export default {
+const socialActivityAPI = {
   getSocialActivitiesAsNews,
   getSocialActivities,
 };
+
+export default socialActivityAPI;
 

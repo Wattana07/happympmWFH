@@ -18,13 +18,10 @@ import {
   Trash2,
   GripVertical,
   Link2,
-  Palette,
-  Move,
   Eye,
   EyeOff,
   ChevronUp,
   ChevronDown,
-  AlertCircle,
 } from 'lucide-react';
 import { supabase } from '../../lib/supabase';
 import './HeroEditor.css';
@@ -129,7 +126,7 @@ const HeroEditor = ({ content, onChange, language }) => {
       console.log('Uploading file:', fileName, 'Size:', formatFileSize(file.size));
 
       // Upload using Supabase client
-      const { data, error } = await supabase.storage
+      const { error } = await supabase.storage
         .from('media')
         .upload(fileName, file, {
           cacheControl: '3600',

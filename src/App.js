@@ -3,17 +3,7 @@ import "./App.css";
 import { useNavigate, useParams, useLocation } from "react-router-dom";
 // Note: translations import removed - ใช้ t จาก props แทน (มาจาก CMS หรือ static)
 import Intro from "./components/Intro/Intro"; // <-- ดึง intro แยกไฟล์
-import NewsArticles from "./components/NewsArticles/NewsArticles";
-import BusinessTools from "./components/BusinessTools/BusinessTools";
-import KnowledgeBase from "./components/KnowledgeBase/KnowledgeBase";
-import BusinessOpportunity from "./components/BusinessOpportunity/BusinessOpportunity";
-import ContactUs from "./components/ContactUs/ContactUs";
-import Footer from "./components/Footer/Footer";
 import ChatSystem from "./components/ChatSystem/ChatSystem";
-import HeroSection from "./components/HeroSection/HeroSection";
-import ProductsSection from "./components/ProductsSection/ProductsSection";
-import PromotionsSection from "./components/PromotionsSection/PromotionsSection";
-import TravelRewardsSection from "./components/TravelRewardsSection/TravelRewardsSection";
 import AwardsDetail from "./pages/AwardsDetail/AwardsDetail";
 import SocialActivity from "./pages/SocialActivity/SocialActivity";
 import SocialActivityDetail from "./pages/SocialActivityDetail/SocialActivityDetail";
@@ -37,12 +27,12 @@ import OrderedSections from "./components/OrderedSections/OrderedSections";
 function App({ language, setLanguage, t, footerT }) {
   const navigate = useNavigate();
   const location = useLocation();
-  const { page, id } = useParams();
 
   const [businessToolId, setBusinessToolId] = useState(1);
-  const [mobileProductOpen, setMobileProductOpen] = useState(false);
-  const [mobileBusinessOpen, setMobileBusinessOpen] = useState(false);
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  // Menu state variables - kept for future use
+  // const [mobileProductOpen, setMobileProductOpen] = useState(false);
+  // const [mobileBusinessOpen, setMobileBusinessOpen] = useState(false);
+  // const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [desktopProductOpen, setDesktopProductOpen] = useState(false);
   const [desktopBusinessOpen, setDesktopBusinessOpen] = useState(false);
   const [langDropdownOpen, setLangDropdownOpen] = useState(false);
@@ -53,10 +43,10 @@ function App({ language, setLanguage, t, footerT }) {
   const [businessId, setBusinessId] = useState(1);
   const [promotionId, setPromotionId] = useState(1);
   const [knowledgeArticleId, setKnowledgeArticleId] = useState(1);
-  const [promotionsScrolled, setPromotionsScrolled] = useState(false);
-  const [activePromotionDot, setActivePromotionDot] = useState(0);
-  const [productsScrolled, setProductsScrolled] = useState(false);
-  const [activeProductDot, setActiveProductDot] = useState(0);
+  const [, setPromotionsScrolled] = useState(false);
+  const [, setActivePromotionDot] = useState(0);
+  const [, setProductsScrolled] = useState(false);
+  const [, setActiveProductDot] = useState(0);
   // joinBusinessScrolled and activeJoinBusinessDot moved to TravelRewardsSection
   const promotionsRowRef = useRef(null);
   const productsRowRef = useRef(null);
@@ -71,7 +61,6 @@ function App({ language, setLanguage, t, footerT }) {
 
   // Use translations from props (มาจาก CMS merge กับ static หรือ static เท่านั้น)
   // t จะมาจาก contentT (CMS merge static) หรือ staticT (static เท่านั้น)
-  const currentT = t || {};
 
   // Update currentPage based on hash URL
   useEffect(() => {
@@ -127,28 +116,7 @@ function App({ language, setLanguage, t, footerT }) {
     };
   }, []);
 
-  const scrollToNext = () => {
-    if (promotionsRowRef.current) {
-      const cardWidth = 400; // width of each card
-      const gap = 24; // gap between cards
-      const scrollAmount = (cardWidth + gap) * 3; // เลื่อนไป 3 การ์ดเพื่อเห็นการ์ดที่ 4 แบบเต็ม
-      
-      // ตั้ง flag เพื่อป้องกัน scroll event listener override
-      isPromotionScrollingRef.current = true;
-      
-      promotionsRowRef.current.scrollTo({
-        left: scrollAmount,
-        behavior: 'smooth'
-      });
-      setPromotionsScrolled(true);
-      setActivePromotionDot(1);
-      
-      // รีเซ็ต flag หลังจาก scroll เสร็จ
-      setTimeout(() => {
-        isPromotionScrollingRef.current = false;
-      }, 600);
-    }
-  };
+  // scrollToNext function removed - not used
 
   const handleBackToTop = () => {
     console.log("Back to top clicked");
@@ -176,65 +144,11 @@ function App({ language, setLanguage, t, footerT }) {
     });
   };
 
-  const scrollToPrev = () => {
-    if (promotionsRowRef.current) {
-      // ตั้ง flag เพื่อป้องกัน scroll event listener override
-      isPromotionScrollingRef.current = true;
-      
-      promotionsRowRef.current.scrollTo({
-        left: 0,
-        behavior: 'smooth'
-      });
-      setPromotionsScrolled(false);
-      setActivePromotionDot(0);
-      
-      // รีเซ็ต flag หลังจาก scroll เสร็จ
-      setTimeout(() => {
-        isPromotionScrollingRef.current = false;
-      }, 600);
-    }
-  };
+  // scrollToPrev function removed - not used
 
-  const scrollToSlide = (slideIndex) => {
-    if (promotionsRowRef.current) {
-      const cardWidth = 400;
-      const gap = 24;
-      
-      // ตั้ง flag เพื่อป้องกัน scroll event listener override
-      isPromotionScrollingRef.current = true;
-      
-      // อัปเดต state ทันที
-      setActivePromotionDot(slideIndex);
-      
-      if (slideIndex === 0) {
-        // เลื่อนกลับไปจุดเริ่มต้น (การ์ด 1-3)
-        promotionsRowRef.current.scrollTo({
-          left: 0,
-          behavior: 'smooth'
-        });
-        setPromotionsScrolled(false);
-      } else {
-        // เลื่อนไปการ์ดที่ 4 แบบเต็ม
-        const scrollAmount = (cardWidth + gap) * 3; // เลื่อนไป 3 การ์ดเพื่อเห็นการ์ดที่ 4 แบบเต็ม
-        promotionsRowRef.current.scrollTo({
-          left: scrollAmount,
-          behavior: 'smooth'
-        });
-        setPromotionsScrolled(true);
-      }
-      
-      // รีเซ็ต flag หลังจาก scroll เสร็จ
-      setTimeout(() => {
-        isPromotionScrollingRef.current = false;
-      }, 600);
-    }
-  };
+  // scrollToSlide function removed - not used
 
-  const closeMobileMenu = () => {
-    setMobileMenuOpen(false);
-    setMobileProductOpen(false);
-    setMobileBusinessOpen(false);
-  };
+  // closeMobileMenu function removed - not used
 
   // Handle click outside for desktop dropdowns (mobile/touch devices)
   useEffect(() => {
@@ -306,93 +220,19 @@ function App({ language, setLanguage, t, footerT }) {
     };
 
     if (promotionsRowRef.current) {
-      promotionsRowRef.current.addEventListener('scroll', handleScroll);
+      const currentRef = promotionsRowRef.current;
+      currentRef.addEventListener('scroll', handleScroll);
       // เรียก handleScroll ทันทีเพื่ออัปเดต state เริ่มต้น
       handleScroll();
       return () => {
-        if (promotionsRowRef.current) {
-          promotionsRowRef.current.removeEventListener('scroll', handleScroll);
+        if (currentRef) {
+          currentRef.removeEventListener('scroll', handleScroll);
         }
       };
     }
   }, []);
 
-  // Products scroll functions
-  const scrollProductsNext = () => {
-    if (productsRowRef.current) {
-      const cardWidth = 160;
-      const gap = 20;
-      const scrollAmount = (cardWidth + gap) * 3; // เลื่อนไป 3 การ์ด
-      
-      // ตั้ง flag เพื่อป้องกัน scroll event listener override
-      isProductScrollingRef.current = true;
-      
-      productsRowRef.current.scrollTo({
-        left: scrollAmount,
-        behavior: 'smooth'
-      });
-      setProductsScrolled(true);
-      setActiveProductDot(1);
-      
-      // รีเซ็ต flag หลังจาก scroll เสร็จ
-      setTimeout(() => {
-        isProductScrollingRef.current = false;
-      }, 600);
-    }
-  };
-
-  const scrollProductsPrev = () => {
-    if (productsRowRef.current) {
-      // ตั้ง flag เพื่อป้องกัน scroll event listener override
-      isProductScrollingRef.current = true;
-      
-      productsRowRef.current.scrollTo({
-        left: 0,
-        behavior: 'smooth'
-      });
-      setProductsScrolled(false);
-      setActiveProductDot(0);
-      
-      // รีเซ็ต flag หลังจาก scroll เสร็จ
-      setTimeout(() => {
-        isProductScrollingRef.current = false;
-      }, 600);
-    }
-  };
-
-  const scrollProductsToSlide = (slideIndex) => {
-    if (productsRowRef.current) {
-      const cardWidth = 160;
-      const gap = 20;
-      
-      // ตั้ง flag เพื่อป้องกัน scroll event listener override
-      isProductScrollingRef.current = true;
-      
-      // อัปเดต state ทันที
-      setActiveProductDot(slideIndex);
-      
-      if (slideIndex === 0) {
-        productsRowRef.current.scrollTo({
-          left: 0,
-          behavior: 'smooth'
-        });
-        setProductsScrolled(false);
-      } else {
-        // เลื่อนไปการ์ดที่ 4 (index 3) เพื่อแสดงการ์ด 4-5
-        const scrollAmount = (cardWidth + gap) * 3; // เลื่อนไป 3 การ์ด
-        productsRowRef.current.scrollTo({
-          left: scrollAmount,
-          behavior: 'smooth'
-        });
-        setProductsScrolled(true);
-      }
-      
-      // รีเซ็ต flag หลังจาก scroll เสร็จ
-      setTimeout(() => {
-        isProductScrollingRef.current = false;
-      }, 600);
-    }
-  };
+  // Products scroll functions removed - not used
 
   // Handle scroll position for products
   useEffect(() => {
@@ -419,12 +259,13 @@ function App({ language, setLanguage, t, footerT }) {
     };
 
     if (productsRowRef.current) {
-      productsRowRef.current.addEventListener('scroll', handleScroll);
+      const currentRef = productsRowRef.current;
+      currentRef.addEventListener('scroll', handleScroll);
       // เรียก handleScroll ทันทีเพื่ออัปเดต state เริ่มต้น
       handleScroll();
       return () => {
-        if (productsRowRef.current) {
-          productsRowRef.current.removeEventListener('scroll', handleScroll);
+        if (currentRef) {
+          currentRef.removeEventListener('scroll', handleScroll);
         }
       };
     }

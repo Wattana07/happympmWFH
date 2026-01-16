@@ -11,13 +11,10 @@ import { logActivity } from '../../lib/activityLogger';
 import {
   Download,
   Upload,
-  Database,
   FileJson,
   Calendar,
   FileText,
   Users,
-  Image,
-  Settings,
   Check,
   AlertCircle,
   RefreshCw,

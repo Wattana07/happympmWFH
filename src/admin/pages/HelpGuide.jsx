@@ -24,21 +24,7 @@ import {
   AlertCircle,
   CheckCircle,
   Play,
-  MousePointer,
-  Save,
-  Trash2,
-  Edit,
-  Plus,
-  Eye,
   Settings,
-  Globe,
-  LogIn,
-  LogOut,
-  ArrowRight,
-  Upload,
-  Copy,
-  Filter,
-  RefreshCw,
 } from 'lucide-react';
 import './HelpGuide.css';
 

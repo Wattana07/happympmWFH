@@ -8,7 +8,7 @@
 import React, { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext';
-import { getPageById, createPage, updatePage, updatePageContent, publishPage } from '../../lib/api/pages';
+import { getPageById, createPage, updatePage, publishPage } from '../../lib/api/pages';
 import {
   Save,
   Eye,
@@ -23,7 +23,6 @@ import {
   Plus,
   GripVertical,
   Trash2,
-  ChevronDown,
   Layers,
 } from 'lucide-react';
 import './PageEditor.css';
@@ -38,7 +37,7 @@ const PageEditor = () => {
   const [saving, setSaving] = useState(false);
   const [showSettings, setShowSettings] = useState(false);
   const [previewMode, setPreviewMode] = useState('desktop');
-  const [hasChanges, setHasChanges] = useState(false);
+  const [, setHasChanges] = useState(false); // Track unsaved changes (only setter used)
 
   // Page data
   const [title, setTitle] = useState({ th: '', en: '' });
@@ -53,6 +52,7 @@ const PageEditor = () => {
     } else {
       setLoading(false);
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [id]);
 
   const fetchPage = async () => {

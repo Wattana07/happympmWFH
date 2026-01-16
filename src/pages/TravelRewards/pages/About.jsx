@@ -102,40 +102,44 @@ const About = () => {
         <div className="container" data-aos="fade-up">
           <ul className="nav nav-tabs row g-2 d-flex">
             <li className="nav-item col-3">
-              <a
+              <button
+                type="button"
                 className={`nav-link ${activeTab === 'tab-1' ? 'active show' : ''}`}
                 onClick={() => setActiveTab('tab-1')}
-                style={{ cursor: 'pointer' }}
+                style={{ cursor: 'pointer', background: 'none', border: 'none', width: '100%', textAlign: 'left' }}
               >
                 <h4>ฮัลชตัท (Hallstatt)</h4>
-              </a>
+              </button>
             </li>
             <li className="nav-item col-3">
-              <a
+              <button
+                type="button"
                 className={`nav-link ${activeTab === 'tab-2' ? 'active show' : ''}`}
                 onClick={() => setActiveTab('tab-2')}
-                style={{ cursor: 'pointer' }}
+                style={{ cursor: 'pointer', background: 'none', border: 'none', width: '100%', textAlign: 'left' }}
               >
                 <h4>Glacier Express</h4>
-              </a>
+              </button>
             </li>
             <li className="nav-item col-3">
-              <a
+              <button
+                type="button"
                 className={`nav-link ${activeTab === 'tab-3' ? 'active show' : ''}`}
                 onClick={() => setActiveTab('tab-3')}
-                style={{ cursor: 'pointer' }}
+                style={{ cursor: 'pointer', background: 'none', border: 'none', width: '100%', textAlign: 'left' }}
               >
                 <h4>Matterhorn แมทเธอร์ฮอร์น</h4>
-              </a>
+              </button>
             </li>
             <li className="nav-item col-3">
-              <a
+              <button
+                type="button"
                 className={`nav-link ${activeTab === 'tab-4' ? 'active show' : ''}`}
                 onClick={() => setActiveTab('tab-4')}
-                style={{ cursor: 'pointer' }}
+                style={{ cursor: 'pointer', background: 'none', border: 'none', width: '100%', textAlign: 'left' }}
               >
                 <h4>พระราชวังแห่งราชวงศ์ฮับส์บูร์ก</h4>
-              </a>
+              </button>
             </li>
           </ul>
 

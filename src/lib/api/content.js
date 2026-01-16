@@ -241,7 +241,7 @@ export const getContentHistory = async (sectionId, contentKey) => {
   return [];
 };
 
-export default {
+const contentAPI = {
   SUPPORTED_LANGUAGES,
   LANGUAGE_LABELS,
   getSectionContent,
@@ -252,4 +252,6 @@ export default {
   deleteContent,
   getContentHistory,
 };
+
+export default contentAPI;
 
