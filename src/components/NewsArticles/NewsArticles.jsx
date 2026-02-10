@@ -102,7 +102,10 @@ const defaultCategoryLabels = {
   csr: { th: 'กิจกรรมเพื่อสังคม CSR', en: 'CSR Social Activities', id: 'Kegiatan Sosial CSR', ms: 'Aktiviti Sosial CSR', ar: 'أنشطة اجتماعية للمسؤولية الاجتماعية' },
 };
 
-const NewsArticles = ({ language = 'th', t, setCurrentPage, setArticleId }) => {
+const NewsArticles = ({ language = 'th', t, setCurrentPage, setArticleId, sectionTitle }) => {
+  const sectionHeading = sectionTitle && (sectionTitle.title_th || sectionTitle.title_en)
+    ? (language === 'th' ? (sectionTitle.title_th || sectionTitle.title_en) : (sectionTitle.title_en || sectionTitle.title_th))
+    : (t?.newsArticles?.title || 'ข่าวสารและบทความ');
   const navigate = useNavigate();
   const [articles, setArticles] = useState(defaultArticles);
   const [activeTab, setActiveTab] = useState("all");
@@ -596,7 +599,7 @@ const NewsArticles = ({ language = 'th', t, setCurrentPage, setArticleId }) => {
       <div className="container">
         {/* Header */}
         <div className="news-articles-header">
-          <h1 className="section-title">{t?.newsArticles?.title || 'ข่าวสารและบทความ'}</h1>
+          <h1 className="section-title">{sectionHeading}</h1>
           <button 
             className="reload-news-btn"
             onClick={handleReload}

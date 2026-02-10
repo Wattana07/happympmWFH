@@ -151,9 +151,18 @@
 
 .category-chips {
   display: flex;
-  overflow-x: auto;
   gap: 8px;
-  padding-bottom: 8px;
+  row-gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* บนหน้าจอเล็ก ให้ยังเลื่อนแนวนอนเหมือนเดิม */
+@media (max-width: 768px) {
+  .category-chips {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-bottom: 8px;
+  }
 }
 
 .category-chips::-webkit-scrollbar {

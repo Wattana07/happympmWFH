@@ -129,7 +129,10 @@ const defaultArticles = [
   }
 ];
 
-const KnowledgeBase = ({ t, setCurrentPage, language = 'th' }) => {
+const KnowledgeBase = ({ t, setCurrentPage, language = 'th', sectionTitle }) => {
+  const sectionHeading = sectionTitle && (sectionTitle.title_th || sectionTitle.title_en)
+    ? (language === 'th' ? (sectionTitle.title_th || sectionTitle.title_en) : (sectionTitle.title_en || sectionTitle.title_th))
+    : (t?.knowledgeBase?.title || "บทความ คลังความรู้");
   const navigate = useNavigate();
   const knowledgeBaseRowRef = useRef(null);
   const [articles, setArticles] = useState(defaultArticles);
@@ -274,7 +277,7 @@ const KnowledgeBase = ({ t, setCurrentPage, language = 'th' }) => {
         <div className="knowledge-base-header">
           <div className="knowledge-base-title-wrapper">
             <h2 className="knowledge-base-title">
-              {t?.knowledgeBase?.title || "บทความ คลังความรู้"}
+              {sectionHeading}
             </h2>
             <p className="knowledge-base-subtitle">
               {t?.knowledgeBase?.subtitle || "เรียนรู้เพิ่มเติมเกี่ยวกับ Happy MPM และทำให้ธุรกิจของคุณเติบโต"}

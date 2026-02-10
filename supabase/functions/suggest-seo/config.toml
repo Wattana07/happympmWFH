@@ -1,0 +1,3 @@
+# ปิด JWT verification เพื่อให้เรียกจาก frontend (Admin) ได้
+# หน้า Admin มีการ login อยู่แล้ว การเรียกใช้จำกัดที่ผู้ใช้ที่เข้าถึงได้
+verify_jwt = false

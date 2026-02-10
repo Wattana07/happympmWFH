@@ -8,6 +8,7 @@ import App from "./App";
 import { ROUTES } from "./routes";
 import AdminApp from "./admin/AdminApp";
 import TravelRewards from "./pages/TravelRewards/TravelRewards";
+import SeoHelmet from "./components/SeoHelmet/SeoHelmet";
 
 /**
  * AppRoutes Component
@@ -216,6 +217,10 @@ const AppRoutes = () => {
 
   return (
     <>
+      {/* SEO: ตั้ง title / meta ตาม path และภาษา (เฉพาะหน้าบ้าน) */}
+      {!isAdminRoute && !isTravelRewardsRoute && (
+        <SeoHelmet language={language} />
+      )}
       {/* Hide main NavBar on TravelRewards pages */}
       {!isTravelRewardsRoute && (
         <NavBar 
@@ -278,8 +283,10 @@ const AppRoutes = () => {
         <Route path={ROUTES.KNOWLEDGE_BASE_ALL} element={<App language={language} setLanguage={setLanguage} t={contentT} footerT={footerT} />} />
         <Route path={ROUTES.KNOWLEDGE_BASE_DETAIL} element={<App language={language} setLanguage={setLanguage} t={contentT} footerT={footerT} />} />
         
-        {/* สาขา - Branches */}
+        {/* สาขา - Branches (ใช้ BranchesNew เป็นหลัก) */}
         <Route path={ROUTES.BRANCHES} element={<App language={language} setLanguage={setLanguage} t={contentT} footerT={footerT} />} />
+        {/* redirect /branches-new → /branches */}
+        <Route path="/branches-new" element={<App language={language} setLanguage={setLanguage} t={contentT} footerT={footerT} />} />
         
         {/* Travel Rewards - รางวัลการท่องเที่ยว */}
         <Route path="/travel-rewards/*" element={<TravelRewards />} />

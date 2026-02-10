@@ -5,7 +5,10 @@ import { FaFacebook, FaYoutube, FaTiktok } from "react-icons/fa";
 import { SiLine } from "react-icons/si";
 import { supabase } from "../../lib/supabase";
 
-const ContactUs = ({ language, t, setCurrentPage }) => {
+const ContactUs = ({ language, t, setCurrentPage, sectionTitle }) => {
+  const sectionHeading = sectionTitle && (sectionTitle.title_th || sectionTitle.title_en)
+    ? (language === 'th' ? (sectionTitle.title_th || sectionTitle.title_en) : (sectionTitle.title_en || sectionTitle.title_th))
+    : (t?.contactUs?.title || '');
   const [formData, setFormData] = useState({
     firstName: "",
     lastName: "",
@@ -69,7 +72,7 @@ const ContactUs = ({ language, t, setCurrentPage }) => {
   return (
     <section className="contact-us-section">
       <div className="container">
-        <h1 className="contact-us-title">{t.contactUs.title}</h1>
+        <h1 className="contact-us-title">{(sectionHeading && sectionHeading.trim()) ? sectionHeading : t.contactUs.title}</h1>
 
         <div className="contact-us-wrapper">
           {/* Left Side - Map & Form */}

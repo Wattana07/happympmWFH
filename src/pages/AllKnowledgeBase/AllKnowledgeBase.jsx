@@ -1,26 +1,54 @@
-import React from "react";
+import React, { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
+import { supabase } from "../../lib/supabase";
 import "./allKnowledgeBase.css";
 
 const AllKnowledgeBase = ({ t, setCurrentPage, language }) => {
   const navigate = useNavigate();
+  const [knowledgeArticles, setKnowledgeArticles] = useState([]);
 
-  // Helper function to get text based on language (supports 5 languages: th, en, id, ms, ar)
-  const getText = (article, field) => {
-    if (!article) return '';
-    const langSuffix = {
-      th: 'Th',
-      en: '',
-      id: 'Id',
-      ms: 'Ms',
-      ar: 'Ar'
+  useEffect(() => {
+    let mounted = true;
+    const load = async () => {
+      try {
+        const { data, error } = await supabase
+          .from("site_content")
+          .select("*")
+          .eq("section_id", "knowledge-base")
+          .eq("content_key", "articles")
+          .eq("is_active", true);
+
+        if (error || !mounted) return;
+
+        const row = data?.[0];
+        const raw = row?.content_value_th || row?.content_value_en;
+        if (raw) {
+          try {
+            const parsed = typeof raw === "string" ? JSON.parse(raw) : raw;
+            if (Array.isArray(parsed) && mounted) {
+              setKnowledgeArticles(parsed.filter((a) => a.visible !== false));
+              return;
+            }
+          } catch (_) {}
+        }
+        if (mounted) setKnowledgeArticles([]);
+      } catch (_) {
+        if (mounted) setKnowledgeArticles([]);
+      }
     };
-    const suffix = langSuffix[language] || '';
+    load();
+    return () => { mounted = false; };
+  }, []);
+
+  const getText = (article, field) => {
+    if (!article) return "";
+    const langSuffix = { th: "Th", en: "", id: "Id", ms: "Ms", ar: "Ar" };
+    const suffix = langSuffix[language] || "";
     const langField = suffix ? field + suffix : field;
-    return article[langField] || article[field + 'Th'] || article[field] || '';
+    return article[langField] || article[field + "Th"] || article[field] || "";
   };
 
-  const knowledgeArticles = [
+  const defaultArticles = [
     {
       id: 1,
       slug: "basic-health",
@@ -115,6 +143,8 @@ const AllKnowledgeBase = ({ t, setCurrentPage, language }) => {
     }
   ];
 
+  const articles = knowledgeArticles.length ? knowledgeArticles : defaultArticles;
+
   const handleArticleClick = (slug) => {
     setCurrentPage("knowledgeBaseDetail");
     navigate(`/knowledge-base/${slug}`);
@@ -143,14 +173,14 @@ const AllKnowledgeBase = ({ t, setCurrentPage, language }) => {
         </div>
 
         <div className="all-knowledge-base-grid">
-          {knowledgeArticles.map((article) => (
+          {articles.map((article) => (
             <div
               key={article.id}
               className="all-knowledge-base-card"
               onClick={() => handleArticleClick(article.slug)}
             >
               <div className="all-knowledge-base-card-image">
-                <img src={article.image} alt={getText(article, 'title')} />
+                <img src={article.image || article.imagePath} alt={getText(article, "title")} />
               </div>
               <div className="all-knowledge-base-card-content">
                 <div className="all-knowledge-base-card-category">

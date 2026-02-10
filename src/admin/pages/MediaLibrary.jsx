@@ -4,6 +4,7 @@
  */
 
 import React, { useState, useEffect, useRef } from 'react';
+import { createPortal } from 'react-dom';
 import { useAuth } from '../contexts/AuthContext';
 import { getMediaFiles, uploadFile, deleteMedia, searchMedia } from '../../lib/api/media';
 import { logCreate, logDelete } from '../../lib/activityLogger';
@@ -319,53 +320,54 @@ const MediaLibrary = () => {
         </div>
       )}
 
-      {/* Preview Modal */}
-      {previewFile && (
-        <div className="media-modal" onClick={() => setPreviewFile(null)}>
-          <div className="modal-content" onClick={(e) => e.stopPropagation()}>
-            <button className="modal-close" onClick={() => setPreviewFile(null)}>
-              <X size={24} />
-            </button>
-            
-            <div className="modal-preview">
-              {previewFile.mime_type.startsWith('image/') ? (
-                <img src={previewFile.url} alt={previewFile.original_name} />
-              ) : previewFile.mime_type.startsWith('video/') ? (
-                <video src={previewFile.url} controls />
-              ) : (
-                <div className="file-preview">
-                  <FileText size={80} />
-                  <p>{previewFile.original_name}</p>
-                </div>
-              )}
-            </div>
+      {/* Preview Modal - ใช้ Portal ไปที่ body เพื่อไม่ให้ทับ sidebar */}
+      {previewFile && createPortal(
+            <div className="media-modal" onClick={() => setPreviewFile(null)}>
+              <div className="modal-content" onClick={(e) => e.stopPropagation()}>
+                <button className="modal-close" onClick={() => setPreviewFile(null)}>
+                  <X size={24} />
+                </button>
 
-            <div className="modal-info">
-              <h3>{previewFile.original_name}</h3>
-              <div className="info-row">
-                <span>ขนาด:</span>
-                <span>{formatFileSize(previewFile.size)}</span>
-              </div>
-              <div className="info-row">
-                <span>ประเภท:</span>
-                <span>{previewFile.mime_type}</span>
-              </div>
-              <div className="info-row">
-                <span>อัพโหลด:</span>
-                <span>{formatDate(previewFile.created_at)}</span>
-              </div>
-              <div className="info-row url-row">
-                <span>URL:</span>
-                <div className="url-input">
-                  <input type="text" value={previewFile.url} readOnly />
-                  <button onClick={() => handleCopyUrl(previewFile.url)}>
-                    {copiedUrl === previewFile.url ? <Check size={16} /> : <Copy size={16} />}
-                  </button>
+                <div className="modal-preview">
+                  {previewFile.mime_type.startsWith('image/') ? (
+                    <img src={previewFile.url} alt={previewFile.original_name} />
+                  ) : previewFile.mime_type.startsWith('video/') ? (
+                    <video src={previewFile.url} controls />
+                  ) : (
+                    <div className="file-preview">
+                      <FileText size={80} />
+                      <p>{previewFile.original_name}</p>
+                    </div>
+                  )}
+                </div>
+
+                <div className="modal-info">
+                  <h3>{previewFile.original_name}</h3>
+                  <div className="info-row">
+                    <span>ขนาด:</span>
+                    <span>{formatFileSize(previewFile.size)}</span>
+                  </div>
+                  <div className="info-row">
+                    <span>ประเภท:</span>
+                    <span>{previewFile.mime_type}</span>
+                  </div>
+                  <div className="info-row">
+                    <span>อัพโหลด:</span>
+                    <span>{formatDate(previewFile.created_at)}</span>
+                  </div>
+                  <div className="info-row url-row">
+                    <span>URL:</span>
+                    <div className="url-input">
+                      <input type="text" value={previewFile.url} readOnly />
+                      <button onClick={() => handleCopyUrl(previewFile.url)}>
+                        {copiedUrl === previewFile.url ? <Check size={16} /> : <Copy size={16} />}
+                      </button>
+                    </div>
+                  </div>
                 </div>
               </div>
-            </div>
-          </div>
-        </div>
+            </div>,
+        document.body
       )}
     </div>
   );

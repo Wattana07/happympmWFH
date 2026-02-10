@@ -6,6 +6,7 @@
  */
 
 import React, { useState, useEffect } from 'react';
+import { useNavigate } from 'react-router-dom';
 import {
   Plus,
   Trash2,
@@ -18,11 +19,14 @@ import {
   RefreshCw,
   Link as LinkIcon,
   BookOpen,
+  HelpCircle,
+  ExternalLink,
 } from 'lucide-react';
 import { supabase } from '../../lib/supabase';
 import './KnowledgeBaseEditor.css';
 
 const KnowledgeBaseEditor = ({ content, onChange, language }) => {
+  const navigate = useNavigate();
   const [isUploading, setIsUploading] = useState(false);
   const [uploadingCardId, setUploadingCardId] = useState(null);
   const [selectedCard, setSelectedCard] = useState(null);
@@ -181,9 +185,47 @@ const KnowledgeBaseEditor = ({ content, onChange, language }) => {
 
   const articles = getArticles();
 
-  // Save articles
+  // ดึงรายการบทความเดิมจาก CMS (มี faqs, titleTh, imagePath, bgColor จาก Detail Editor)
+  const getExistingArticlesFromContent = () => {
+    try {
+      const val = content?.articles;
+      if (!val) return [];
+      let raw = null;
+      if (typeof val === "object" && (val.th || val.en || val.id || val.ms || val.ar)) {
+        raw = val.th || val.en || val.id || val.ms || val.ar;
+      } else if (typeof val === "string") {
+        raw = val;
+      }
+      if (typeof raw === "string") {
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) ? parsed : [];
+      }
+      return Array.isArray(raw) ? raw : [];
+    } catch (_) {
+      return [];
+    }
+  };
+
+  // Save articles — merge กับข้อมูลเดิมจาก CMS เพื่อไม่ให้ faqs/titleTh/imagePath/bgColor หาย
   const saveArticles = (newArticles) => {
-    onChange('articles', JSON.stringify(newArticles), language);
+    const existing = getExistingArticlesFromContent();
+    const merged = newArticles.map((newA) => {
+      const existingArticle = existing.find(
+        (e) => e.id === newA.id || e.slug === newA.slug || String(e.id) === String(newA.id)
+      );
+      if (!existingArticle) return newA;
+      return {
+        ...existingArticle,
+        ...newA,
+        faqs: newA.faqs !== undefined ? newA.faqs : existingArticle.faqs,
+        titleTh: newA.titleTh !== undefined ? newA.titleTh : existingArticle.titleTh,
+        titleEn: newA.titleEn !== undefined ? newA.titleEn : existingArticle.titleEn,
+        imagePath: newA.imagePath !== undefined ? newA.imagePath : existingArticle.imagePath,
+        image: newA.image !== undefined ? newA.image : existingArticle.image,
+        bgColor: newA.bgColor !== undefined ? newA.bgColor : existingArticle.bgColor,
+      };
+    });
+    onChange("articles", JSON.stringify(merged), language);
   };
 
   // Add new article - เปิด popup ทันที
@@ -456,6 +498,42 @@ const KnowledgeBaseEditor = ({ content, onChange, language }) => {
                     <label><LinkIcon size={14} /> ลิงก์เมื่อคลิก</label>
                     <input type="text" value={selectedArticle.link || ''} onChange={(e) => updateArticle(selectedArticle.id, 'link', e.target.value)} placeholder="/knowledge-base/basic-health" />
                   </div>
+                </div>
+
+                {/* FAQ - Link to Detail Editor */}
+                <div className="field-group" style={{ marginTop: '16px', padding: '12px', background: '#eff6ff', borderRadius: '8px', border: '1px solid #bfdbfe' }}>
+                  <h4 style={{ margin: '0 0 8px', fontSize: '14px', display: 'flex', alignItems: 'center', gap: '6px' }}>
+                    <HelpCircle size={18} color="#1a4b8c" />
+                    คำถามที่พบบ่อย (FAQ)
+                  </h4>
+                  <p style={{ margin: '0 0 12px', fontSize: '13px', color: '#475569' }}>
+                    เพิ่มหรือแก้ไขคำถาม-คำตอบ ในบทความนี้
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const id = selectedArticle.id;
+                      const slug = selectedArticle.slug || `article-${id}`;
+                      setSelectedCard(null);
+                      navigate(`/knowledge-base-editor/${slug}`);
+                    }}
+                    style={{
+                      display: 'flex',
+                      alignItems: 'center',
+                      gap: '8px',
+                      padding: '10px 16px',
+                      background: '#1a4b8c',
+                      color: '#fff',
+                      border: 'none',
+                      borderRadius: '6px',
+                      cursor: 'pointer',
+                      fontSize: '14px',
+                      fontWeight: 600
+                    }}
+                  >
+                    <ExternalLink size={18} />
+                    ไปแก้ไข FAQ ในบทความนี้
+                  </button>
                 </div>
               </div>
             </div>

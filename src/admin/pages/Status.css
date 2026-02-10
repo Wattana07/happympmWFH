@@ -575,3 +575,13 @@
   }
 }
 
+@media (max-width: 480px) {
+  .status-page {
+    padding: 12px;
+  }
+
+  .page-header {
+    gap: 12px;
+  }
+}
+

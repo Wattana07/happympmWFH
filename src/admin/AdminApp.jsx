@@ -33,6 +33,8 @@ const MediaLibrary = lazy(() => import('./pages/MediaLibrary'));
 const Settings = lazy(() => import('./pages/Settings'));
 const Users = lazy(() => import('./pages/Users'));
 const NewsManager = lazy(() => import('./pages/NewsManager'));
+const AwardsManager = lazy(() => import('./pages/AwardsManager'));
+const AwardDetailEditor = lazy(() => import('./pages/AwardDetailEditor'));
 const TranslationsManager = lazy(() => import('./pages/TranslationsManager'));
 const Inbox = lazy(() => import('./pages/Inbox'));
 const ActivityLog = lazy(() => import('./pages/ActivityLog'));
@@ -41,6 +43,11 @@ const ChatManager = lazy(() => import('./pages/ChatManager'));
 const HelpGuide = lazy(() => import('./pages/HelpGuide'));
 const Analytics = lazy(() => import('./pages/Analytics'));
 const Status = lazy(() => import('./pages/Status'));
+const ApiTest = lazy(() => import('./pages/ApiTest'));
+const CompletedTripsEditor = lazy(() => import('./pages/CompletedTripsEditor'));
+const BranchManager = lazy(() => import('./pages/BranchManager'));
+const FooterLinksEditor = lazy(() => import('./pages/FooterLinksEditor'));
+const SeoManager = lazy(() => import('./pages/SeoManager'));
 
 // Loading component
 const LoadingSpinner = () => (
@@ -175,6 +182,7 @@ const AdminApp = () => {
             </PagesWithLayout>
           } 
         />
+
         <Route 
           path="/builder/:pageId" 
           element={
@@ -273,6 +281,28 @@ const AdminApp = () => {
             </ProtectedRoute>
           } 
         />
+
+        {/* Award Detail Editor - Fullscreen with Preview */}
+        <Route 
+          path="/award-editor/:awardId" 
+          element={
+            <ProtectedRoute>
+              <Suspense fallback={<LoadingSpinner />}>
+                <AwardDetailEditor />
+              </Suspense>
+            </ProtectedRoute>
+          } 
+        />
+        <Route 
+          path="/admin/award-editor/:awardId" 
+          element={
+            <ProtectedRoute>
+              <Suspense fallback={<LoadingSpinner />}>
+                <AwardDetailEditor />
+              </Suspense>
+            </ProtectedRoute>
+          } 
+        />
         
         {/* Dashboard - both / and /admin - Must be last to avoid catching other routes */}
         <Route path="/" element={<DashboardWithLayout />} />
@@ -293,6 +323,10 @@ const AdminApp = () => {
         {/* News Manager */}
         <Route path="/news" element={<PagesWithLayout><Suspense fallback={<LoadingSpinner />}><NewsManager /></Suspense></PagesWithLayout>} />
         <Route path="/admin/news" element={<PagesWithLayout><Suspense fallback={<LoadingSpinner />}><NewsManager /></Suspense></PagesWithLayout>} />
+
+        {/* Awards Manager */}
+        <Route path="/awards" element={<PagesWithLayout><Suspense fallback={<LoadingSpinner />}><AwardsManager /></Suspense></PagesWithLayout>} />
+        <Route path="/admin/awards" element={<PagesWithLayout><Suspense fallback={<LoadingSpinner />}><AwardsManager /></Suspense></PagesWithLayout>} />
         
         {/* Translations Manager */}
         <Route path="/translations" element={<PagesWithLayout><Suspense fallback={<LoadingSpinner />}><TranslationsManager /></Suspense></PagesWithLayout>} />
@@ -465,6 +499,48 @@ const AdminApp = () => {
         {/* Help Guide */}
         <Route path="/help" element={<PagesWithLayout><Suspense fallback={<LoadingSpinner />}><HelpGuide /></Suspense></PagesWithLayout>} />
         <Route path="/admin/help" element={<PagesWithLayout><Suspense fallback={<LoadingSpinner />}><HelpGuide /></Suspense></PagesWithLayout>} />
+        
+        {/* API Test (Admin only) */}
+        <Route 
+          path="/api-test" 
+          element={
+            <PagesWithLayout>
+              <ProtectedRoute requiredRoles={['admin']}>
+                <Suspense fallback={<LoadingSpinner />}>
+                  <ApiTest />
+                </Suspense>
+              </ProtectedRoute>
+            </PagesWithLayout>
+          } 
+        />
+        <Route 
+          path="/admin/api-test" 
+          element={
+            <PagesWithLayout>
+              <ProtectedRoute requiredRoles={['admin']}>
+                <Suspense fallback={<LoadingSpinner />}>
+                  <ApiTest />
+                </Suspense>
+              </ProtectedRoute>
+            </PagesWithLayout>
+          } 
+        />
+        
+        {/* Completed Trips Editor */}
+        <Route path="/completed-trips" element={<PagesWithLayout><Suspense fallback={<LoadingSpinner />}><CompletedTripsEditor /></Suspense></PagesWithLayout>} />
+        <Route path="/admin/completed-trips" element={<PagesWithLayout><Suspense fallback={<LoadingSpinner />}><CompletedTripsEditor /></Suspense></PagesWithLayout>} />
+        
+        {/* Branch Manager */}
+        <Route path="/branches" element={<PagesWithLayout><Suspense fallback={<LoadingSpinner />}><BranchManager /></Suspense></PagesWithLayout>} />
+        <Route path="/admin/branches" element={<PagesWithLayout><Suspense fallback={<LoadingSpinner />}><BranchManager /></Suspense></PagesWithLayout>} />
+
+        {/* Footer Links Editor */}
+        <Route path="/footer-links" element={<PagesWithLayout><Suspense fallback={<LoadingSpinner />}><FooterLinksEditor /></Suspense></PagesWithLayout>} />
+        <Route path="/admin/footer-links" element={<PagesWithLayout><Suspense fallback={<LoadingSpinner />}><FooterLinksEditor /></Suspense></PagesWithLayout>} />
+
+        {/* SEO Manager */}
+        <Route path="/seo" element={<PagesWithLayout><Suspense fallback={<LoadingSpinner />}><SeoManager /></Suspense></PagesWithLayout>} />
+        <Route path="/admin/seo" element={<PagesWithLayout><Suspense fallback={<LoadingSpinner />}><SeoManager /></Suspense></PagesWithLayout>} />
         
         {/* Catch all - redirect to dashboard */}
         <Route path="*" element={<Navigate to={basePath || '/'} replace />} />

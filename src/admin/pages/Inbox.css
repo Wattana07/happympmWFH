@@ -432,3 +432,13 @@
   }
 }
 
+@media (max-width: 480px) {
+  .inbox-page {
+    padding: 12px;
+  }
+
+  .inbox-stats {
+    grid-template-columns: 1fr;
+  }
+}
+

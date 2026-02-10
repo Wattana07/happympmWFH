@@ -1,19 +1,59 @@
-import React, { useState, useEffect } from "react";
-import { useNavigate } from "react-router-dom";
+import React, { useState, useEffect, useCallback } from "react";
+import { useNavigate, useLocation } from "react-router-dom";
 import Footer from "../../components/Footer/Footer";
+import { supabase } from "../../lib/supabase";
 import "./knowledgeBaseDetail.css";
 
 const KnowledgeBaseDetail = ({ articleId, language, t, setCurrentPage, setLanguage }) => {
   const navigate = useNavigate();
+  const location = useLocation();
   const [expandedFAQ, setExpandedFAQ] = useState(null);
+  const [knowledgeArticles, setKnowledgeArticles] = useState([]);
+  const [loading, setLoading] = useState(true);
 
-  // Scroll to top when article changes
+  const slugFromUrl = (location.pathname || "").replace(/^\/knowledge-base\/?/, "").split("/")[0] || "";
+
+  const loadArticlesFromCMS = useCallback(async () => {
+    try {
+      const { data, error } = await supabase
+        .from("site_content")
+        .select("*")
+        .eq("section_id", "knowledge-base")
+        .eq("content_key", "articles")
+        .eq("is_active", true);
+
+      if (error) throw error;
+
+      const row = data?.[0];
+      let parsed = [];
+      if (row) {
+        const langKey = `content_value_${language === "th" ? "th" : language === "en" ? "en" : language === "id" ? "id" : language === "ms" ? "ms" : "ar"}`;
+        const raw = row[langKey] || row.content_value_th || row.content_value_en || row.content_value_id || row.content_value_ms || row.content_value_ar;
+        if (raw) {
+          try {
+            parsed = typeof raw === "string" ? JSON.parse(raw) : raw;
+          } catch (_) {}
+        }
+      }
+      setKnowledgeArticles(Array.isArray(parsed) ? parsed : []);
+    } catch (err) {
+      console.error("KnowledgeBaseDetail load CMS:", err);
+      setKnowledgeArticles([]);
+    } finally {
+      setLoading(false);
+    }
+  }, [language]);
+
   useEffect(() => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  }, [articleId]);
+    loadArticlesFromCMS();
+  }, [loadArticlesFromCMS]);
 
-  // Knowledge Base articles data with Q&A
-  const knowledgeArticles = [
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }, [articleId, slugFromUrl]);
+
+  // Fallback default (ใช้เมื่อ CMS ยังไม่มีข้อมูล)
+  const defaultArticles = [
     {
       id: 1,
       slug: "basic-health",
@@ -304,46 +344,48 @@ const KnowledgeBaseDetail = ({ articleId, language, t, setCurrentPage, setLangua
     }
   ];
 
-  // Helper function to get text based on language (supports 5 languages: th, en, id, ms, ar)
+  // ใช้เฉพาะข้อมูลจาก CMS — หลังบ้านมีเท่าไหร่ หน้าบ้านก็แสดงเท่านั้น (ไม่ใช้ defaultArticles)
+  const articles = knowledgeArticles;
+
+  // Backend เก็บไทยใน question/answer, อังกฤษใน questionEn/answerEn, อื่นๆ questionId/answerId ฯลฯ
+  const getFaqText = (faq, field) => {
+    if (!faq) return "";
+    const suffixMap = { th: "", en: "En", id: "Id", ms: "Ms", ar: "Ar" };
+    const suf = suffixMap[language] ?? "En";
+    const key = language === "th" ? field : (field + suf);
+    const val = faq[key];
+    if (val) return val;
+    if (language !== "en" && faq[field + "En"]) return faq[field + "En"];
+    if (faq[field]) return faq[field];
+    return faq[field + "En"] || "";
+  };
+
+  // Helper: เลือกข้อความตามภาษาที่เลือก (backend ใช้ titleTh, titleEn, categoryTh, categoryEn)
   const getText = (obj, field) => {
     if (!obj) return '';
-    const langSuffix = {
-      th: 'Th',
-      en: '',
-      id: 'Id',
-      ms: 'Ms',
-      ar: 'Ar'
-    };
-    const suffix = langSuffix[language] || '';
-    const langField = suffix ? field + suffix : field;
-    
-    // Try language-specific field first
-    if (obj[langField]) {
-      return obj[langField];
-    }
-    
-    // Fallback chain: requested language -> En -> Th -> base field
-    if (language !== 'en' && obj[field]) {
-      return obj[field]; // English (no suffix)
-    }
-    if (language !== 'th' && obj[field + 'Th']) {
-      return obj[field + 'Th']; // Thai
-    }
-    if (obj[field + 'En']) {
-      return obj[field + 'En']; // English (with suffix)
-    }
-    
-    // Last resort: base field
+    const suffixMap = { th: 'Th', en: 'En', id: 'Id', ms: 'Ms', ar: 'Ar' };
+    const suf = suffixMap[language] || 'Th';
+    const langField = field + suf;
+    if (obj[langField]) return obj[langField];
+    if (language !== 'th' && obj[field + 'Th']) return obj[field + 'Th'];
+    if (language !== 'en' && obj[field + 'En']) return obj[field + 'En'];
     return obj[field] || '';
   };
 
-  // Find the article based on articleId
-  const article = knowledgeArticles.find((item) => item.id === articleId);
+  const article = articles.find((item) => item.slug === slugFromUrl || item.id === articleId || String(item.id) === String(articleId));
+
+  if (loading) {
+    return (
+      <div className="knowledge-detail-container">
+        <p>{t?.knowledgeBase?.loading || "กำลังโหลด..."}</p>
+      </div>
+    );
+  }
 
   if (!article) {
     return (
       <div className="knowledge-detail-container">
-        <p>{t?.knowledgeBase?.articleNotFound || t?.common?.noResults || 'ไม่พบบทความ'}</p>
+        <p>{t?.knowledgeBase?.articleNotFound || t?.common?.noResults || "ไม่พบบทความ"}</p>
       </div>
     );
   }
@@ -360,7 +402,7 @@ const KnowledgeBaseDetail = ({ articleId, language, t, setCurrentPage, setLangua
           className="knowledge-detail-header" 
           style={{ 
             backgroundColor: article.bgColor,
-            backgroundImage: `url(${article.imagePath})`,
+            backgroundImage: `url(${article.imagePath || article.image})`,
             backgroundSize: 'cover',
             backgroundPosition: 'center right',
             backgroundRepeat: 'no-repeat'
@@ -388,22 +430,22 @@ const KnowledgeBaseDetail = ({ articleId, language, t, setCurrentPage, setLangua
             
             {/* FAQ Accordion */}
             <div className="knowledge-detail-faq">
-              {article.faqs.map((faq, index) => (
+              {(article.faqs || []).map((faq, index) => (
                 <div key={index} className="faq-item">
                   <button
                     className="faq-question"
                     onClick={() => toggleFAQ(index)}
-                    style={{ 
+                    style={{
                       backgroundColor: expandedFAQ === index ? article.bgColor : "#f5f5f5",
                       borderLeftColor: article.bgColor
                     }}
                   >
-                    <span className="faq-question-text">{faq.question}</span>
+                    <span className="faq-question-text">{getFaqText(faq, "question")}</span>
                     <span className="faq-toggle-icon">{expandedFAQ === index ? "−" : "+"}</span>
                   </button>
                   {expandedFAQ === index && (
                     <div className="faq-answer">
-                      <p>{faq.answer}</p>
+                      <p>{getFaqText(faq, "answer")}</p>
                     </div>
                   )}
                 </div>
@@ -412,21 +454,21 @@ const KnowledgeBaseDetail = ({ articleId, language, t, setCurrentPage, setLangua
 
             {/* Related Articles */}
             <div className="knowledge-detail-related">
-              <h3>บทความที่เกี่ยวข้อง</h3>
+              <h3>{t?.knowledgeBase?.relatedArticles || "บทความที่เกี่ยวข้อง"}</h3>
               <div className="related-articles-list">
-                {knowledgeArticles
-                  .filter((item) => item.id !== articleId)
+                {articles
+                  .filter((item) => item.id !== article.id && item.slug !== article.slug)
                   .slice(0, 3)
                   .map((relatedArticle) => (
                     <button
                       key={relatedArticle.id}
                       className="related-article-link"
                       onClick={() => {
-                        window.scrollTo({ top: 0, behavior: 'smooth' });
+                        window.scrollTo({ top: 0, behavior: "smooth" });
                         navigate(`/knowledge-base/${relatedArticle.slug}`);
                       }}
                     >
-                      {language === "th" ? relatedArticle.titleTh : relatedArticle.titleEn}
+                      {getText(relatedArticle, "title")}
                     </button>
                   ))}
               </div>

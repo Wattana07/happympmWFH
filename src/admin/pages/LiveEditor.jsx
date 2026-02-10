@@ -229,7 +229,7 @@ const PAGE_SECTIONS = {
   // หน้าประวัติ - ใช้ hero section ที่เฉพาะเจาะจง
   history: ['hero-history', 'history-content'],
   vision: ['hero-vision', 'vision-content'],
-  awards: ['hero-awards', 'awards-content'],
+  awards: ['hero-awards', 'awards-content', 'awards'],
   executive: ['hero-executive', 'executive-content'],
   calendar: ['hero', 'calendar-events'],
   branches: ['hero', 'contact-us'],
@@ -490,6 +490,13 @@ const SECTIONS = [
     description: 'เนื้อหาหน้าเกียรติรางวัล',
     fields: [
       { key: 'intro_text', label: 'ข้อความแนะนำ', type: 'textarea', placeholder: 'รางวัลและการยอมรับ...' },
+      { key: 'featured_title', label: 'หัวข้อรางวัลเด่น', type: 'text', placeholder: 'รางวัลนวัตกรรมผลิตภัณฑ์ดีเด่น' },
+      { key: 'featured_desc1', label: 'คำบรรยายรางวัลเด่น 1', type: 'textarea', placeholder: 'กลุ่มผลิตภัณฑ์เซอร์นิติน...' },
+      { key: 'featured_desc2', label: 'คำบรรยายรางวัลเด่น 2', type: 'textarea', placeholder: 'ผลิตภัณฑ์เพื่อสุขภาพ...' },
+      { key: 'major_awards_title', label: 'หัวข้อรายการรางวัล', type: 'text', placeholder: 'รางวัลและการยอมรับหลักของเรา' },
+      { key: 'closing_text', label: 'ข้อความปิดท้าย', type: 'textarea', placeholder: 'ด้วยการบริหารที่มีประสบการณ์...' },
+      { key: 'closing_note', label: 'หมายเหตุปิดท้าย', type: 'textarea', placeholder: 'เหล่านี้คือรางวัลหลักของเรา...' },
+      { key: 'back_to_about', label: 'ปุ่มกลับ', type: 'text', placeholder: '← กลับไปหน้าเกี่ยวกับ' },
     ]
   },
   { 
@@ -553,6 +560,11 @@ const LiveEditor = () => {
   const [activitiesList, setActivitiesList] = useState([]);
   const [isLoadingActivities, setIsLoadingActivities] = useState(false);
   const [isSavingActivities, setIsSavingActivities] = useState(false);
+
+  // Awards list state (for awards page)
+  const [awardsList, setAwardsList] = useState([]);
+  const [isLoadingAwards, setIsLoadingAwards] = useState(false);
+  const [isSavingAwards, setIsSavingAwards] = useState(false);
   
   // Helper function to get localStorage key for page URL
   const getPageUrlKey = (pageId) => {
@@ -852,7 +864,8 @@ const LiveEditor = () => {
   // Get sections for current page
   const getCurrentPageSections = () => {
     const pageSectionIds = PAGE_SECTIONS[selectedPage?.id] || PAGE_SECTIONS.home;
-    const allSections = orderedSections || SECTIONS;
+    // ใช้ orderedSections เฉพาะหน้าแรก (มี section-order) ไม่งั้นใช้ SECTIONS เพื่อให้หน้าอื่นเช่น awards มีรายการ section
+    const allSections = selectedPage?.id === 'home' && orderedSections?.length ? orderedSections : SECTIONS;
     return allSections.filter(section => pageSectionIds.includes(section.id));
   };
 
@@ -1111,6 +1124,51 @@ const LiveEditor = () => {
       loadActivitiesList();
     }
   }, [selectedPage, loadActivitiesList]);
+
+  // Load awards list for awards page
+  const loadAwardsList = useCallback(async () => {
+    if (selectedPage?.id !== 'awards') {
+      setAwardsList([]);
+      return;
+    }
+    setIsLoadingAwards(true);
+    try {
+      const content = await getSectionContent('awards');
+      const listData = content?.list || {};
+      const raw = listData.th || listData.en || listData;
+      let parsed = [];
+      if (raw) {
+        try {
+          parsed = typeof raw === 'string' ? JSON.parse(raw) : (Array.isArray(raw) ? raw : []);
+        } catch (e) {
+          console.warn('Parse awards list:', e);
+        }
+      }
+      const defaultAwards = [
+        { id: 1, title_th: 'รางวัลผลิตภัณฑ์ธุรกิจดีเด่น', title_en: 'Outstanding Business Product Award', desc_th: 'บริษัทของเราได้รับการรับรองว่าเป็นบริษัทที่พัฒนาและผลิตผลิตภัณฑ์คุณภาพสูงสุดตามมาตรฐานสากล', desc_en: 'Our company has been certified as a company that has developed and produced the highest quality products with international standards.', image_url: '' },
+        { id: 2, title_th: 'รางวัลผู้บริหารดีเด่น', title_en: 'Outstanding Executive Award', desc_th: 'ได้รับการยอมรับสำหรับแนวทางการบริหารอย่างเป็นระบบทั้งในด้านการขายผลิตภัณฑ์และการคืนสินค้าแก่ผู้บริโภค', desc_en: 'Recognized for our systematic management approach in both product sales and consumer returns.', image_url: '' },
+        { id: 3, title_th: 'รางวัลบุคคลแห่งปี', title_en: 'Outstanding Person of the Year', desc_th: 'รางวัลสำหรับการส่งเสริมโครงการเกษตรกรรมยั่งยืน เราผลิตผลิตภัณฑ์จากวัตถุดิบธรรมชาติและดูแลธรรมชาติเพื่อคนรุ่นหลัง', desc_en: 'Award for promoting sustainable agriculture projects. We produce products using natural raw materials.', image_url: '' },
+        { id: 4, title_th: 'รางวัลกระดิ่งทอง', title_en: 'Golden Bell Award', desc_th: 'การมีส่วนร่วมที่โดดเด่นต่อสังคมและประเทศชาติ เราดำเนินโครงการ CSR เพื่อสังคมอย่างสม่ำเสมอ', desc_en: 'Outstanding contribution to society and the nation. We regularly conduct CSR projects.', image_url: '' },
+      ];
+      setAwardsList(Array.isArray(parsed) && parsed.length > 0 ? parsed : defaultAwards);
+    } catch (err) {
+      console.error('Load awards list:', err);
+      setAwardsList([
+        { id: 1, title_th: 'รางวัลผลิตภัณฑ์ธุรกิจดีเด่น', title_en: 'Outstanding Business Product Award', desc_th: 'บริษัทของเราได้รับการรับรองว่าเป็นบริษัทที่พัฒนาและผลิตผลิตภัณฑ์คุณภาพสูงสุดตามมาตรฐานสากล', desc_en: 'Our company has been certified as a company that has developed and produced the highest quality products with international standards.', image_url: '' },
+        { id: 2, title_th: 'รางวัลผู้บริหารดีเด่น', title_en: 'Outstanding Executive Award', desc_th: 'ได้รับการยอมรับสำหรับแนวทางการบริหารอย่างเป็นระบบ', desc_en: 'Recognized for our systematic management approach.', image_url: '' },
+        { id: 3, title_th: 'รางวัลบุคคลแห่งปี', title_en: 'Outstanding Person of the Year', desc_th: 'รางวัลสำหรับการส่งเสริมโครงการเกษตรกรรมยั่งยืน', desc_en: 'Award for promoting sustainable agriculture projects.', image_url: '' },
+        { id: 4, title_th: 'รางวัลกระดิ่งทอง', title_en: 'Golden Bell Award', desc_th: 'การมีส่วนร่วมที่โดดเด่นต่อสังคมและประเทศชาติ', desc_en: 'Outstanding contribution to society and the nation.', image_url: '' },
+      ]);
+    } finally {
+      setIsLoadingAwards(false);
+    }
+  }, [selectedPage]);
+
+  useEffect(() => {
+    if (selectedPage?.id === 'awards') {
+      loadAwardsList();
+    }
+  }, [selectedPage, loadAwardsList]);
 
   // Load content for current page - Optimized with sequential loading for better performance
   const loadContent = useCallback(async (pageId = null) => {
@@ -1388,6 +1446,15 @@ const LiveEditor = () => {
       // Update value for specific language
       newContent[sectionId][contentKey][language] = value;
       
+      // knowledge-base articles: ใช้ค่าเดียวกันทุกภาษา (เป็น JSON array เดียวกัน)
+      if (sectionId === 'knowledge-base' && contentKey === 'articles') {
+        newContent[sectionId][contentKey].th = value;
+        newContent[sectionId][contentKey].en = value;
+        newContent[sectionId][contentKey].id = value;
+        newContent[sectionId][contentKey].ms = value;
+        newContent[sectionId][contentKey].ar = value;
+      }
+      
       // Also update all languages if it's a setting (like backgroundType)
       if (['backgroundType', 'overlayOpacity'].includes(contentKey)) {
         newContent[sectionId][contentKey].th = value;
@@ -1516,6 +1583,59 @@ const LiveEditor = () => {
       setIsSavingActivities(false);
     }
   }, [activitiesList]);
+
+  // CRUD for Awards list
+  const createAward = useCallback(() => {
+    const newId = awardsList.length > 0 ? Math.max(...awardsList.map(a => a.id || 0)) + 1 : 1;
+    const newAward = {
+      id: newId,
+      title_th: `รางวัลใหม่ ${newId}`,
+      title_en: `New Award ${newId}`,
+      desc_th: '',
+      desc_en: '',
+      image_url: '',
+      tag_th: '',
+      tag_en: '',
+    };
+    setAwardsList(prev => [...prev, newAward]);
+    setHasChanges(true);
+  }, [awardsList]);
+
+  const deleteAward = useCallback((awardId) => {
+    if (!window.confirm('คุณต้องการลบรางวัลนี้หรือไม่?')) return;
+    setAwardsList(prev => prev.filter(a => a.id !== awardId));
+    setHasChanges(true);
+    sendRefreshSignal('awards');
+  }, []);
+
+  const updateAwardItem = useCallback((awardId, field, value) => {
+    setAwardsList(prev => prev.map(a => a.id === awardId ? { ...a, [field]: value } : a));
+    setHasChanges(true);
+  }, []);
+
+  const saveAwardsList = useCallback(async () => {
+    setIsSavingAwards(true);
+    setSaveStatus(null);
+    try {
+      await updateContent('awards', 'list', {
+        th: JSON.stringify(awardsList),
+        en: JSON.stringify(awardsList),
+        id: JSON.stringify(awardsList),
+        ms: JSON.stringify(awardsList),
+        ar: JSON.stringify(awardsList),
+        type: 'json',
+      });
+      setSaveStatus('success');
+      setHasChanges(false);
+      sendRefreshSignal('awards');
+      setTimeout(() => setSaveStatus(null), 2000);
+    } catch (error) {
+      console.error('Error saving awards:', error);
+      setSaveStatus('error');
+    } finally {
+      setIsSavingAwards(false);
+    }
+  }, [awardsList]);
 
   // Function to initialize activities data in database if not exists
   const initializeActivitiesData = useCallback(async () => {
@@ -3003,6 +3123,108 @@ const LiveEditor = () => {
                       </button>
                     </div>
                   )}
+                </div>
+              ) : selectedSection.id === 'awards-content' ? (
+                /* Awards Content - รายการรางวัล (ตัวแสดงรางวัล) อยู่บนสุด แล้วค่อยฟิลด์ข้อความ */
+                <div className="section-editor">
+                  <div className="current-language">
+                    <Globe size={14} />
+                    <span>กำลังแก้ไข: {getLanguageLabel(activeLanguage)}</span>
+                  </div>
+
+                  {/* ส่วนนี้คือตัวแสดงรางวัลบนหน้าบ้าน - แก้ไข/เพิ่ม/ลบรางวัล */}
+                  <h4 style={{ margin: '0 0 12px 0', fontSize: '15px', fontWeight: '600', color: '#e2e8f0', display: 'flex', alignItems: 'center', gap: '8px' }}>
+                    <Layers size={18} />
+                    รายการรางวัล (ตัวที่แสดงบนหน้า /awards)
+                  </h4>
+                  <div className="activities-list-section" style={{ marginTop: '0', marginBottom: '24px', paddingBottom: '24px', borderBottom: '1px solid #334155' }}>
+                    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '20px', flexWrap: 'wrap', gap: '12px' }}>
+                      <span style={{ fontSize: '14px', color: '#94a3b8' }}>{awardsList.length} รายการ</span>
+                      <button
+                        onClick={createAward}
+                        style={{ display: 'flex', alignItems: 'center', gap: '6px', padding: '8px 14px', background: '#10b981', color: '#fff', border: 'none', borderRadius: '6px', fontSize: '13px', fontWeight: '600', cursor: 'pointer' }}
+                      >
+                        <Plus size={16} />
+                        เพิ่มรางวัล
+                      </button>
+                    </div>
+
+                    {isLoadingAwards ? (
+                      <div style={{ textAlign: 'center', padding: '40px 20px', color: '#94a3b8' }}>
+                        <RefreshCw size={24} className="spinning" style={{ marginBottom: '12px', display: 'block', margin: '0 auto 12px' }} />
+                        <p>กำลังโหลด...</p>
+                      </div>
+                    ) : awardsList.length === 0 ? (
+                      <div style={{ textAlign: 'center', padding: '40px 20px', color: '#94a3b8', background: '#1e293b', borderRadius: '8px', border: '1px dashed #334155' }}>
+                        <Layers size={32} style={{ marginBottom: '12px', opacity: 0.5 }} />
+                        <p style={{ margin: 0 }}>ยังไม่มีรางวัล</p>
+                      </div>
+                    ) : (
+                      <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
+                        {awardsList.map((award, index) => (
+                          <div key={award.id || index} style={{ background: '#1e293b', border: '1px solid #334155', borderRadius: '12px', padding: '16px' }}>
+                            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '12px', flexWrap: 'wrap', gap: '8px' }}>
+                              <span style={{ color: '#94a3b8', fontSize: '13px', fontWeight: '600' }}>#{award.id || index + 1}</span>
+                              <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+                                <span style={{ fontSize: '12px', color: '#94a3b8', display: 'flex', alignItems: 'center', gap: '4px' }} title="แก้ไขในช่องด้านล่าง">
+                                  <Edit3 size={14} />
+                                  แก้ไข
+                                </span>
+                                <button onClick={() => deleteAward(award.id)} title="ลบรางวัล" style={{ padding: '6px 10px', background: '#ef4444', color: '#fff', border: 'none', borderRadius: '6px', cursor: 'pointer', fontSize: '12px', display: 'flex', alignItems: 'center', gap: '4px' }}>
+                                  <Trash2 size={14} />
+                                  ลบ
+                                </button>
+                              </div>
+                            </div>
+                            <div style={{ display: 'grid', gap: '10px' }}>
+                              <input type="text" placeholder="หัวข้อ (ไทย)" value={award.title_th || ''} onChange={(e) => updateAwardItem(award.id, 'title_th', e.target.value)} style={{ padding: '8px 12px', background: '#0f172a', border: '1px solid #334155', borderRadius: '6px', color: '#e2e8f0', fontSize: '14px' }} />
+                              <input type="text" placeholder="Title (EN)" value={award.title_en || ''} onChange={(e) => updateAwardItem(award.id, 'title_en', e.target.value)} style={{ padding: '8px 12px', background: '#0f172a', border: '1px solid #334155', borderRadius: '6px', color: '#e2e8f0', fontSize: '14px' }} />
+                              <textarea placeholder="คำบรรยาย (ไทย)" value={award.desc_th || ''} onChange={(e) => updateAwardItem(award.id, 'desc_th', e.target.value)} rows={2} style={{ padding: '8px 12px', background: '#0f172a', border: '1px solid #334155', borderRadius: '6px', color: '#e2e8f0', fontSize: '14px', resize: 'vertical' }} />
+                              <textarea placeholder="Description (EN)" value={award.desc_en || ''} onChange={(e) => updateAwardItem(award.id, 'desc_en', e.target.value)} rows={2} style={{ padding: '8px 12px', background: '#0f172a', border: '1px solid #334155', borderRadius: '6px', color: '#e2e8f0', fontSize: '14px', resize: 'vertical' }} />
+                              <input type="text" placeholder="URL รูป (ไม่บังคับ)" value={award.image_url || ''} onChange={(e) => updateAwardItem(award.id, 'image_url', e.target.value)} style={{ padding: '8px 12px', background: '#0f172a', border: '1px solid #334155', borderRadius: '6px', color: '#e2e8f0', fontSize: '14px' }} />
+                              <input type="text" placeholder="แท็ก/ป้าย (ไทย) เช่น CH สวิตเซอร์แลนด์" value={award.tag_th || ''} onChange={(e) => updateAwardItem(award.id, 'tag_th', e.target.value)} style={{ padding: '8px 12px', background: '#0f172a', border: '1px solid #334155', borderRadius: '6px', color: '#e2e8f0', fontSize: '14px' }} />
+                              <input type="text" placeholder="Tag (EN) e.g. CH Switzerland" value={award.tag_en || ''} onChange={(e) => updateAwardItem(award.id, 'tag_en', e.target.value)} style={{ padding: '8px 12px', background: '#0f172a', border: '1px solid #334155', borderRadius: '6px', color: '#e2e8f0', fontSize: '14px' }} />
+                                                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    )}
+
+                    {hasChanges && (
+                      <div style={{ marginTop: '24px', paddingTop: '24px', borderTop: '1px solid #334155', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '12px' }}>
+                        <div style={{ display: 'flex', alignItems: 'center', gap: '8px', color: '#fbbf24' }}>
+                          <AlertCircle size={16} />
+                          <span style={{ fontSize: '13px' }}>มีการเปลี่ยนแปลง</span>
+                        </div>
+                        <button onClick={saveAwardsList} disabled={isSavingAwards} style={{ display: 'flex', alignItems: 'center', gap: '8px', padding: '10px 20px', background: isSavingAwards ? '#64748b' : '#10b981', color: '#fff', border: 'none', borderRadius: '6px', fontSize: '14px', fontWeight: '600', cursor: isSavingAwards ? 'not-allowed' : 'pointer' }}>
+                          {isSavingAwards ? <><RefreshCw size={16} className="spinning" /> กำลังบันทึก...</> : <><Save size={16} /> บันทึกรางวัล</>}
+                        </button>
+                      </div>
+                    )}
+                  </div>
+
+                  {/* ข้อความหน้าหลัก (หัวข้อรางวัลเด่น, ปิดท้าย ฯลฯ) */}
+                  <h4 style={{ margin: '0 0 16px 0', fontSize: '14px', fontWeight: '600', color: '#94a3b8' }}>ข้อความหน้าหลัก</h4>
+                  {selectedSection.fields.map((field) => (
+                    <div key={field.key} className="editor-group" style={{ marginBottom: '24px' }}>
+                      <label>{field.label}</label>
+                      {field.type === 'textarea' ? (
+                        <textarea
+                          value={getContentValue(selectedSection.id, field.key, activeLanguage)}
+                          placeholder={field.placeholder}
+                          rows={3}
+                          onChange={(e) => handleContentChange(selectedSection.id, field.key, e.target.value, activeLanguage)}
+                        />
+                      ) : (
+                        <input
+                          type="text"
+                          value={getContentValue(selectedSection.id, field.key, activeLanguage)}
+                          placeholder={field.placeholder}
+                          onChange={(e) => handleContentChange(selectedSection.id, field.key, e.target.value, activeLanguage)}
+                        />
+                      )}
+                    </div>
+                  ))}
                 </div>
               ) : (
                 /* Other Sections - Simple Editor */

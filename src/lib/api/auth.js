@@ -112,11 +112,14 @@ export const getCurrentUserWithProfile = async () => {
       profile = data;
     } catch (err) {
       // If profile doesn't exist or timeout, return user info as fallback
+      // Fallback profile (กรณี query profiles ไม่สำเร็จ)
+      // หมายเหตุ: ตั้งเป็น viewer เพื่อความปลอดภัย
+      // สิทธิ์จริงจะอิงจากข้อมูลในตาราง profiles เมื่อโหลดสำเร็จ
       profile = {
         id: user.id,
         email: user.email,
         full_name: user.user_metadata?.full_name || user.email?.split('@')[0] || '',
-        role: 'admin', // Default role for admin panel
+        role: 'viewer',
         avatar_url: null
       };
     }

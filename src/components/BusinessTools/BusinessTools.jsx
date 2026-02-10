@@ -58,7 +58,10 @@ const ICON_MAP = {
   MdGroups: MdGroups,
 };
 
-const BusinessTools = ({ language = 'th', t, setCurrentPage, setBusinessToolId = () => {} }) => {
+const BusinessTools = ({ language = 'th', t, setCurrentPage, setBusinessToolId = () => {}, sectionTitle }) => {
+  const sectionHeading = sectionTitle && (sectionTitle.title_th || sectionTitle.title_en)
+    ? (language === 'th' ? (sectionTitle.title_th || sectionTitle.title_en) : (sectionTitle.title_en || sectionTitle.title_th))
+    : (t?.businessTools?.title || 'เครื่องมือธุรกิจ');
   const [cmsTools, setCmsTools] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
 
@@ -296,7 +299,7 @@ const BusinessTools = ({ language = 'th', t, setCurrentPage, setBusinessToolId =
           {/* Header */}
           <div className="business-tools-header">
             <h1 className="business-tools-title">
-              {t?.businessTools?.title || 'เครื่องมือธุรกิจ'}
+              {sectionHeading}
             </h1>
             <p className="business-tools-subtitle">
               {t?.businessTools?.subtitle || 'ครบครันเครื่องมือที่ช่วยให้ธุรกิจเติบโต'}

@@ -45,8 +45,55 @@ const CATEGORY_COLORS = {
   },
 };
 
+// Predefined color palette for categories (blue tones with variety)
+const CATEGORY_COLOR_PALETTE = [
+  { bg: "#dbeafe", text: "#1e40af", border: "#60a5fa", light: "#eff6ff" }, // Light Blue
+  { bg: "#bfdbfe", text: "#1e3a8a", border: "#3b82f6", light: "#dbeafe" }, // Blue
+  { bg: "#c7d2fe", text: "#312e81", border: "#6366f1", light: "#eef2ff" }, // Indigo
+  { bg: "#ddd6fe", text: "#4c1d95", border: "#8b5cf6", light: "#f3e8ff" }, // Purple
+  { bg: "#e0e7ff", text: "#3730a3", border: "#818cf8", light: "#eef2ff" }, // Light Indigo
+  { bg: "#cffafe", text: "#155e75", border: "#22d3ee", light: "#ecfeff" }, // Cyan
+  { bg: "#a5f3fc", text: "#0e7490", border: "#06b6d4", light: "#cffafe" }, // Sky Blue
+  { bg: "#bae6fd", text: "#0c4a6e", border: "#0ea5e9", light: "#e0f2fe" }, // Light Sky
+  { bg: "#93c5fd", text: "#1e3a8a", border: "#3b82f6", light: "#dbeafe" }, // Medium Blue
+  { bg: "#a5b4fc", text: "#312e81", border: "#6366f1", light: "#eef2ff" }, // Medium Indigo
+  { bg: "#c4b5fd", text: "#4c1d95", border: "#8b5cf6", light: "#f3e8ff" }, // Medium Purple
+  { bg: "#a78bfa", text: "#5b21b6", border: "#7c3aed", light: "#ede9fe" }, // Purple Blue
+  { bg: "#9ca3af", text: "#1f2937", border: "#6b7280", light: "#f3f4f6" }, // Gray Blue
+  { bg: "#bfdbfe", text: "#1e40af", border: "#60a5fa", light: "#dbeafe" }, // Bright Blue
+  { bg: "#c7d2fe", text: "#312e81", border: "#6366f1", light: "#eef2ff" }, // Bright Indigo
+  { bg: "#ddd6fe", text: "#4c1d95", border: "#8b5cf6", light: "#f3e8ff" }, // Bright Purple
+  { bg: "#e0e7ff", text: "#3730a3", border: "#818cf8", light: "#eef2ff" }, // Soft Indigo
+  { bg: "#cffafe", text: "#155e75", border: "#22d3ee", light: "#ecfeff" }, // Soft Cyan
+  { bg: "#a5f3fc", text: "#0e7490", border: "#06b6d4", light: "#cffafe" }, // Soft Sky
+  { bg: "#bae6fd", text: "#0c4a6e", border: "#0ea5e9", light: "#e0f2fe" }, // Soft Light Sky
+];
+
+// Generate consistent color for category based on hash
+const generateCategoryColor = (category) => {
+  if (!category || category === "All") {
+    return { bg: "#e5e7eb", text: "#374151", border: "#d1d5db", light: "#f3f4f6" };
+  }
+
+  // Hash function to generate consistent color
+  let hash = 0;
+  for (let i = 0; i < category.length; i++) {
+    hash = category.charCodeAt(i) + ((hash << 5) - hash);
+  }
+  hash = Math.abs(hash);
+
+  // Use predefined palette for consistent, distinct colors
+  const colorIndex = hash % CATEGORY_COLOR_PALETTE.length;
+  return CATEGORY_COLOR_PALETTE[colorIndex];
+};
+
 const getCategoryColor = (category) => {
-  return CATEGORY_COLORS[category] || { bg: "#e5e7eb", text: "#374151", border: "#d1d5db", light: "#f3f4f6" };
+  // First check if category has predefined color
+  if (CATEGORY_COLORS[category]) {
+    return CATEGORY_COLORS[category];
+  }
+  // Otherwise generate color based on category name
+  return generateCategoryColor(category);
 };
 
 // Profile images for events
@@ -1748,8 +1795,20 @@ let DEFAULT_EVENTS = [
 DEFAULT_EVENTS = updateEventsWithImages(DEFAULT_EVENTS);
 
 const toDate = (dateStr) => {
-  const [y, m, d] = dateStr.split("-").map(Number);
-  return new Date(y, m - 1, d);
+  if (!dateStr || typeof dateStr !== 'string') {
+    // Return a default date (today) if dateStr is invalid
+    return new Date();
+  }
+  try {
+    const [y, m, d] = dateStr.split("-").map(Number);
+    if (isNaN(y) || isNaN(m) || isNaN(d)) {
+      return new Date();
+    }
+    return new Date(y, m - 1, d);
+  } catch (error) {
+    console.warn('Invalid date string:', dateStr, error);
+    return new Date();
+  }
 };
 
 const formatDateLabel = (date) =>
@@ -1828,6 +1887,9 @@ const CalendarOfEvents = ({ language = "th", t, setCurrentPage, setLanguage, set
   const [loadError, setLoadError] = useState(null);
   const [selectedEventIndex, setSelectedEventIndex] = useState(0);
   const [showModal, setShowModal] = useState(false);
+  const [apiCategories, setApiCategories] = useState([]);
+  const [apiEvents, setApiEvents] = useState([]);
+  const [loadingApi, setLoadingApi] = useState(false);
 
   // Helper function to get text based on language (supports 5 languages: th, en, id, ms, ar)
   const getEventText = useCallback((event, field) => {
@@ -1845,6 +1907,77 @@ const CalendarOfEvents = ({ language = "th", t, setCurrentPage, setLanguage, set
     return event[langField] || event[field] || '';
   }, [language]);
 
+  // Calendar API URL
+  const CALENDAR_API_URL = 'https://calendar-api-rho.vercel.app';
+
+  // Fetch categories and events from API
+  useEffect(() => {
+    const loadApiData = async () => {
+      setLoadingApi(true);
+      try {
+        // Fetch categories
+        const categoriesResponse = await fetch(`${CALENDAR_API_URL}/api/public/events?maxResults=1`);
+        if (categoriesResponse.ok) {
+          const categoriesData = await categoriesResponse.json();
+          
+          // Extract unique categories
+          let categories = [];
+          if (categoriesData.calendars && Array.isArray(categoriesData.calendars)) {
+            categories = [...new Set(
+              categoriesData.calendars
+                .map(cal => cal.category)
+                .filter(cat => cat && cat !== 'all')
+            )];
+          } else if (categoriesData.events && Array.isArray(categoriesData.events)) {
+            categories = [...new Set(
+              categoriesData.events
+                .map(event => event.category)
+                .filter(cat => cat)
+            )];
+          }
+          setApiCategories(categories);
+
+          // Fetch events for current year
+          const currentYear = new Date().getFullYear();
+          const startDate = new Date(currentYear, 0, 1);
+          const endDate = new Date(currentYear, 11, 31, 23, 59, 59);
+          
+          const timeMin = startDate.toISOString();
+          const timeMax = endDate.toISOString();
+          
+          const params = new URLSearchParams();
+          params.append('timeMin', timeMin);
+          params.append('timeMax', timeMax);
+          params.append('maxResults', '1000');
+          
+          const eventsResponse = await fetch(
+            `${CALENDAR_API_URL}/api/public/events?${params.toString()}`
+          );
+          
+          if (eventsResponse.ok) {
+            const eventsData = await eventsResponse.json();
+            if (eventsData.events && Array.isArray(eventsData.events)) {
+              // Extract only title/name from events
+              const eventTitles = eventsData.events.map(event => ({
+                id: event.id || `api-${Date.now()}-${Math.random()}`,
+                title: event.title || event.summary || '',
+                category: event.category || '',
+                isApiEvent: true
+              }));
+              setApiEvents(eventTitles);
+            }
+          }
+        }
+      } catch (error) {
+        console.warn("Error loading API data:", error);
+      } finally {
+        setLoadingApi(false);
+      }
+    };
+
+    loadApiData();
+  }, []);
+
   // Fetch events from database (reload when language changes)
   useEffect(() => {
     const loadEvents = async () => {
@@ -1858,7 +1991,9 @@ const CalendarOfEvents = ({ language = "th", t, setCurrentPage, setLanguage, set
         if (dbEvents && dbEvents.length > 0) {
           // Use database events
           const formattedEvents = formatEventsForFrontend(dbEvents);
-          setEvents(formattedEvents);
+          // Add images to events
+          const eventsWithImages = updateEventsWithImages(formattedEvents);
+          setEvents(eventsWithImages);
         } else {
           // Fallback to DEFAULT_EVENTS if no data in database
           setEvents(DEFAULT_EVENTS);
@@ -1867,12 +2002,13 @@ const CalendarOfEvents = ({ language = "th", t, setCurrentPage, setLanguage, set
         console.error("Error loading events from database:", error);
         // Fallback to DEFAULT_EVENTS on error
         setEvents(DEFAULT_EVENTS);
+        
         const errorMsg = {
-          th: 'ไม่สามารถโหลดข้อมูลจากฐานข้อมูลได้',
-          en: 'Unable to load data from database',
-          id: 'Tidak dapat memuat data dari database',
-          ms: 'Tidak dapat memuatkan data dari pangkalan data',
-          ar: 'تعذر تحميل البيانات من قاعدة البيانات'
+          th: 'ไม่สามารถโหลดข้อมูลได้',
+          en: 'Unable to load data',
+          id: 'Tidak dapat memuat data',
+          ms: 'Tidak dapat memuatkan data',
+          ar: 'تعذر تحميل البيانات'
         };
         setLoadError(errorMsg[language] || errorMsg.en);
       } finally {
@@ -1894,14 +2030,28 @@ const CalendarOfEvents = ({ language = "th", t, setCurrentPage, setLanguage, set
   );
 
   const visibleEvents = useMemo(
-    () =>
-      events.filter((ev) => {
+    () => {
+      const filtered = events.filter((ev) => {
+        if (!ev || !ev.date) return false;
         const d = toDate(ev.date);
         return (
           isBetween(d, start, end) &&
           (selectedCategory === "All" || ev.category === selectedCategory)
         );
-      }),
+      });
+      
+      // Sort by date and time
+      return filtered.sort((a, b) => {
+        const dateA = a.date || '';
+        const dateB = b.date || '';
+        if (dateA !== dateB) {
+          return dateA.localeCompare(dateB);
+        }
+        const timeA = a.time || '00:00';
+        const timeB = b.time || '00:00';
+        return timeA.localeCompare(timeB);
+      });
+    },
     [start, end, selectedCategory, events]
   );
 
@@ -1910,9 +2060,17 @@ const CalendarOfEvents = ({ language = "th", t, setCurrentPage, setLanguage, set
       if (selectedEvent) {
         return [selectedEvent];
       }
-      return visibleEvents.filter((ev) => {
+      const filtered = visibleEvents.filter((ev) => {
+        if (!ev || !ev.date) return false;
         const d = toDate(ev.date);
         return isSameDay(d, selectedDate);
+      });
+      
+      // Sort by time
+      return filtered.sort((a, b) => {
+        const timeA = a.time || '00:00';
+        const timeB = b.time || '00:00';
+        return timeA.localeCompare(timeB);
       });
     },
     [selectedDate, selectedEvent, visibleEvents]
@@ -1987,6 +2145,39 @@ const CalendarOfEvents = ({ language = "th", t, setCurrentPage, setLanguage, set
           year: "numeric",
         });
 
+  // Show loading state
+  if (isLoading) {
+    return (
+      <div className="calendar-of-events-page">
+        <main className="calendar-of-events-main">
+          <div className="container">
+            <div style={{ padding: '4rem', textAlign: 'center' }}>
+              <p>กำลังโหลดข้อมูล...</p>
+            </div>
+          </div>
+        </main>
+        <Footer language={language} t={t} setCurrentPage={setCurrentPage} setLanguage={setLanguage} />
+      </div>
+    );
+  }
+
+  // Show error state
+  if (loadError) {
+    return (
+      <div className="calendar-of-events-page">
+        <main className="calendar-of-events-main">
+          <div className="container">
+            <div style={{ padding: '4rem', textAlign: 'center' }}>
+              <p style={{ color: 'red' }}>{loadError}</p>
+              <button onClick={() => window.location.reload()}>ลองใหม่</button>
+            </div>
+          </div>
+        </main>
+        <Footer language={language} t={t} setCurrentPage={setCurrentPage} setLanguage={setLanguage} />
+      </div>
+    );
+  }
+
   return (
     <div className="calendar-of-events-page">
       <main className="calendar-of-events-main">
@@ -2036,6 +2227,7 @@ const CalendarOfEvents = ({ language = "th", t, setCurrentPage, setLanguage, set
 
             <div className="events-toolbar">
               <div className="category-chips scrollable">
+                {/* Original categories */}
                 {CATEGORIES.map((cat) => (
                   <button
                     key={cat}
@@ -2067,6 +2259,49 @@ const CalendarOfEvents = ({ language = "th", t, setCurrentPage, setLanguage, set
                     {cat}
                   </button>
                 ))}
+                {/* API categories */}
+                {loadingApi && (
+                  <span style={{ padding: '6px 12px', fontSize: '12px', color: '#666' }}>
+                    กำลังโหลดหมวดหมู่...
+                  </span>
+                )}
+                {!loadingApi && apiCategories.map((cat) => {
+                  // Skip if already in CATEGORIES
+                  if (CATEGORIES.includes(cat)) return null;
+                  
+                  return (
+                    <button
+                      key={`api-${cat}`}
+                      type="button"
+                      className={
+                        "category-chip" +
+                        (selectedCategory === cat ? " category-chip--active" : "")
+                      }
+                      onClick={() => setSelectedCategory(cat)}
+                      style={
+                        selectedCategory === cat
+                          ? {
+                              backgroundColor: getCategoryColor(cat).bg || '#3b82f6',
+                              color: getCategoryColor(cat).text || '#ffffff',
+                              borderColor: getCategoryColor(cat).border || '#3b82f6',
+                            }
+                          : {
+                              borderColor: '#3b82f6',
+                              color: '#3b82f6'
+                            }
+                      }
+                    >
+                      <span
+                        className="category-color-dot"
+                        style={{
+                          backgroundColor: '#3b82f6',
+                          borderColor: '#3b82f6',
+                        }}
+                      ></span>
+                      {cat} <span style={{ fontSize: '10px', opacity: 0.7 }}>(API)</span>
+                    </button>
+                  );
+                })}
               </div>
 
               <div className="date-nav">
@@ -2126,8 +2361,11 @@ const CalendarOfEvents = ({ language = "th", t, setCurrentPage, setLanguage, set
                                         color: getCategoryColor(dayEvents[0].category).text,
                                         borderLeft: `3px solid ${getCategoryColor(dayEvents[0].category).border}`,
                                       }}
+                                      title={`${dayEvents[0].date ? formatDateLabel(toDate(dayEvents[0].date)) : ''} ${dayEvents[0].time} - ${getEventText(dayEvents[0], 'eventName') || getEventText(dayEvents[0], 'title')}`}
                                     >
-                                      {getEventText(dayEvents[0], 'eventName') || getEventText(dayEvents[0], 'title')}
+                                      <div style={{ fontSize: '11px', fontWeight: 'bold', lineHeight: '1.3' }}>
+                                        {getEventText(dayEvents[0], 'eventName') || getEventText(dayEvents[0], 'title')}
+                                      </div>
                                     </div>
                                   )}
                                   {dayEvents && dayEvents.length > 1 && (
@@ -2204,11 +2442,8 @@ const CalendarOfEvents = ({ language = "th", t, setCurrentPage, setLanguage, set
                                     )}
                                   </div>
                                   <div className="pill-content">
-                                    <div className="pill-time" style={{ color: getCategoryColor(ev.category).text }}>
-                                      {ev.time}
-                                    </div>
-                                    <div className="pill-title" style={{ color: getCategoryColor(ev.category).text }}>
-                                      {getEventText(ev, 'title')}
+                                    <div className="pill-title" style={{ color: getCategoryColor(ev.category).text, fontWeight: 'bold' }}>
+                                      {getEventText(ev, 'eventName') || getEventText(ev, 'title')}
                                     </div>
                                   </div>
                                 </div>
@@ -2264,22 +2499,13 @@ const CalendarOfEvents = ({ language = "th", t, setCurrentPage, setLanguage, set
                                     )}
                                   </div>
                                   <div className="day-event-content">
-                                    <div 
-                                      className="event-badge" 
-                                      style={{ 
-                                        backgroundColor: getCategoryColor(ev.category).border,
-                                        color: "#ffffff",
-                                      }}
-                                    >
-                                      {ev.time}
-                                    </div>
                                     <div className="event-info">
-                                      <div className="event-title-sm" style={{ color: getCategoryColor(ev.category).text }}>
-                                        {getEventText(ev, 'title')}
+                                      <div className="event-title-sm" style={{ color: getCategoryColor(ev.category).text, fontWeight: 'bold' }}>
+                                        {getEventText(ev, 'eventName') || getEventText(ev, 'title')}
                                       </div>
                                       {getEventText(ev, 'lecturer') && (
-                                        <div className="event-lecturer-sm" style={{ color: getCategoryColor(ev.category).text }}>
-                                          {getEventText(ev, 'lecturer')}
+                                        <div className="event-lecturer-sm" style={{ color: getCategoryColor(ev.category).text, fontSize: '12px', marginTop: '4px' }}>
+                                          👤 {getEventText(ev, 'lecturer')}
                                         </div>
                                       )}
                                     </div>
@@ -2440,18 +2666,89 @@ const CalendarOfEvents = ({ language = "th", t, setCurrentPage, setLanguage, set
                         </div>
                       )}
 
-                      {/* Time */}
-                      <div style={{
-                        color: getCategoryColor(selectedDateEvents[selectedEventIndex].category).text,
-                        fontWeight: 'bold',
-                        marginBottom: '15px',
-                        fontSize: '16px',
-                        textAlign: 'center'
-                      }}>
-                        🕐 {selectedDateEvents[selectedEventIndex].time}
-                      </div>
+                      {/* Date and Time - แสดงชัดเจน */}
+                      {(() => {
+                        const currentEvent = selectedDateEvents[selectedEventIndex];
+                        const eventDate = currentEvent.date;
+                        const eventTime = currentEvent.time;
+                        
+                        // Debug: log event data
+                        if (!eventDate) {
+                          console.warn('⚠️ Event missing date in UI:', {
+                            eventId: currentEvent.id,
+                            title: currentEvent.title,
+                            event: currentEvent
+                          });
+                        }
+                        
+                        return (
+                          <>
+                            <div style={{
+                              color: getCategoryColor(currentEvent.category).text,
+                              fontWeight: 'bold',
+                              marginBottom: '15px',
+                              fontSize: '18px',
+                              textAlign: 'center',
+                              padding: '10px',
+                              backgroundColor: getCategoryColor(currentEvent.category).light,
+                              borderRadius: '8px'
+                            }}>
+                              📅 {eventDate ? formatDateLabel(toDate(eventDate)) : (language === 'th' ? 'ไม่มีวันที่' : 'No Date')}
+                            </div>
+                            <div style={{
+                              color: getCategoryColor(currentEvent.category).text,
+                              fontWeight: 'bold',
+                              marginBottom: '15px',
+                              fontSize: '18px',
+                              textAlign: 'center',
+                              padding: '10px',
+                              backgroundColor: getCategoryColor(currentEvent.category).light,
+                              borderRadius: '8px'
+                            }}>
+                              🕐 {eventTime || (language === 'th' ? 'ไม่มีเวลา' : 'No Time')}
+                            </div>
+                          </>
+                        );
+                      })()}
 
                       {/* Event Details */}
+                      <div className="sidebar-section">
+                        <h4 className="sidebar-section-title">
+                          {language === 'th' ? 'วันที่' : 
+                           language === 'en' ? 'DATE' :
+                           language === 'id' ? 'TANGGAL' :
+                           language === 'ms' ? 'TARIKH' :
+                           'التاريخ'}
+                        </h4>
+                        <p className="sidebar-section-value">
+                          {selectedDateEvents[selectedEventIndex].date 
+                            ? formatDateLabel(toDate(selectedDateEvents[selectedEventIndex].date))
+                            : (language === 'th' ? 'ไม่มีข้อมูล' : 
+                               language === 'en' ? 'N/A' :
+                               language === 'id' ? 'Tidak ada' :
+                               language === 'ms' ? 'Tiada' :
+                               'غير متوفر')}
+                        </p>
+                      </div>
+
+                      <div className="sidebar-section">
+                        <h4 className="sidebar-section-title">
+                          {language === 'th' ? 'เวลา' : 
+                           language === 'en' ? 'TIME' :
+                           language === 'id' ? 'WAKTU' :
+                           language === 'ms' ? 'MASA' :
+                           'الوقت'}
+                        </h4>
+                        <p className="sidebar-section-value">
+                          {selectedDateEvents[selectedEventIndex].time || 
+                           (language === 'th' ? 'ไม่มีข้อมูล' : 
+                            language === 'en' ? 'N/A' :
+                            language === 'id' ? 'Tidak ada' :
+                            language === 'ms' ? 'Tiada' :
+                            'غير متوفر')}
+                        </p>
+                      </div>
+
                       <div className="sidebar-section">
                         <h4 className="sidebar-section-title">
                           {language === 'th' ? 'ชื่อกิจกรรม' : 
@@ -2545,6 +2842,8 @@ const CalendarOfEvents = ({ language = "th", t, setCurrentPage, setLanguage, set
                   )}
                 </div>
               </div>
+
+              {/* API Events List - ซ่อนจากผู้ใช้ทั่วไป (แสดงแค่ในปฏิทิน) */}
             </div>
           </section>
         </div>

@@ -14,7 +14,15 @@ CREATE TABLE IF NOT EXISTS profiles (
   email TEXT UNIQUE NOT NULL,
   full_name TEXT,
   avatar_url TEXT,
-  role TEXT DEFAULT 'viewer' CHECK (role IN ('admin', 'editor', 'viewer')),
+  -- Roles:
+  -- admin            : สิทธิ์เต็มระบบ
+  -- editor           : แก้ไขคอนเทนต์ได้ทุกส่วน (ยกเว้นเมนู Admin-only)
+  -- marketing        : ทีมการตลาด – เน้นข่าว/โปรโมชัน/เครื่องมือธุรกิจ ฯลฯ
+  -- branch_manager   : ทีมสาขา – เน้นจัดการสาขา
+  -- viewer           : ดูอย่างเดียว (ไม่มีสิทธิ์แก้ไข)
+  role TEXT DEFAULT 'viewer' CHECK (
+    role IN ('admin', 'editor', 'marketing', 'branch_manager', 'viewer')
+  ),
   created_at TIMESTAMPTZ DEFAULT NOW(),
   updated_at TIMESTAMPTZ DEFAULT NOW()
 );
@@ -91,7 +99,7 @@ CREATE POLICY "Editors can view all pages"
     EXISTS (
       SELECT 1 FROM profiles
       WHERE profiles.id = auth.uid()
-      AND profiles.role IN ('admin', 'editor')
+      AND profiles.role IN ('admin', 'editor', 'marketing', 'branch_manager')
     )
   );
 
@@ -101,7 +109,7 @@ CREATE POLICY "Editors can insert pages"
     EXISTS (
       SELECT 1 FROM profiles
       WHERE profiles.id = auth.uid()
-      AND profiles.role IN ('admin', 'editor')
+      AND profiles.role IN ('admin', 'editor', 'marketing', 'branch_manager')
     )
   );
 
@@ -111,7 +119,7 @@ CREATE POLICY "Editors can update pages"
     EXISTS (
       SELECT 1 FROM profiles
       WHERE profiles.id = auth.uid()
-      AND profiles.role IN ('admin', 'editor')
+      AND profiles.role IN ('admin', 'editor', 'marketing', 'branch_manager')
     )
   );
 
@@ -152,7 +160,7 @@ CREATE POLICY "Editors can view page versions"
     EXISTS (
       SELECT 1 FROM profiles
       WHERE profiles.id = auth.uid()
-      AND profiles.role IN ('admin', 'editor')
+      AND profiles.role IN ('admin', 'editor', 'marketing', 'branch_manager')
     )
   );
 
@@ -162,7 +170,7 @@ CREATE POLICY "Editors can insert page versions"
     EXISTS (
       SELECT 1 FROM profiles
       WHERE profiles.id = auth.uid()
-      AND profiles.role IN ('admin', 'editor')
+      AND profiles.role IN ('admin', 'editor', 'marketing', 'branch_manager')
     )
   );
 
@@ -200,7 +208,7 @@ CREATE POLICY "Editors can upload media"
     EXISTS (
       SELECT 1 FROM profiles
       WHERE profiles.id = auth.uid()
-      AND profiles.role IN ('admin', 'editor')
+      AND profiles.role IN ('admin', 'editor', 'marketing', 'branch_manager')
     )
   );
 
@@ -210,7 +218,7 @@ CREATE POLICY "Editors can update media"
     EXISTS (
       SELECT 1 FROM profiles
       WHERE profiles.id = auth.uid()
-      AND profiles.role IN ('admin', 'editor')
+      AND profiles.role IN ('admin', 'editor', 'marketing', 'branch_manager')
     )
   );
 
@@ -318,7 +326,7 @@ CREATE POLICY "Templates are viewable by editors"
     EXISTS (
       SELECT 1 FROM profiles
       WHERE profiles.id = auth.uid()
-      AND profiles.role IN ('admin', 'editor')
+      AND profiles.role IN ('admin', 'editor', 'marketing', 'branch_manager')
     )
   );
 
@@ -447,7 +455,7 @@ CREATE POLICY "Editors can insert site content"
     EXISTS (
       SELECT 1 FROM profiles
       WHERE profiles.id = auth.uid()
-      AND profiles.role IN ('admin', 'editor')
+      AND profiles.role IN ('admin', 'editor', 'marketing', 'branch_manager')
     )
   );
 
@@ -458,7 +466,7 @@ CREATE POLICY "Editors can update site content"
     EXISTS (
       SELECT 1 FROM profiles
       WHERE profiles.id = auth.uid()
-      AND profiles.role IN ('admin', 'editor')
+      AND profiles.role IN ('admin', 'editor', 'marketing', 'branch_manager')
     )
   );
 

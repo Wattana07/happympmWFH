@@ -16,9 +16,12 @@ const defaultProducts = [
   { id: 5, name: 'การเกษตร & อุปกรณ์', nameEn: 'Agriculture', image: '/images/happywash.png', visible: true },
 ];
 
-const ProductsSection = ({ language = 'th', t }) => {
+const ProductsSection = ({ language = 'th', t, sectionTitle }) => {
   const [products, setProducts] = useState(defaultProducts);
   const [title, setTitle] = useState(t?.productsSection?.title || 'ผลิตภัณฑ์คุณภาพจาก Happy MPM');
+  const displayTitle = sectionTitle && (sectionTitle.title_th || sectionTitle.title_en)
+    ? (language === 'th' ? (sectionTitle.title_th || sectionTitle.title_en) : (sectionTitle.title_en || sectionTitle.title_th))
+    : title;
   const [scrolled, setScrolled] = useState(false);
   const [activeDot, setActiveDot] = useState(0);
   const rowRef = useRef(null);
@@ -213,7 +216,7 @@ const ProductsSection = ({ language = 'th', t }) => {
   return (
     <section className="products-section" id="products">
       <div className="container">
-        <h2 className="products-title">{title}</h2>
+        <h2 className="products-title">{displayTitle}</h2>
 
         <div className="products-wrapper">
           <div className={`products-row ${needsScroll ? 'has-scroll' : ''}`} ref={rowRef}>

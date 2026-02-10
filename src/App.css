@@ -31,6 +31,7 @@ body {
   background-color: #ffffff;
 }
 
+/* Container: รองรับทุกขนาดจอ (มือถือ → แท็บเล็ต → PC 19"-24" ขึ้นไป) */
 .container {
   max-width: 1200px;
   margin: 0 auto;
@@ -38,9 +39,50 @@ body {
   width: 100%;
 }
 
+/* PC ขนาดกลาง (จอประมาณ 19 นิ้ว / 1440px) */
+@media (min-width: 1440px) {
+  .container {
+    max-width: 1280px;
+    padding: 0 24px;
+  }
+}
+
+/* PC ขนาดใหญ่ (จอประมาณ 22 นิ้ว / 1600px) */
+@media (min-width: 1600px) {
+  .container {
+    max-width: 1400px;
+    padding: 0 32px;
+  }
+}
+
+/* PC Full HD / จอ 24 นิ้ว (1920px) */
 @media (min-width: 1920px) {
   .container {
     max-width: 1600px;
+    padding: 0 40px;
+  }
+}
+
+/* จอ 2K / 27 นิ้วขึ้นไป (2560px) */
+@media (min-width: 2560px) {
+  .container {
+    max-width: 1920px;
+    padding: 0 48px;
+  }
+}
+
+/* จอ 4K (3840px) */
+@media (min-width: 3840px) {
+  .container {
+    max-width: 2400px;
+    padding: 0 64px;
+  }
+}
+
+/* Laptop ขึ้นไป (1280px+) ให้ container มี padding เพิ่ม */
+@media (min-width: 1280px) {
+  .container {
+    padding: 0 24px;
   }
 }
 
@@ -1576,6 +1618,7 @@ body {
   justify-content: center;
   opacity: 0;
   transition: opacity 220ms cubic-bezier(0.4, 0, 0.2, 1);
+  text-decoration: none;
 }
 
 .join-business-image-overlay-text {
@@ -1659,11 +1702,11 @@ body {
   justify-content: center;
   gap: 6px;
   box-shadow: 0 6px 16px rgba(15, 23, 42, 0.25);
+  text-decoration: none;
 }
 
 .join-business-card-button:hover {
   background-color: #f3f4ff;
-  transform: translateY(-1px);
   box-shadow: 0 10px 22px rgba(15, 23, 42, 0.3);
 }
 
@@ -1999,6 +2042,41 @@ body {
   .join-business-card {
     min-width: 260px;
     width: 260px;
+  }
+}
+
+/* มือถือจอเล็กมาก (320–360px เช่น iPhone SE) */
+@media (max-width: 360px) {
+  .container {
+    padding: 0 10px;
+  }
+
+  .nav-logo {
+    font-size: 16px;
+  }
+
+  .hero {
+    min-height: 360px;
+  }
+
+  .product-card {
+    width: 120px;
+    min-width: 120px;
+  }
+
+  .product-image {
+    width: 90px;
+    height: 90px;
+  }
+
+  .promotion-card {
+    min-width: 240px;
+    width: 240px;
+  }
+
+  .join-business-card {
+    min-width: 240px;
+    width: 240px;
   }
 }
 

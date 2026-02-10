@@ -1,40 +1,26 @@
 {
-  "name": "happympm-public",
   "version": 2,
-  "builds": [
+  "buildCommand": "npm run build:public",
+  "outputDirectory": "build",
+  "installCommand": "npm install",
+  "framework": "create-react-app",
+  "headers": [
     {
-      "src": "package.json",
-      "use": "@vercel/static-build",
-      "config": {
-        "distDir": "build"
-      }
+      "source": "/images/(.*).pdf",
+      "headers": [
+        {"key": "Content-Type", "value": "application/pdf"},
+        {"key": "Content-Disposition", "value": "inline"}
+      ]
     }
   ],
-  "routes": [
-    {
-      "src": "^/static/(.*)",
-      "dest": "/static/$1"
-    },
-    {
-      "src": "^/images/(.*)",
-      "dest": "/images/$1"
-    },
-    {
-      "src": "^/(.*)\\.(js|css|ico|png|jpg|jpeg|svg|webp|gif|woff|woff2)$",
-      "dest": "/$1.$2"
-    },
-    {
-      "src": ".*",
-      "dest": "/index.html"
-    }
+  "rewrites": [
+    {"source": "/sitemap.xml", "destination": "/api/sitemap"},
+    {"source": "/robots.txt", "destination": "/api/robots"},
+    {"source": "/images/:path*", "destination": "/images/:path*"},
+    {"source": "/static/:path*", "destination": "/static/:path*"},
+    {"source": "/assets/:path*", "destination": "/assets/:path*"},
+    {"source": "/:path*", "destination": "/index.html"}
   ],
-  "env": {
-    "REACT_APP_MODE": "public"
-  },
-  "build": {
-    "env": {
-      "REACT_APP_MODE": "public"
-    }
-  }
+  "env": {"REACT_APP_MODE": "public"},
+  "build": {"env": {"REACT_APP_MODE": "public", "CI": "false"}}
 }
-

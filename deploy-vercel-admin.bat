@@ -10,7 +10,7 @@ vercel link --project prj_Fyf2krDGJixz32zLnTrnV9VRGKvv --yes
 
 echo.
 echo Deploying to production...
-vercel --prod --local-config vercel-admin.json
+vercel --prod --local-config vercel-admin.json --project prj_Fyf2krDGJixz32zLnTrnV9VRGKvv
 
 echo.
 echo ========================================

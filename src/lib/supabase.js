@@ -6,11 +6,8 @@
 import { createClient } from '@supabase/supabase-js';
 
 // Get environment variables with fallback
-const supabaseUrl = process.env.REACT_APP_SUPABASE_URL || 'https://efysmnckgicgojgskzoj.supabase.co';
-const supabaseAnonKey = process.env.REACT_APP_SUPABASE_ANON_KEY || 'sb_publishable__oSW-E864aWhf63JKWZIHA_VkvKFpta';
-
-// Log for debugging (only in development)
-// Suppress warning - fallback values are configured and working
+export const supabaseUrl = process.env.REACT_APP_SUPABASE_URL || 'https://efysmnckgicgojgskzoj.supabase.co';
+export const supabaseAnonKey = process.env.REACT_APP_SUPABASE_ANON_KEY || 'sb_publishable__oSW-E864aWhf63JKWZIHA_VkvKFpta';
 
 export const supabase = createClient(supabaseUrl, supabaseAnonKey, {
   auth: {

@@ -10,7 +10,7 @@ vercel link --project prj_If2mlu1sSWXdfLvy9fIxt6W43Sa7 --yes
 
 echo.
 echo Deploying to production...
-vercel --prod --local-config vercel-public.json
+vercel --prod --local-config vercel-public.json --project prj_If2mlu1sSWXdfLvy9fIxt6W43Sa7
 
 echo.
 echo ========================================

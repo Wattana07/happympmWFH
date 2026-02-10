@@ -39,7 +39,6 @@ const NavBar = ({
   const [desktopProductOpen, setDesktopProductOpen] = useState(false);
   const [desktopBusinessOpen, setDesktopBusinessOpen] = useState(false);
   const [desktopNewsOpen, setDesktopNewsOpen] = useState(false);
-  const [desktopBrandOpen, setDesktopBrandOpen] = useState(false);
   const [mobileProductOpen, setMobileProductOpen] = useState(false);
   const [mobileBusinessOpen, setMobileBusinessOpen] = useState(false);
   const [topBarAboutOpen, setTopBarAboutOpen] = useState(false);
@@ -257,21 +256,6 @@ const NavBar = ({
                 {t.nav.home || "หน้าแรก"}
               </button>
 
-              <button 
-                className={`nav-link nav-link-button ${currentPage.includes("business-tool/4") ? "nav-link-active" : ""}`}
-                onClick={(e) => {
-                  e.preventDefault();
-                  if (onNavAllPromotionsClick) {
-                    onNavAllPromotionsClick();
-                  } else {
-                    setCurrentPage("/business-tool/4");
-                    window.scrollTo({ top: 0, behavior: 'smooth' });
-                  }
-                }}
-              >
-                {t.promotions?.promotions || "โปรโมชั่น"}
-              </button>
-
               <div 
                 className={`nav-dropdown ${desktopProductOpen ? "is-open" : ""}`}
                 onMouseEnter={() => {
@@ -457,81 +441,6 @@ const NavBar = ({
                 </div>
               </div>
 
-              <div 
-                className={`nav-dropdown ${desktopBrandOpen ? "is-open" : ""}`}
-                onMouseEnter={() => {
-                  if (window.matchMedia("(hover: hover)").matches) {
-                    setDesktopBrandOpen(true);
-                  }
-                }}
-                onMouseLeave={() => {
-                  if (window.matchMedia("(hover: hover)").matches) {
-                    setDesktopBrandOpen(false);
-                  }
-                }}
-              >
-                <button 
-                  className={`nav-link nav-link-button ${isActive("brand") ? "nav-link-active" : ""}`}
-                  onClick={(e) => {
-                    if (!window.matchMedia("(hover: hover)").matches) {
-                      e.preventDefault();
-                      setDesktopBrandOpen(!desktopBrandOpen);
-                    } else {
-                      setDesktopBrandOpen(false);
-                    }
-                  }}
-                >
-                  {t.nav.brand}▾
-                </button>
-                <div className="nav-dropdown-menu brand-grid">
-                  <div className="brand-item">
-                    <div className="brand-logo">
-                      <img src="/images/band/POLLITIN LOGO.png" alt="Pollitin" />
-                    </div>
-                  </div>
-                  <div className="brand-item">
-                    <div className="brand-logo">
-                      <img src="/images/band/M-by-M Protein .png" alt="M-by-M Protein" />
-                    </div>
-                  </div>
-                  <div className="brand-item">
-                    <div className="brand-logo">
-                      <img src="/images/band/LOGO-Mx (1).png" alt="MX" />
-                    </div>
-                  </div>
-                  <div className="brand-item">
-                    <div className="brand-logo">
-                      <img src="/images/band/แก้วเชค-MX.png" alt="แก้วเชค MX" />
-                    </div>
-                  </div>
-                  <div className="brand-item">
-                    <div className="brand-logo">
-                      <img src="/images/band/Logo-Happy-Coffee-Gold.png" alt="Happy Coffee Gold" />
-                    </div>
-                  </div>
-                  <div className="brand-item">
-                    <div className="brand-logo">
-                      <img src="/images/band/LOGO-Happy-Freshy.png" alt="Happy Freshy" />
-                    </div>
-                  </div>
-                  <div className="brand-item">
-                    <div className="brand-logo">
-                      <img src="/images/band/logo-มาธาร์ลี.png" alt="มาธาร์ลี" />
-                    </div>
-                  </div>
-                  <div className="brand-item">
-                    <div className="brand-logo">
-                      <img src="/images/band/LOGO-FujiLava-ฟอนต์ดำ.png" alt="FujiLava" />
-                    </div>
-                  </div>
-                  <div className="brand-item">
-                    <div className="brand-logo">
-                      <img src="/images/band/LOGO-Léa-Powder1.png" alt="Léa Powder" />
-                    </div>
-                  </div>
-                </div>
-              </div>
-
               <button type="button" className={`nav-link ${isActive("branches") ? "nav-link-active" : ""}`} onClick={handleBranchesClick}>
                 {t.nav.branches || "Branches"}
               </button>
@@ -686,21 +595,6 @@ const NavBar = ({
               }}
             >
               {t.nav.home || "หน้าแรก"}
-            </button>
-
-            <button 
-              className={`mobile-link ${currentPage.includes("business-tool/4") ? "nav-link-active" : ""}`}
-              onClick={() => { 
-                closeMobileMenu(); 
-                if (onNavAllPromotionsClick) {
-                  onNavAllPromotionsClick();
-                } else {
-                  setCurrentPage("/business-tool/4");
-                  window.scrollTo({ top: 0, behavior: 'smooth' });
-                }
-              }}
-            >
-              {t.promotions?.promotions || "โปรโมชั่น"}
             </button>
 
             <div className="mobile-dropdown">

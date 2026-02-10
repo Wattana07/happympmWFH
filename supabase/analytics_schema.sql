@@ -43,7 +43,7 @@ CREATE POLICY "Admins and editors can view page views"
     EXISTS (
       SELECT 1 FROM profiles
       WHERE profiles.id = auth.uid()
-      AND profiles.role IN ('admin', 'editor')
+      AND profiles.role IN ('admin', 'editor', 'marketing', 'branch_manager')
     )
   );
 

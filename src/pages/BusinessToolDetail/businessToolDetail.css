@@ -62,6 +62,110 @@
   white-space: pre-line;
 }
 
+/* Completed Trips Summary */
+.completed-trips-summary {
+  margin-top: 30px;
+  padding-top: 30px;
+  border-top: 2px solid #e0e0e0;
+}
+
+.completed-trips-summary.upcoming-trips {
+  border-top-color: #0043a8;
+  background: linear-gradient(135deg, #f0f7ff 0%, #ffffff 100%);
+  padding: 20px;
+  border-radius: 12px;
+  margin-top: 20px;
+}
+
+.completed-trips-summary h3 {
+  font-size: 20px;
+  font-weight: 700;
+  color: #1a1a1a;
+  margin-bottom: 16px;
+}
+
+.completed-trips-summary.upcoming-trips h3 {
+  color: #0043a8;
+}
+
+.trips-summary-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.trip-summary-item {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 12px 15px;
+  background: #f8f9fa;
+  border-radius: 8px;
+  font-size: 14px;
+  transition: background 0.2s;
+}
+
+.trip-summary-item:hover {
+  background: #e9ecef;
+}
+
+.trip-summary-image {
+  width: 80px;
+  height: 60px;
+  object-fit: cover;
+  border-radius: 6px;
+  flex-shrink: 0;
+}
+
+.trip-summary-content {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1;
+  flex-wrap: wrap;
+}
+
+.trip-summary-item.upcoming {
+  background: #ffffff;
+  border: 2px solid #0043a8;
+  box-shadow: 0 2px 8px rgba(0, 67, 168, 0.1);
+}
+
+.trip-summary-item.upcoming:hover {
+  background: #f0f7ff;
+  box-shadow: 0 4px 12px rgba(0, 67, 168, 0.15);
+}
+
+.trip-summary-item.upcoming .trip-year {
+  color: #0043a8;
+  font-weight: 800;
+}
+
+.trip-year {
+  font-weight: 700;
+  color: #0043a8;
+  min-width: 50px;
+}
+
+.trip-title {
+  flex: 1;
+  color: #333;
+  font-weight: 600;
+}
+
+.trip-dest {
+  color: #666;
+  font-size: 13px;
+}
+
+.trip-more {
+  padding: 10px 15px;
+  color: #666;
+  font-size: 13px;
+  font-style: italic;
+  text-align: center;
+}
+
 /* DESCRIPTION SECTION */
 .tool-description-section {
   display: none;
@@ -366,12 +470,62 @@
   width: 100%;
 }
 
+.trips-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 32px;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
 .trips-title {
   font-size: 32px;
   font-weight: 700;
   color: #1a1a1a;
-  margin-bottom: 32px;
+  margin: 0;
+}
+
+.year-filter-frontend {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.year-filter-frontend label {
+  font-size: 16px;
+  font-weight: 600;
+  color: #333;
+}
+
+.year-select-frontend {
+  padding: 10px 20px;
+  border: 2px solid #e0e0e0;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  background: white;
+  color: #0043a8;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.year-select-frontend:hover {
+  border-color: #0043a8;
+}
+
+.year-select-frontend:focus {
+  outline: none;
+  border-color: #0043a8;
+  box-shadow: 0 0 0 3px rgba(0, 67, 168, 0.1);
+}
+
+.trips-loading,
+.trips-empty {
   text-align: center;
+  padding: 60px 20px;
+  color: #666;
+  font-size: 16px;
 }
 
 .trips-grid {
@@ -439,11 +593,18 @@
   font-size: 15px;
   color: #0043a8;
   font-weight: 600;
-  margin-bottom: 20px;
+  margin-bottom: 12px;
   padding: 8px 12px;
   background: rgba(0, 67, 168, 0.1);
   border-radius: 8px;
   display: inline-block;
+}
+
+.trip-date {
+  font-size: 13px;
+  color: #999;
+  margin-bottom: 20px;
+  font-style: italic;
 }
 
 .trip-detail-btn {
@@ -693,9 +854,25 @@
     margin-bottom: 40px;
   }
 
+  .trips-header {
+    flex-direction: column;
+    align-items: flex-start;
+    margin-bottom: 24px;
+  }
+
   .trips-title {
     font-size: 24px;
-    margin-bottom: 24px;
+    margin-bottom: 16px;
+  }
+
+  .year-filter-frontend {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .year-select-frontend {
+    flex: 1;
+    max-width: 200px;
   }
 
   .trips-grid {
@@ -709,6 +886,52 @@
 
   .trip-name {
     font-size: 18px;
+  }
+
+  .tool-info-section {
+    padding: 24px;
+  }
+
+  .info-content h2 {
+    font-size: 22px;
+  }
+
+  .completed-trips-summary {
+    margin-top: 20px;
+    padding-top: 20px;
+  }
+
+  .completed-trips-summary h3 {
+    font-size: 18px;
+  }
+
+  .trip-summary-item {
+    flex-wrap: wrap;
+    font-size: 13px;
+    padding: 10px 12px;
+  }
+
+  .trip-summary-image {
+    width: 60px;
+    height: 45px;
+  }
+
+  .trip-summary-content {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .trip-year {
+    min-width: 45px;
+  }
+
+  .trip-title {
+    flex: 1 1 100%;
+    margin-top: 4px;
+  }
+
+  .trip-dest {
+    font-size: 12px;
   }
 
   .travel-rewards-list-section {

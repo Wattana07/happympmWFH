@@ -372,3 +372,131 @@
   width: 100%;
 }
 
+/* ==================== Admin Responsive (หลังบ้าน) ==================== */
+@media (max-width: 1024px) {
+  .admin-layout .page-header {
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  .admin-layout .page-title {
+    font-size: 20px;
+  }
+
+  .admin-layout .card-body {
+    padding: 20px;
+  }
+
+  .admin-layout .modal {
+    max-width: 90vw;
+    margin: 16px;
+  }
+
+  .admin-layout .modal-body {
+    padding: 20px;
+  }
+
+  .admin-layout .modal-footer {
+    padding: 12px 20px;
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 768px) {
+  .admin-layout .page-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .admin-layout .page-title {
+    font-size: 18px;
+  }
+
+  .admin-layout .card-header {
+    padding: 16px 20px;
+  }
+
+  .admin-layout .card-body {
+    padding: 16px;
+  }
+
+  .admin-layout .card-footer {
+    padding: 12px 16px;
+  }
+
+  .admin-layout th,
+  .admin-layout td {
+    padding: 10px 12px;
+    font-size: 13px;
+  }
+
+  .admin-layout .modal-overlay {
+    padding: 12px;
+    align-items: flex-start;
+    padding-top: 24px;
+  }
+
+  .admin-layout .modal {
+    max-width: 100%;
+    max-height: calc(100vh - 48px);
+  }
+
+  .admin-layout .modal-header {
+    padding: 16px 20px;
+  }
+
+  .admin-layout .modal-title {
+    font-size: 16px;
+  }
+
+  .admin-layout .modal-body {
+    padding: 16px;
+  }
+
+  .admin-layout .btn {
+    padding: 8px 16px;
+    font-size: 13px;
+  }
+
+  .admin-layout .btn-lg {
+    padding: 12px 20px;
+    font-size: 15px;
+  }
+}
+
+@media (max-width: 480px) {
+  .admin-layout .page-title {
+    font-size: 16px;
+  }
+
+  .admin-layout .card-header,
+  .admin-layout .card-body {
+    padding: 12px 14px;
+  }
+
+  .admin-layout .modal-header {
+    padding: 12px 16px;
+  }
+
+  .admin-layout .modal-body {
+    padding: 12px 16px;
+  }
+
+  .admin-layout .modal-footer {
+    padding: 10px 16px;
+    gap: 8px;
+  }
+}
+
+/* ตารางให้เลื่อนแนวนอนได้บนจอเล็ก */
+.admin-layout .table-responsive {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.admin-layout .table-responsive table {
+  min-width: 600px;
+}
+

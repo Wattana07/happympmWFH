@@ -16,7 +16,7 @@ import JoinOurBusiness from "./pages/JoinOurBusiness/JoinOurBusiness";
 import JoinOurBusinessDetail from "./pages/JoinOurBusinessDetail/JoinOurBusinessDetail";
 import AllPromotions from "./pages/AllPromotions/AllPromotions";
 import PromotionDetail from "./pages/PromotionDetail/PromotionDetail";
-import Branches from "./pages/Branches/Branches";
+import BranchesNew from "./pages/BranchesNew/BranchesNew";
 import KnowledgeBaseDetail from "./pages/KnowledgeBaseDetail/KnowledgeBaseDetail";
 import AllKnowledgeBase from "./pages/AllKnowledgeBase/AllKnowledgeBase";
 import History from "./pages/History/History";
@@ -417,6 +417,9 @@ function App({ language, setLanguage, t, footerT }) {
       }
     } else if (pathname === "/branches") {
       setCurrentPage("branches");
+    } else if (pathname === "/branches-new") {
+      navigate("/branches", { replace: true });
+      setCurrentPage("branches");
     } else if (pathname === "/all-news") {
       setCurrentPage("allNews");
     } else if (pathname === "/all-promotions") {
@@ -493,7 +496,7 @@ function App({ language, setLanguage, t, footerT }) {
       {currentPage === "joinOurBusinessDetail" && <JoinOurBusinessDetail businessId={businessId} language={language} t={t} setCurrentPage={setCurrentPage} setLanguage={setLanguage} />}
       {currentPage === "promotionDetail" && <PromotionDetail promotionId={promotionId} language={language} t={t} setCurrentPage={setCurrentPage} setLanguage={setLanguage} />}
       {currentPage === "joinOurBusiness" && <JoinOurBusiness language={language} t={t} setCurrentPage={setCurrentPage} setLanguage={setLanguage} setBusinessToolId={setBusinessToolId} />}
-      {currentPage === "branches" && <Branches language={language} t={t} setCurrentPage={setCurrentPage} setLanguage={setLanguage} setBusinessToolId={setBusinessToolId} />}
+      {currentPage === "branches" && <BranchesNew language={language} t={t} setCurrentPage={setCurrentPage} />}
 
       {currentPage === "home" && (
       <>

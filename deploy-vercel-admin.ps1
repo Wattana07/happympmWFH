@@ -12,10 +12,9 @@ vercel link --project prj_Fyf2krDGJixz32zLnTrnV9VRGKvv --yes
 
 Write-Host ""
 Write-Host "Deploying to production..." -ForegroundColor Green
-vercel --prod --local-config vercel-admin.json
+vercel --prod --local-config vercel-admin.json --project prj_Fyf2krDGJixz32zLnTrnV9VRGKvv
 
 Write-Host ""
 Write-Host "========================================" -ForegroundColor Cyan
 Write-Host "  Deploy Complete!" -ForegroundColor Green
 Write-Host "========================================" -ForegroundColor Cyan
-

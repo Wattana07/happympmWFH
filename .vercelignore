@@ -19,7 +19,7 @@ deploy-*.bat
 deploy-*.ps1
 DEPLOY*.md
 VERCEL*.md
-*.pdf
+# *.pdf - removed to allow PDF files in public folder to be deployed
 *.rar
 *.zip
 .pnp

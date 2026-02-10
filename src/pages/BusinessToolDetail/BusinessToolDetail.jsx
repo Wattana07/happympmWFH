@@ -15,6 +15,16 @@ const BusinessToolDetail = ({ language = "th", t, setCurrentPage, setLanguage, s
   const [dragStart, setDragStart] = useState({ x: 0, y: 0 });
   const [cmsTools, setCmsTools] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
+  
+  // Completed Trips state (for toolId 6)
+  const [completedTrips, setCompletedTrips] = useState([]);
+  const [selectedYear, setSelectedYear] = useState(2025); // Default to 2025 for the hardcoded trip
+  const [availableYears, setAvailableYears] = useState([2025]); // Always include 2025
+  const [tripsLoading, setTripsLoading] = useState(false);
+
+  // ตรวจสอบ environment เพื่อจัดการการแสดง PDF ให้เหมาะกับแต่ละที่
+  const isVercelEnv =
+    typeof window !== "undefined" && window.location.hostname.includes("vercel.app");
 
   // Tool data with detailed information and image galleries
   const toolsData = {
@@ -164,6 +174,47 @@ const BusinessToolDetail = ({ language = "th", t, setCurrentPage, setLanguage, s
     loadCMSData();
   }, [loadCMSData]);
 
+  // Load completed trips from database
+  const loadCompletedTrips = useCallback(async () => {
+    if (toolId !== 6) return;
+    
+    try {
+      setTripsLoading(true);
+      const { data, error } = await supabase
+        .from('completed_trips')
+        .select('*')
+        .eq('is_active', true)
+        .order('year', { ascending: false })
+        .order('trip_date', { ascending: false });
+
+      if (error) throw error;
+
+      setCompletedTrips(data || []);
+      
+      // Extract unique years and always include 2025 for the default trip
+      const years = [...new Set((data || []).map(trip => trip.year))];
+      if (!years.includes(2025)) {
+        years.push(2025);
+      }
+      years.sort((a, b) => b - a);
+      setAvailableYears(years.length > 0 ? years : [2025]);
+      
+      if (years.length > 0 && !years.includes(selectedYear)) {
+        setSelectedYear(years[0]);
+      }
+    } catch (error) {
+      console.error('Error loading completed trips:', error);
+    } finally {
+      setTripsLoading(false);
+    }
+  }, [toolId, selectedYear]);
+
+  useEffect(() => {
+    if (toolId === 6) {
+      loadCompletedTrips();
+    }
+  }, [toolId, loadCompletedTrips]);
+
   // Helper function to get text based on language (supports 5 languages: th, en, id, ms, ar)
   const getToolText = useCallback((tool, field) => {
     if (!tool) return '';
@@ -277,6 +328,112 @@ const BusinessToolDetail = ({ language = "th", t, setCurrentPage, setLanguage, s
               <div className="info-content">
                 <h2>{getToolText(tool, 'description')}</h2>
                 <p>{getToolText(tool, 'fullDescription')}</p>
+                
+                {/* Show completed trips summary for toolId 6 */}
+                {toolId === 6 && completedTrips.length > 0 && (() => {
+                  // Separate completed trips (year <= 2024) and upcoming trips (year >= 2025)
+                  const pastTrips = completedTrips.filter(trip => trip.year <= 2024);
+                  const upcomingTrips = completedTrips.filter(trip => trip.year >= 2025);
+                  
+                  return (
+                    <>
+                      {/* Upcoming/Current Trips (2025-2026) */}
+                      {upcomingTrips.length > 0 && (
+                        <div className="completed-trips-summary upcoming-trips">
+                          <h3>
+                            {language === 'th' ? 'ทริปที่กำลังดำเนินการ' :
+                             language === 'en' ? 'Upcoming Trips' :
+                             language === 'id' ? 'Perjalanan Mendatang' :
+                             language === 'ms' ? 'Perjalanan Akan Datang' : 'الرحلات القادمة'}
+                          </h3>
+                          <div className="trips-summary-list">
+                            {upcomingTrips
+                              .sort((a, b) => b.year - a.year)
+                              .map((trip) => {
+                                const getTripText = (field) => {
+                                  const langField = language === 'th' ? field : `${field}_${language}`;
+                                  return trip[langField] || trip[`${field}_en`] || trip[`${field}_th`] || '';
+                                };
+                                const title = getTripText('title');
+                                const destination = getTripText('destination');
+                                
+                                return (
+                                  <div key={trip.id} className="trip-summary-item upcoming">
+                                    {trip.image_url && (
+                                      <img 
+                                        src={trip.image_url} 
+                                        alt={title} 
+                                        className="trip-summary-image"
+                                      />
+                                    )}
+                                    <div className="trip-summary-content">
+                                      <span className="trip-year">{trip.year}</span>
+                                      <span className="trip-title">{title || 'ไม่มีชื่อ'}</span>
+                                      {destination && (
+                                        <span className="trip-dest">• {destination}</span>
+                                      )}
+                                    </div>
+                                  </div>
+                                );
+                              })}
+                          </div>
+                        </div>
+                      )}
+                      
+                      {/* Past Trips (2024 and earlier) */}
+                      {pastTrips.length > 0 && (
+                        <div className="completed-trips-summary">
+                          <h3>
+                            {language === 'th' ? 'ทริปที่ผ่านมา' :
+                             language === 'en' ? 'Past Trips' :
+                             language === 'id' ? 'Perjalanan Sebelumnya' :
+                             language === 'ms' ? 'Perjalanan Lalu' : 'الرحلات السابقة'}
+                          </h3>
+                          <div className="trips-summary-list">
+                            {pastTrips
+                              .sort((a, b) => b.year - a.year) // Sort by year descending (newest first)
+                              .slice(0, 5) // Show only first 5 trips
+                              .map((trip) => {
+                                const getTripText = (field) => {
+                                  const langField = language === 'th' ? field : `${field}_${language}`;
+                                  return trip[langField] || trip[`${field}_en`] || trip[`${field}_th`] || '';
+                                };
+                                const title = getTripText('title');
+                                const destination = getTripText('destination');
+                                
+                                return (
+                                  <div key={trip.id} className="trip-summary-item">
+                                    {trip.image_url && (
+                                      <img 
+                                        src={trip.image_url} 
+                                        alt={title} 
+                                        className="trip-summary-image"
+                                      />
+                                    )}
+                                    <div className="trip-summary-content">
+                                      <span className="trip-year">{trip.year}</span>
+                                      <span className="trip-title">{title || 'ไม่มีชื่อ'}</span>
+                                      {destination && (
+                                        <span className="trip-dest">• {destination}</span>
+                                      )}
+                                    </div>
+                                  </div>
+                                );
+                              })}
+                            {pastTrips.length > 5 && (
+                              <div className="trip-more">
+                                {language === 'th' ? `และอีก ${pastTrips.length - 5} ทริป` :
+                                 language === 'en' ? `and ${pastTrips.length - 5} more trips` :
+                                 language === 'id' ? `dan ${pastTrips.length - 5} perjalanan lagi` :
+                                 language === 'ms' ? `dan ${pastTrips.length - 5} perjalanan lagi` : `و ${pastTrips.length - 5} رحلات أخرى`}
+                              </div>
+                            )}
+                          </div>
+                        </div>
+                      )}
+                    </>
+                  );
+                })()}
               </div>
             </section>
           )}
@@ -285,26 +442,124 @@ const BusinessToolDetail = ({ language = "th", t, setCurrentPage, setLanguage, s
           {toolId === 6 && (
             <section className="travel-rewards-trips-section">
               <div className="trips-container">
-                <h2 className="trips-title">ทริปที่มีอยู่ในบริษัท</h2>
-                <div className="trips-grid">
-                  <div className="trip-card">
-                    <div className="trip-image">
-                      <img src="/assets/img/S__87130255_0.jpg" alt="Switzerland & Austria Trip" />
-                    </div>
-                    <div className="trip-content">
-                      <h3 className="trip-name">HAPPY MPM GLOBAL BUSINESS SEMINAR 2025</h3>
-                      <p className="trip-description">
-                        ทริปแห่งความสำเร็จ: รางวัลแห่งความมุ่งมั่นกับ Happy MPM สู่สวิตเซอร์แลนด์กับออสเตรีย
-                      </p>
-                      <p className="trip-destination">🇨🇭 สวิตเซอร์แลนด์ & 🇦🇹 ออสเตรีย</p>
-                      <button 
-                        className="trip-detail-btn"
-                        onClick={() => navigate('/travel-rewards')}
-                      >
-                        ดูรายละเอียด
-                      </button>
-                    </div>
+                <div className="trips-header">
+                  <h2 className="trips-title">ทริปที่มีอยู่ในบริษัท</h2>
+                  <div className="year-filter-frontend">
+                    <label htmlFor="year-select">เลือกปี:</label>
+                    <select
+                      id="year-select"
+                      value={selectedYear}
+                      onChange={(e) => setSelectedYear(parseInt(e.target.value))}
+                      className="year-select-frontend"
+                    >
+                      {availableYears.map(year => (
+                        <option key={year} value={year}>{year}</option>
+                      ))}
+                    </select>
                   </div>
+                </div>
+                
+                <div className="trips-grid">
+                  {/* Default Hardcoded Trip - HAPPY MPM GLOBAL BUSINESS SEMINAR 2025 */}
+                  {/* แสดงเฉพาะเมื่อไม่มีทริปใน Database สำหรับปี 2025 */}
+                  {Number(selectedYear) === 2025 && completedTrips.filter(trip => trip.year === 2025).length === 0 && (
+                      <div className="trip-card">
+                        <div className="trip-image">
+                          <img src="/assets/img/S__87130255_0.jpg" alt="Switzerland & Austria Trip" />
+                        </div>
+                        <div className="trip-content">
+                          <h3 className="trip-name">HAPPY MPM GLOBAL BUSINESS SEMINAR 2025</h3>
+                          <p className="trip-description">
+                            {language === 'th' ? 'ทริปแห่งความสำเร็จ: รางวัลแห่งความมุ่งมั่นกับ Happy MPM สู่สวิตเซอร์แลนด์กับออสเตรีย' :
+                             language === 'en' ? 'A journey of success: Rewards of determination with Happy MPM to Switzerland & Austria' :
+                             language === 'id' ? 'Perjalanan kesuksesan: Hadiah tekad dengan Happy MPM ke Swiss & Austria' :
+                             language === 'ms' ? 'Perjalanan kejayaan: Hadiah tekad dengan Happy MPM ke Switzerland & Austria' :
+                             'رحلة النجاح: مكافآت العزيمة مع Happy MPM إلى سويسرا والنمسا'}
+                          </p>
+                          <p className="trip-destination">🇨🇭 {language === 'th' ? 'สวิตเซอร์แลนด์' : language === 'en' ? 'Switzerland' : language === 'id' ? 'Swiss' : language === 'ms' ? 'Switzerland' : 'سويسرا'} & 🇦🇹 {language === 'th' ? 'ออสเตรีย' : language === 'en' ? 'Austria' : language === 'id' ? 'Austria' : language === 'ms' ? 'Austria' : 'النمسا'}</p>
+                          <button 
+                            className="trip-detail-btn"
+                            onClick={() => navigate('/travel-rewards')}
+                          >
+                            {language === 'th' ? 'ดูรายละเอียด' :
+                             language === 'en' ? 'View Details' :
+                             language === 'id' ? 'Lihat Detail' :
+                             language === 'ms' ? 'Lihat Butiran' : 'عرض التفاصيل'}
+                          </button>
+                        </div>
+                      </div>
+                    )}
+
+                    {/* Trips from Database */}
+                    {completedTrips
+                      .filter(trip => trip.year === selectedYear)
+                      .map((trip) => {
+                        // Get text based on language
+                        const getTripText = (field) => {
+                          const langField = language === 'th' ? field : `${field}_${language}`;
+                          return trip[langField] || trip[`${field}_en`] || trip[`${field}_th`] || '';
+                        };
+
+                        const title = getTripText('title');
+                        const description = getTripText('description');
+                        const destination = getTripText('destination');
+
+                        return (
+                          <div key={trip.id} className="trip-card">
+                            {trip.image_url && (
+                              <div className="trip-image">
+                                <img src={trip.image_url} alt={title} />
+                              </div>
+                            )}
+                            <div className="trip-content">
+                              <h3 className="trip-name">{title || 'ไม่มีชื่อ'}</h3>
+                              {description && (
+                                <p className="trip-description">{description}</p>
+                              )}
+                              {destination && (
+                                <p className="trip-destination">{destination}</p>
+                              )}
+                              {trip.trip_date && (
+                                <p className="trip-date">
+                                  {new Date(trip.trip_date).toLocaleDateString(
+                                    language === 'th' ? 'th-TH' : 
+                                    language === 'en' ? 'en-US' :
+                                    language === 'id' ? 'id-ID' :
+                                    language === 'ms' ? 'ms-MY' : 'ar-SA',
+                                    { year: 'numeric', month: 'long', day: 'numeric' }
+                                  )}
+                                </p>
+                              )}
+                              <button 
+                                className="trip-detail-btn"
+                                onClick={() => navigate('/travel-rewards')}
+                              >
+                                {language === 'th' ? 'ดูรายละเอียด' :
+                                 language === 'en' ? 'View Details' :
+                                 language === 'id' ? 'Lihat Detail' :
+                                 language === 'ms' ? 'Lihat Butiran' : 'عرض التفاصيل'}
+                              </button>
+                            </div>
+                          </div>
+                        );
+                      })}
+                    
+                  {/* Empty State - Only show if no trips at all (no default and no database trips) */}
+                  {Number(selectedYear) !== 2025 && completedTrips.filter(trip => trip.year === selectedYear).length === 0 && (
+                    <div className="trips-empty">
+                      <p>{language === 'th' ? 'ยังไม่มีทริปในปีนี้' :
+                          language === 'en' ? 'No trips available for this year' :
+                          language === 'id' ? 'Tidak ada perjalanan untuk tahun ini' :
+                          language === 'ms' ? 'Tiada perjalanan untuk tahun ini' : 'لا توجد رحلات لهذا العام'}</p>
+                    </div>
+                  )}
+                  
+                  {/* Loading indicator for database trips */}
+                  {tripsLoading && (
+                    <div className="trips-loading" style={{ gridColumn: '1 / -1' }}>
+                      กำลังโหลดทริปเพิ่มเติม...
+                    </div>
+                  )}
                 </div>
               </div>
             </section>
@@ -323,12 +578,46 @@ const BusinessToolDetail = ({ language = "th", t, setCurrentPage, setLanguage, s
               >
                 <div className="main-image-container">
                   {tool.isPdf ? (
-                  <iframe 
-                    src={tool.pdfUrl} 
-                    title="PDF Viewer"
-                    className="pdf-viewer"
-                  />
-                ) : (
+                    isVercelEnv ? (
+                      // บน Vercel: แสดงปุ่ม/ลิงก์ใหญ่ให้เปิด PDF ในแท็บใหม่ (ไม่พึ่ง embed ภายในหน้า)
+                      <div style={{ textAlign: "center", padding: "24px" }}>
+                        <p style={{ marginBottom: "16px" }}>
+                          คลิกปุ่มด้านล่างเพื่อเปิดไฟล์ PDF ในแท็บใหม่
+                        </p>
+                        <a
+                          href={tool.pdfUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          style={{
+                            display: "inline-block",
+                            padding: "12px 32px",
+                            borderRadius: "999px",
+                            background:
+                              "linear-gradient(135deg, #0043a8 0%, #0056d4 100%)",
+                            color: "#fff",
+                            fontWeight: 700,
+                            textDecoration: "none",
+                          }}
+                        >
+                          เปิดไฟล์ PDF
+                        </a>
+                      </div>
+                    ) : (
+                      // บน localhost: ฝัง PDF โดยตรงในหน้า
+                      <object
+                        data={tool.pdfUrl}
+                        type="application/pdf"
+                        className="pdf-viewer"
+                      >
+                        <p style={{ textAlign: "center", padding: "24px" }}>
+                          ไม่สามารถแสดงไฟล์ PDF ในหน้านี้ได้{" "}
+                          <a href={tool.pdfUrl} target="_blank" rel="noopener noreferrer">
+                            คลิกที่นี่เพื่อเปิดไฟล์ในแท็บใหม่
+                          </a>
+                        </p>
+                      </object>
+                    )
+                  ) : (
                   <img 
                     src={currentImage} 
                     alt={`${currentImageIndex + 1}`}

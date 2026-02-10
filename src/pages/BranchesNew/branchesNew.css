@@ -1,0 +1,759 @@
+/* ล็อกไม่ให้เลื่อน — เต็มจอพอดี ไม่มี scroll ซ้ายขวา ขึ้นลง */
+html.branches-new-fullscreen,
+html.branches-new-fullscreen body {
+  overflow: hidden !important;
+  height: 100%;
+  width: 100%;
+  overscroll-behavior: none;
+}
+
+.branches-new {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  z-index: 1;
+}
+
+/* Header แบบลอย — แสดงเฉพาะเมื่อเลือกจังหวัด */
+.branches-new-header {
+  position: absolute;
+  top: 1rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 100;
+  padding: 0.6rem 1.2rem;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(8px);
+  border-radius: 10px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+  text-align: center;
+  max-width: 90%;
+}
+
+.branches-new-selected {
+  margin: 0;
+  font-size: 0.9rem;
+  color: #1e40af;
+  font-weight: 500;
+}
+
+.branches-new-selected-country {
+  margin-left: 0.4rem;
+  color: #64748b;
+  font-weight: 400;
+}
+
+/* ปุ่มโหมดแก้ไข — pill ส้ม มุมขวาล่าง */
+.branches-new-edit-toggle {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 9999;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.5rem 1.25rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  border-radius: 9999px;
+  border: none;
+  background: #fb923c;
+  color: #fff;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(251, 146, 60, 0.4);
+}
+
+.branches-new-edit-toggle:hover {
+  background: #f97316;
+  color: #fff;
+}
+
+.branches-new-edit-toggle.active {
+  background: #ea580c;
+  color: #fff;
+}
+
+.branches-new-edit-icon {
+  font-size: 1rem;
+}
+
+/* ปุ่มปรับขนาดตัวอักษร (เฉพาะโหมดแก้ไข) */
+.branches-new-font-controls {
+  position: fixed;
+  right: 1rem;
+  bottom: 3.2rem;
+  z-index: 9999;
+  display: inline-flex;
+  gap: 0.25rem;
+  padding: 0.2rem;
+  background: rgba(15, 23, 42, 0.85);
+  border-radius: 9999px;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.4);
+}
+
+.branches-new-font-btn {
+  border: none;
+  border-radius: 9999px;
+  padding: 0.15rem 0.5rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  background: transparent;
+  color: #e5e7eb;
+}
+
+.branches-new-font-btn--small {
+  opacity: 0.85;
+}
+
+.branches-new-font-btn--large {
+  font-size: 0.9rem;
+}
+
+.branches-new-font-btn:hover {
+  background: rgba(148, 163, 184, 0.35);
+}
+
+/* ปุ่มรีเซ็ตตำแหน่งการ์ด (เฉพาะโหมดแก้ไข) */
+.branches-new-reset-layout {
+  position: fixed;
+  right: 1rem;
+  bottom: 5.4rem;
+  z-index: 9999;
+  padding: 0.3rem 0.8rem;
+  font-size: 0.8rem;
+  border-radius: 9999px;
+  border: 1px solid rgba(148, 163, 184, 0.9);
+  background: rgba(15, 23, 42, 0.85);
+  color: #e5e7eb;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.4);
+}
+
+.branches-new-reset-layout:hover {
+  background: rgba(30, 64, 175, 0.95);
+  border-color: rgba(191, 219, 254, 0.9);
+}
+
+/* Responsive Mobile: ซ่อนการ์ด แสดงเฉพาะแผนที่ */
+@media (max-width: 768px) {
+  /* ซ่อนการ์ดลอยทั้งหมด */
+  .branches-new-province-card {
+    display: none !important;
+  }
+  
+  /* ซ่อนเส้นโยง */
+  .branches-new-link-path {
+    display: none !important;
+  }
+  
+  /* ปรับการแสดงผล Header */
+  .branches-new-header {
+    top: 3.5rem; /* หลบ Navbar */
+    width: 90%;
+    padding: 0.5rem 1rem;
+    font-size: 0.9rem;
+  }
+
+  /* ปรับการแสดงผล Modal รายละเอียดให้เต็มจอ */
+  .branches-new-detail-modal {
+    width: 100%;
+    height: 100%;
+    max-height: 100%;
+    border-radius: 0;
+  }
+
+  /* ปรับพื้นที่แผนที่ให้เต็ม */
+  .branches-new-map-wrap {
+    top: 0;
+  }
+}
+
+/* ปุ่มบันทึกตำแหน่ง (เฉพาะโหมดแก้ไข) */
+.branches-new-save-layout {
+  position: fixed;
+  right: 1rem;
+  bottom: 7.6rem;
+  z-index: 9999;
+  padding: 0.3rem 0.8rem;
+  font-size: 0.8rem;
+  border-radius: 9999px;
+  border: 1px solid rgba(22, 163, 74, 0.9);
+  background: rgba(21, 128, 61, 0.9);
+  color: #fff;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(21, 128, 61, 0.4);
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.branches-new-save-layout:hover {
+  background: rgba(22, 163, 74, 1);
+}
+
+.branches-new-save-layout:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+/* จุดเริ่มการ์ด (ลากได้ในโหมดแก้ไข) */
+.branches-new-anchor-handle {
+  position: absolute;
+  z-index: 1000;
+  transform: translate(-50%, -50%);
+  padding: 0.25rem 0.5rem;
+  font-size: 0.7rem;
+  border-radius: 9999px;
+  border: 1px dashed rgba(59, 130, 246, 0.8);
+  background: rgba(255, 255, 255, 0.96);
+  color: #1d4ed8;
+  cursor: grab;
+  box-shadow: 0 2px 8px rgba(148, 163, 184, 0.5);
+}
+
+.branches-new-anchor-handle:active {
+  cursor: grabbing;
+}
+
+/* การ์ดรายละเอียดจังหวัด — ลาก/ปรับขนาดได้ในโหมดแก้ไข */
+.branches-new-province-card {
+  position: absolute;
+  z-index: 100;
+  box-sizing: border-box;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(10px);
+  border-radius: 10px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+  padding: calc(0.35rem * var(--card-scale, 1)) calc(0.55rem * var(--card-scale, 1));
+  border-left: 4px solid #1e40af;
+  transition: opacity 0.25s ease, filter 0.25s ease;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.branches-new:not(.is-edit-mode) .branches-new-province-card {
+  cursor: pointer;
+}
+
+.branches-new-province-card.branches-new-card-draggable {
+  cursor: grab;
+}
+
+.branches-new-province-card.branches-new-card-draggable:active {
+  cursor: grabbing;
+}
+
+.branches-new-province-card.branches-new-card-la {
+  border-left-color: #3b82f6;
+}
+
+.branches-new-province-card.branches-new-card-kh {
+  border-left-color: #60a5fa;
+}
+
+.branches-new-province-card--dim {
+  opacity: 0.25;
+  filter: grayscale(0.4);
+}
+
+.branches-new-province-card-inner {
+  flex: 1;
+  overflow: auto;
+  min-height: 0;
+}
+
+.branches-new-province-card-title {
+  margin: 0 0 0.25rem;
+  font-size: calc(0.95rem * var(--card-scale, 1));
+  font-weight: 600;
+  color: #1e293b;
+}
+
+.branches-new-province-card-count {
+  margin: 0 0 0.5rem;
+  font-size: 0.78rem;
+  color: #64748b;
+}
+
+.branches-new-province-card-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.branches-new-province-card-list li {
+  padding: calc(0.25rem * var(--card-scale, 1)) 0;
+  border-bottom: 1px solid #f1f5f9;
+  font-size: calc(0.8rem * var(--card-scale, 1));
+  color: #334155;
+  line-height: 1.25;
+}
+
+.branches-new-province-card-list li:last-child {
+  border-bottom: none;
+}
+
+.branches-new-province-card-branch {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+}
+
+.branches-new-province-card-branch-name {
+  font-weight: 600;
+  color: #1e293b;
+}
+
+.branches-new-province-card-meta {
+  font-size: calc(0.72rem * var(--card-scale, 1));
+  color: #64748b;
+}
+
+.branches-new-province-card-phone {
+  font-size: calc(0.72rem * var(--card-scale, 1));
+  margin-top: 0.1rem;
+}
+
+.branches-new-province-card-phone a {
+  color: #1e40af;
+  text-decoration: none;
+}
+
+.branches-new-province-card-phone a:hover {
+  text-decoration: underline;
+}
+
+/* ปุ่มเพิ่มเส้นเชื่อมจากการ์ดไปยังแผนที่ (โหมดแก้ไข) */
+.branches-new-link-add {
+  position: absolute;
+  left: 10px;
+  top: 10px;
+  z-index: 10;
+  width: 20px;
+  height: 20px;
+  border-radius: 9999px;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.95rem;
+  font-weight: 600;
+  background: #1d4ed8;
+  color: #ffffff;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(37, 99, 235, 0.4);
+}
+
+.branches-new-link-add:hover {
+  background: #1e40af;
+}
+
+/* ปุ่มลบการ์ด (โหมดแก้ไข) */
+.branches-new-card-remove {
+  position: absolute;
+  top: 0.25rem;
+  right: 0.25rem;
+  z-index: 2;
+  width: 1.5rem;
+  height: 1.5rem;
+  padding: 0;
+  font-size: 1.2rem;
+  line-height: 1;
+  border: none;
+  border-radius: 4px;
+  background: rgba(239, 68, 68, 0.9);
+  color: #fff;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.branches-new-card-remove:hover {
+  background: #dc2626;
+}
+
+/* จับปรับขนาด (โหมดแก้ไข) */
+.branches-new-resize-handle {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  z-index: 2;
+}
+
+.branches-new-resize-handle--br {
+  right: 0;
+  bottom: 0;
+  cursor: nwse-resize;
+}
+
+.branches-new-resize-handle--tr {
+  right: 0;
+  top: 0;
+  cursor: nesw-resize;
+}
+
+.branches-new-resize-handle--bl {
+  left: 0;
+  bottom: 0;
+  cursor: nesw-resize;
+}
+
+.branches-new-resize-handle--tl {
+  left: 0;
+  top: 0;
+  cursor: nwse-resize;
+}
+
+.branches-new-resize-handle::after {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  border-radius: 50%;
+  border: 2px solid #64748b;
+  background: #e5e7eb;
+}
+
+/* การ์ดซ้าย — ไทย (legacy) */
+.branches-new-cards-left {
+  position: absolute;
+  top: 50%;
+  left: 1rem;
+  transform: translateY(-50%);
+  z-index: 100;
+  width: 260px;
+  max-height: 80vh;
+  overflow-y: auto;
+}
+
+/* การ์ดขวา — ลาว + กัมพูชา */
+.branches-new-cards-right {
+  position: absolute;
+  top: 50%;
+  right: 1rem;
+  transform: translateY(-50%);
+  z-index: 100;
+  width: 260px;
+  max-height: 80vh;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+/* การ์ดข้อมูลแต่ละประเทศ */
+.branches-new-card {
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(10px);
+  border-radius: 12px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+  padding: 1rem 1.25rem;
+  border-left: 4px solid #1e40af;
+}
+
+.branches-new-card-la {
+  border-left-color: #10b981;
+}
+
+.branches-new-card-kh {
+  border-left-color: #f59e0b;
+}
+
+.branches-new-card-title {
+  margin: 0 0 0.35rem;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: #1e293b;
+}
+
+.branches-new-card-count {
+  margin: 0 0 0.75rem;
+  font-size: 0.8rem;
+  color: #64748b;
+}
+
+.branches-new-card-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.branches-new-card-item {
+  padding: 0.5rem 0;
+  border-bottom: 1px solid #f1f5f9;
+  font-size: 0.85rem;
+  color: #334155;
+}
+
+.branches-new-card-item:last-child {
+  border-bottom: none;
+}
+
+.branches-new-card-phone {
+  margin-top: 0.25rem;
+  font-size: 0.8rem;
+  color: #64748b;
+}
+
+.branches-new-map-wrap {
+  position: absolute;
+  top: 2.5rem;
+  left: 0;
+  right: 0;
+  bottom: 0;
+}
+
+/* เส้นโค้งจากการ์ดไปยังจุดบนแผนที่ */
+.branches-new-link-path {
+  stroke: #1d4ed8;
+  stroke-width: 1;
+  stroke-dasharray: 6 4;
+  transition: stroke 0.2s ease, stroke-width 0.2s ease, filter 0.2s ease, opacity 0.3s ease;
+  pointer-events: none;
+}
+
+/* ลูกเล่นผู้ชม: เส้นวาดจากต้น (การ์ด) ไปปลาย (แผนที่) แล้วอนิเมชันปะวิ่ง (pathLength=1) */
+.branches-new-link-path--draw {
+  stroke-dasharray: 0 1;
+  stroke-dashoffset: 0;
+  animation:
+    branches-new-draw-line 0.6s ease-out forwards,
+    branches-new-run-dashes 0.9s linear 0.6s infinite,
+    branches-new-line-pulse 3s ease-in-out 0.6s infinite;
+}
+
+@keyframes branches-new-draw-line {
+  from {
+    stroke-dasharray: 0 1;
+  }
+  to {
+    stroke-dasharray: 1 0;
+  }
+}
+
+/* ปะวิ่งจากต้น (การ์ด) ไปหาลูกศร (ปลายบนแผนที่) */
+@keyframes branches-new-run-dashes {
+  0% {
+    stroke-dasharray: 0.03 0.02;
+    stroke-dashoffset: 0.05;
+  }
+  100% {
+    stroke-dasharray: 0.03 0.02;
+    stroke-dashoffset: 0;
+  }
+}
+
+/* ลูกเล่น: พัลส์เบา ๆ ให้เส้นดูมีชีวิต (ไม่รบกวน) */
+@keyframes branches-new-line-pulse {
+  0%, 100% { opacity: 0.92; }
+  50% { opacity: 1; }
+}
+
+/* ผู้ชม: ชี้การ์ดแล้วเส้นที่เชื่อมเด่นขึ้น + เงาเรือง */
+.branches-new-link-path--hovered {
+  stroke: #2563eb;
+  stroke-width: 1.4;
+  filter: drop-shadow(0 0 6px rgba(37, 99, 235, 0.5));
+  animation: none;
+  stroke-dasharray: 0.03 0.02;
+  stroke-dashoffset: 0;
+  opacity: 1;
+}
+
+.branches-new-province-card--link-hovered {
+  box-shadow: 0 6px 20px rgba(37, 99, 235, 0.25);
+}
+
+.branches-new-link-path--editing {
+  stroke: #f97316;
+}
+
+.branches-new-link-path--preview {
+  stroke: #f97316;
+}
+
+/* พื้นที่กดเลือกเส้น (โหมดแก้ไข) */
+.branches-new-link-hit {
+  fill: none;
+  stroke: transparent;
+  stroke-width: 24;
+  cursor: pointer;
+  pointer-events: stroke;
+}
+
+/* จุดลากปรับเส้น: จุดควบคุมโค้ง + จุดปลาย */
+.branches-new-link-handle {
+  fill: #1d4ed8;
+  stroke: #fff;
+  stroke-width: 2;
+  cursor: grab;
+  pointer-events: all;
+}
+
+.branches-new-link-handle:active {
+  cursor: grabbing;
+}
+
+.branches-new-link-handle--control {
+  fill: #3b82f6;
+}
+
+.branches-new-link-handle--end {
+  fill: #f97316;
+}
+
+/* มุดสามเหลี่ยม (ลากได้ในโหมดแก้ไข) */
+.branches-new-pin {
+  pointer-events: none;
+}
+
+.branches-new-pin-shape {
+  pointer-events: none;
+}
+
+.branches-new-pin-hit {
+  fill: transparent;
+  pointer-events: none;
+}
+
+.branches-new-pin-draggable {
+  cursor: grab;
+  pointer-events: all;
+}
+
+.branches-new-pin-draggable .branches-new-pin-hit {
+  pointer-events: all;
+}
+
+.branches-new-pin-draggable:active {
+  cursor: grabbing;
+}
+
+.branches-new-map {
+  width: 100%;
+  height: 100%;
+}
+
+/* Modal รายละเอียดสาขา */
+.branches-new-detail-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2000;
+  cursor: pointer;
+}
+
+.branches-new-detail-modal {
+  background: #fff;
+  border-radius: 12px;
+  max-width: 480px;
+  width: 90%;
+  max-height: 85vh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  cursor: default;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+}
+
+.branches-new-detail-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid #e2e8f0;
+  background: #f8fafc;
+}
+
+.branches-new-detail-header h2 {
+  margin: 0;
+  font-size: 1.25rem;
+  color: #1e293b;
+}
+
+.branches-new-detail-close {
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  line-height: 1;
+  color: #64748b;
+  cursor: pointer;
+  padding: 0.25rem;
+}
+
+.branches-new-detail-close:hover {
+  color: #1e293b;
+}
+
+.branches-new-detail-body {
+  padding: 1.25rem;
+  overflow-y: auto;
+}
+
+.branches-new-detail-branch {
+  padding-bottom: 1.25rem;
+  margin-bottom: 1.25rem;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.branches-new-detail-branch:last-child {
+  margin-bottom: 0;
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.branches-new-detail-branch h3 {
+  margin: 0 0 0.5rem;
+  font-size: 1.1rem;
+  color: #1d4ed8;
+}
+
+.branches-new-detail-meta {
+  margin: 0 0 0.5rem;
+  font-size: 0.9rem;
+  color: #64748b;
+}
+
+.branches-new-detail-address {
+  margin: 0 0 0.5rem;
+  font-size: 0.95rem;
+  color: #334155;
+  line-height: 1.5;
+}
+
+.branches-new-detail-phone a,
+.branches-new-detail-email a,
+.branches-new-detail-line a,
+.branches-new-detail-map a {
+  color: #1d4ed8;
+  text-decoration: none;
+}
+
+.branches-new-detail-phone a:hover,
+.branches-new-detail-email a:hover,
+.branches-new-detail-line a:hover,
+.branches-new-detail-map a:hover {
+  text-decoration: underline;
+}
+
+.branches-new-detail-hours,
+.branches-new-detail-closed {
+  margin: 0.25rem 0;
+  font-size: 0.9rem;
+  color: #475569;
+}
+
+.branches-new-detail-qr {
+  margin-top: 0.75rem;
+}
+
+.branches-new-detail-qr img {
+  display: block;
+}

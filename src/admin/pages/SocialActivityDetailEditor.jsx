@@ -43,7 +43,8 @@ import {
   Trash2,
 } from 'lucide-react';
 import { supabase } from '../../lib/supabase';
-import { getAllHomeContent, updateContent } from '../../lib/api/content';
+import DOMPurify from 'dompurify';
+import { getAllHomeContent, updateContent, getSectionContent } from '../../lib/api/content';
 import './ArticleDetailEditor.css';
 
 // Detect public site port
@@ -289,11 +290,13 @@ const SocialActivityDetailEditor = () => {
                           `description1${language.charAt(0).toUpperCase() + language.slice(1)}`;
       const newContent = editorRef.current.innerHTML;
       
-      setEditorContent(newContent);
+      // Sanitize content before setting state or saving
+      const sanitizedContent = DOMPurify.sanitize(newContent);
+      setEditorContent(sanitizedContent);
       
       setActivity(prev => {
         if (!prev) return prev;
-        const updated = { ...prev, [contentField]: newContent };
+        const updated = { ...prev, [contentField]: sanitizedContent };
         setTimeout(() => sendPreviewUpdate(updated), 0);
         return updated;
       });

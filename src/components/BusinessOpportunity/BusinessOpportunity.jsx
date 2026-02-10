@@ -1,7 +1,10 @@
 import React from "react";
 import "./businessOpportunity.css";
 
-const BusinessOpportunity = ({ language = "th", t, setCurrentPage }) => {
+const BusinessOpportunity = ({ language = "th", t, setCurrentPage, sectionTitle }) => {
+  const sectionHeading = sectionTitle && (sectionTitle.title_th || sectionTitle.title_en)
+    ? (language === 'th' ? (sectionTitle.title_th || sectionTitle.title_en) : (sectionTitle.title_en || sectionTitle.title_th))
+    : (t?.businessOpportunity?.title || "โอกาสทางธุรกิจ");
   const handleJoinBusiness = () => {
     window.open("https://myhmpm.com/register/index", "_blank");
   };
@@ -26,7 +29,7 @@ const BusinessOpportunity = ({ language = "th", t, setCurrentPage }) => {
         <div className="business-opportunity-header">
           <div className="business-opportunity-title-wrapper">
             <h2 className="business-opportunity-title">
-              {t.businessOpportunity?.title || "โอกาสทางธุรกิจ"}
+              {sectionHeading}
             </h2>
             <p className="business-opportunity-subtitle">
               {t.businessOpportunity?.description || "เข้าร่วมชุมชนธุรกิจของเรา"}

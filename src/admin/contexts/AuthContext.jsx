@@ -33,11 +33,12 @@ export const AuthProvider = ({ children }) => {
       if (session?.user) {
         setUser(session.user);
         // Set default profile immediately for fast UI
+        // ตั้งค่าโปรไฟล์เริ่มต้นแบบปลอดภัย (viewer) ระหว่างรอโหลดจากฐานข้อมูล
         setProfile({ 
           id: session.user.id, 
           email: session.user.email,
           full_name: session.user.user_metadata?.full_name || session.user.email?.split('@')[0],
-          role: 'admin' // Default role, will be updated
+          role: 'viewer' // จะถูกอัปเดตเป็น role จริงจากตาราง profiles ภายหลัง
         });
         return session.user;
       }
@@ -257,8 +258,8 @@ export const AuthProvider = ({ children }) => {
   // Check if user is admin
   const isAdmin = () => hasRole('admin');
 
-  // Check if user is editor or admin
-  const isEditor = () => hasRole(['admin', 'editor']);
+  // Check if userเป็นกลุ่มที่แก้ไขคอนเทนต์ได้ (admin + editor + แผนกต่างๆ)
+  const isEditor = () => hasRole(['admin', 'editor', 'marketing', 'branch_manager']);
 
   // Refresh profile
   const refreshProfile = async () => {

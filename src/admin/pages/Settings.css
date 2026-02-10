@@ -178,3 +178,23 @@
   }
 }
 
+@media (max-width: 480px) {
+  .settings-container {
+    padding: 0;
+  }
+
+  .settings-tabs {
+    padding: 8px 0;
+  }
+
+  .tab-item {
+    min-width: 0;
+    padding: 10px 12px;
+    font-size: 13px;
+  }
+
+  .settings-content {
+    padding: 16px;
+  }
+}
+

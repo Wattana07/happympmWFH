@@ -20,7 +20,7 @@
 
 .footer-full__grid{
   display: grid;
-  grid-template-columns: 2fr 1fr 1fr 1.5fr 1fr;
+  grid-template-columns: 2fr 1fr 1.5fr 1fr;
   gap: 40px;
   border-bottom: 1px solid rgba(255,255,255,0.12);
   padding-bottom: 40px;
@@ -39,6 +39,14 @@
   font-weight: 700;
   letter-spacing: 1px;
   margin-bottom: 8px;
+  color: #fff;
+  text-decoration: none;
+  display: inline-block;
+}
+
+.footer-full__logo:hover{
+  color: #fff;
+  opacity: 0.9;
 }
 
 .footer-full__company-name{
@@ -111,6 +119,12 @@
   transition: 0.25s ease;
 }
 
+.footer-full__social-icon svg {
+  width: 24px;
+  height: 24px;
+  fill: currentColor;
+}
+
 .footer-full__social-icon:hover{
   background: rgba(255,255,255,0.18);
   border-color: rgba(255,255,255,0.35);
@@ -137,14 +151,69 @@
   color: rgba(255,255,255,0.72);
 }
 
-/* ===== RESPONSIVE ===== */
+/* ===== RESPONSIVE (จอใหญ่: PC 19"-24" ขึ้นไป) ===== */
+@media (min-width: 1440px) {
+  .footer-full__inner {
+    max-width: 1280px;
+    padding: 64px 24px 44px;
+  }
+  .footer-full__bottom-inner {
+    max-width: 1280px;
+  }
+}
+
+@media (min-width: 1600px) {
+  .footer-full__inner {
+    max-width: 1400px;
+    padding: 72px 32px 48px;
+  }
+  .footer-full__bottom-inner {
+    max-width: 1400px;
+    padding: 0 32px;
+  }
+}
+
+@media (min-width: 1920px) {
+  .footer-full__inner {
+    max-width: 1600px;
+    padding: 80px 40px 52px;
+  }
+  .footer-full__bottom-inner {
+    max-width: 1600px;
+    padding: 0 40px;
+  }
+}
+
+@media (min-width: 2560px) {
+  .footer-full__inner {
+    max-width: 1920px;
+    padding: 88px 48px 56px;
+  }
+  .footer-full__bottom-inner {
+    max-width: 1920px;
+    padding: 0 48px;
+  }
+}
+
+@media (min-width: 3840px) {
+  .footer-full__inner {
+    max-width: 2400px;
+    padding: 96px 64px 64px;
+  }
+  .footer-full__bottom-inner {
+    max-width: 2400px;
+    padding: 0 64px;
+  }
+}
+
+/* ===== RESPONSIVE (มือถือ / แท็บเล็ต) ===== */
 @media (max-width: 1200px){
   .footer-full__grid{
-    grid-template-columns: 2fr 1fr 1fr 1fr;
+    grid-template-columns: 2fr 1fr 1fr;
     gap: 30px;
   }
   .footer-full__social{
-    grid-column: 2 / 5;
+    grid-column: 2 / 4;
     justify-self: start;
     align-items: flex-start;
     text-align: left;
@@ -159,7 +228,7 @@
     padding: 0 20px;
   }
   .footer-full__grid{
-    grid-template-columns: 1fr 1fr 1fr;
+    grid-template-columns: 1fr 1fr;
     gap: 28px;
   }
   .footer-full__company{
@@ -209,5 +278,17 @@
     justify-self: center;
     align-items: center;
     text-align: center;
+  }
+}
+
+@media (max-width: 360px){
+  .footer-full__inner{
+    padding: 32px 10px 24px;
+  }
+  .footer-full__bottom-inner{
+    padding: 0 10px;
+  }
+  .footer-full__logo{
+    font-size: 16px;
   }
 }

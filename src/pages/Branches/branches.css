@@ -3,37 +3,840 @@
   min-height: 100vh;
   display: flex;
   flex-direction: column;
-  background: #fff;
+  background: #ffffff;
+  padding: 0;
+  position: relative;
+  overflow-x: hidden;
+  font-family: 'Kanit', sans-serif;
+}
+
+/* Edit Mode Controls */
+.edit-mode-controls {
+  position: fixed;
+  top: 100px;
+  right: 20px;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.edit-mode-btn,
+.reset-positions-btn {
+  padding: 10px 16px;
+  border: 2px solid #1d4ed8;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #1d4ed8;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-size: 14px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.edit-mode-btn:hover,
+.reset-positions-btn:hover {
+  background: #1d4ed8;
+  color: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(29, 78, 216, 0.3);
+}
+
+.edit-mode-btn.active {
+  background: #1d4ed8;
+  color: #ffffff;
+}
+
+.reset-positions-btn {
+  border-color: #ef4444;
+  color: #ef4444;
+}
+
+.reset-positions-btn:hover {
+  background: #ef4444;
+  color: #ffffff;
+  border-color: #ef4444;
+}
+
+/* Map Container Wrapper */
+.map-container-wrapper {
+  position: relative;
+  width: 100%;
+  height: calc(100vh - 120px);
+  min-height: 700px;
+  overflow: visible; /* สำคัญ: เพื่อให้เส้นและ Panel ไม่ถูกตัด */
+  background: radial-gradient(circle, #ffffff 0%, #f0f4f8 100%);
+}
+
+/* AmCharts container */
+#chartdiv,
+.chartdiv {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  z-index: 1;
+  overflow: hidden;
+}
+
+/* เปิด interactions สำหรับ SVG */
+#chartdiv svg {
+  pointer-events: auto;
+  cursor: grab;
+}
+
+#chartdiv svg:active {
+  cursor: grabbing;
+}
+
+/* Branch Lines Overlay */
+.branch-lines {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2; /* ลดลงให้อยู่หลังกล่อง info panels */
+  overflow: visible;
+  transition: z-index 0s;
+}
+
+/* เมื่อเปิดโหมดแก้ไข ให้เส้นและจุดอยู่เหนือกล่องข้อความ */
+.branch-lines.edit-mode-active {
+  z-index: 100 !important;
+}
+
+.branch-line {
+  fill: none;
+  stroke: #1d4ed8;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-dasharray: 5, 5; /* เส้นประ */
+  opacity: 1;
+  transition: all 0.3s ease;
+  cursor: pointer;
+  paint-order: stroke fill;
+  stroke-linejoin: round;
+}
+
+/* สำหรับหน้าแบบปกติ (ไม่ใช่โหมดแก้ไข) - เส้นวิ่ง animation */
+.branch-lines:not(.edit-mode-active) .branch-line {
+  stroke: #1d4ed8;
+  stroke-width: 1; /* เส้นบาง */
+  stroke-dasharray: 8, 4; /* เส้นประ */
+  animation: lineRunning 2s linear infinite; /* animation เส้นวิ่ง - ช้าลงเพื่อให้ smooth */
+  filter: drop-shadow(0 0 1px rgba(29, 78, 216, 0.2)); /* glow เบาๆ */
+  will-change: stroke-dashoffset; /* เพิ่ม performance */
+}
+
+.branch-lines:not(.edit-mode-active) .branch-line:hover {
+  stroke-width: 1.5;
+  opacity: 1;
+  filter: drop-shadow(0 0 3px rgba(29, 78, 216, 0.4));
+}
+
+/* Animation เส้นวิ่ง - smooth ไม่กระตุก */
+@keyframes lineRunning {
+  0% {
+    stroke-dashoffset: 0;
+  }
+  100% {
+    stroke-dashoffset: -24; /* ค่านี้ = dasharray รวม (8+4)*2 */
+  }
+}
+
+/* สำหรับโหมดแก้ไข - เก็บ animation เดิม */
+.branch-lines.edit-mode-active .branch-line {
+  animation: dashArrayAnim 20s linear infinite;
+}
+
+/* เส้นที่ถูกเลือก */
+.branch-line.selected {
+  stroke: #f97316 !important;
+  stroke-width: 3.5 !important; /* เพิ่มความหนาเมื่อเลือก */
+  opacity: 1 !important;
+  filter: drop-shadow(0 0 8px rgba(249, 115, 22, 0.9)) drop-shadow(0 0 4px rgba(255, 255, 255, 1)) !important;
+  z-index: 20 !important; /* ให้เส้นที่เลือกอยู่บนสุด */
+}
+
+/* เส้น highlight เบื้องหลัง */
+.branch-line-highlight {
+  fill: none;
+  stroke: #fbbf24;
+  stroke-width: 8;
+  stroke-linecap: round;
+  opacity: 0.4;
+  animation: pulseHighlight 1s ease-in-out infinite;
+}
+
+@keyframes pulseHighlight {
+  0%, 100% { opacity: 0.3; stroke-width: 8; }
+  50% { opacity: 0.5; stroke-width: 12; }
+}
+
+/* Tooltip แสดงชื่อสาขา (ซ่อนไว้ - ใช้ label แทน) */
+.line-tooltip {
+  display: none;
+}
+
+/* Label ชื่อสาขาบนเส้น - แสดงตลอดเวลา */
+.line-label-text {
+  pointer-events: none;
+  user-select: none;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+/* Handle สำหรับลากเลื่อน label */
+.line-label-handle {
+  transition: fill 0.2s ease, filter 0.2s ease;
+}
+
+.line-label-handle:hover {
+  fill: #a78bfa !important;
+  filter: drop-shadow(0 3px 6px rgba(139, 92, 246, 0.6)) !important;
+}
+
+.line-label-handle:active {
+  fill: #7c3aed !important;
+}
+
+@keyframes dashArrayAnim {
+  from { stroke-dashoffset: 100; }
+  to { stroke-dashoffset: 0; }
+}
+
+/* 3D Shadow Effect สำหรับหน้าแบบปกติ */
+.branch-lines:not(.edit-mode-active) .branch-line {
+  position: relative;
+}
+
+.branch-lines:not(.edit-mode-active) .branch-line::before {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 100%;
+  height: 100%;
+  background: inherit;
+  filter: blur(4px);
+  opacity: 0.3;
+  z-index: -1;
+}
+
+.branch-line:hover,
+.branch-line.hovered {
+  opacity: 1;
+  stroke-width: 3.5; /* เพิ่มความหนาเมื่อ hover */
+  stroke: #3b82f6;
+  filter: drop-shadow(0 0 6px rgba(59, 130, 246, 0.8)) drop-shadow(0 0 3px rgba(255, 255, 255, 0.9));
+  z-index: 10; /* ให้เส้นที่ hover อยู่บนสุด */
+}
+
+/* Line End Point (หมุดจุดปลายเส้น - กดเพื่อซูมเข้าจังหวัด) */
+.line-end-point {
+  fill: #ffffff !important;
+  stroke: #1d4ed8 !important;
+  stroke-width: 3 !important;
+  opacity: 1 !important;
+  transition: fill 0.2s ease, stroke 0.2s ease, stroke-width 0.2s ease, filter 0.2s ease;
+  pointer-events: all !important;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+}
+
+.line-end-point:hover {
+  fill: #dbeafe !important;
+  stroke: #2563eb !important;
+  stroke-width: 4 !important;
+  filter: drop-shadow(0 3px 8px rgba(37, 99, 235, 0.5));
+  /* ไม่ใช้ transform เพื่อไม่ให้เด้ง */
+}
+
+.line-end-point:active {
+  fill: #bfdbfe !important;
+  stroke: #1d4ed8 !important;
+  stroke-width: 4 !important;
+}
+
+/* Line Start Point (หมุดจุดเริ่มต้นที่กล่องรายชื่อ) */
+.line-start-point {
+  fill: #1d4ed8 !important;
+  stroke: #ffffff !important;
+  stroke-width: 2 !important;
+  opacity: 1 !important;
+  filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.3));
+  pointer-events: none;
+}
+
+/* Line Mid Point (จุดกลางสำหรับหักมุมเส้น - แสดงเฉพาะในโหมดแก้ไข) */
+.line-mid-point {
+  fill: #f97316 !important;
+  stroke: #ffffff !important;
+  stroke-width: 2.5 !important;
+  opacity: 1 !important;
+  transition: fill 0.2s ease, stroke-width 0.2s ease, transform 0.1s ease;
+  pointer-events: all !important;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+  filter: drop-shadow(0 2px 6px rgba(249, 115, 22, 0.5));
+}
+
+.line-mid-point:hover {
+  fill: #ea580c !important;
+  stroke: #ffffff !important;
+  stroke-width: 3 !important;
+  filter: drop-shadow(0 3px 8px rgba(249, 115, 22, 0.7));
+}
+
+.line-mid-point:active {
+  fill: #c2410c !important;
+  stroke: #ffffff !important;
+  stroke-width: 3 !important;
+  cursor: grabbing;
+}
+
+/* จุดกลาง default (ยังไม่ได้ลาก) */
+.line-mid-point.default-mid {
+  fill: #94a3b8 !important;
+  stroke: #ffffff !important;
+  opacity: 0 !important;
+  filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.2));
+  transition: opacity 0.2s ease;
+}
+
+/* แสดงจุด default เมื่อเส้นถูกเลือก */
+.line-mid-point.default-mid.visible {
+  opacity: 0.6 !important;
+}
+
+.line-mid-point.default-mid:hover {
+  fill: #64748b !important;
+  opacity: 0.8 !important;
+}
+
+/* Edit Mode Controls */
+.edit-mode-controls {
+  position: fixed;
+  top: 100px;
+  right: 20px;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.edit-mode-btn,
+.reset-positions-btn {
+  padding: 10px 16px;
+  border: 2px solid #1d4ed8;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #1d4ed8;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-size: 14px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.edit-mode-btn:hover,
+.reset-positions-btn:hover {
+  background: #1d4ed8;
+  color: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(29, 78, 216, 0.3);
+}
+
+.edit-mode-btn.active {
+  background: #1d4ed8;
+  color: #ffffff;
+}
+
+.reset-positions-btn {
+  border-color: #ef4444;
+  color: #ef4444;
+}
+
+.reset-positions-btn:hover {
+  background: #ef4444;
+  color: #ffffff;
+  border-color: #ef4444;
+}
+
+/* (ย้ายไปใช้ที่ด้านบนแล้ว - Line End Point styles) */
+
+/* --- Info Panels Layout --- */
+.branches-info-panels {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 15; /* เพิ่มให้อยู่เหนือเส้น */
+}
+
+/* Branch Info Panel (Region Panel) */
+.branch-info-panel.region-panel {
+  position: absolute;
+  background: transparent; /* สีพื้นไปกำหนดที่แต่ละ region-* */
+  border: 2px solid currentColor; /* สีกรอบไปกำหนดที่แต่ละ region-* */
+  border-radius: 8px;
+  padding: 14px 18px;
+  min-width: 260px;
+  max-width: 300px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  pointer-events: auto;
+  transition: all 0.3s ease;
+  z-index: 20; /* เหนือเส้น */
+}
+
+.branch-info-panel.region-panel:hover {
+  transform: scale(1.05);
+  box-shadow: 0 6px 16px rgba(59, 130, 246, 0.3);
+  z-index: 25; /* เหนือเส้นและกล่องอื่น */
+}
+
+.branch-region-title {
+  font-size: 15px;
+  font-weight: 800;
+  color: #1e40af;
+  margin-bottom: 8px;
+  text-align: left;
+}
+
+.branch-region-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.branch-region-item {
+  padding-top: 4px;
+  border-top: 1px dashed #e5e7eb;
+}
+
+.branch-region-item.branch-closed {
+  opacity: 0.6;
+}
+
+.branch-header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.branch-name {
+  font-size: 14px;
+  font-weight: 700;
+  color: #1e40af;
+  flex: 1;
+}
+
+.branch-status-badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 12px;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.branch-status-badge.status-open {
+  background: #dcfce7;
+  color: #16a34a;
+  border: 1px solid #86efac;
+}
+
+.branch-status-badge.status-closed {
+  background: #fee2e2;
+  color: #dc2626;
+  border: 1px solid #fca5a5;
+}
+
+.branch-phone {
+  font-size: 16px;
+  font-weight: 600;
+  color: #3b82f6;
+  margin-bottom: 4px;
+}
+
+.branch-address {
+  font-size: 12px;
+  color: #64748b;
+}
+
+/* Positioning + สีสำหรับ 4 region panels (4 มุม) */
+.region-north {
+  top: 6%;
+  left: 4%;
+  background: #ecfdf3;
+  border-color: #16a34a;
+}
+
+.region-northeast {
+  top: 6%;
+  right: 4%;
+  background: #fffbeb;
+  border-color: #f97316;
+}
+
+.region-central {
+  bottom: 6%;
+  left: 19%;
+  background: #eff6ff;
+  border-color: #3b82f6;
+}
+
+.region-south {
+  bottom: 6%;
+  left: 65%;
+  background: #fdf2ff;
+  border-color: #a855f7;
+}
+
+/* ===== จอ PC ขนาดกลาง (19"-22") ย่อ panel ให้เล็กลง ===== */
+@media (min-width: 1025px) and (max-width: 1680px) {
+  .branch-info-panel.region-panel {
+    min-width: 200px;
+    max-width: 260px;
+    padding: 10px 12px;
+  }
+
+  .branch-region-title {
+    font-size: 13px;
+  }
+
+  .branch-name {
+    font-size: 12px;
+  }
+
+  .branch-phone {
+    font-size: 13px;
+  }
+
+  .branch-address {
+    font-size: 11px;
+  }
+
+  .branch-status-badge {
+    font-size: 10px;
+    padding: 2px 6px;
+  }
+}
+
+/* จอ 19 นิ้วโดยประมาณ (1280–1440px) ย่อให้เล็กลงอีก ===== */
+@media (min-width: 1025px) and (max-width: 1440px) {
+  .branch-info-panel.region-panel {
+    min-width: 180px;
+    max-width: 230px;
+    padding: 8px 10px;
+  }
+
+  .branch-region-title {
+    font-size: 12px;
+  }
+
+  .branch-name {
+    font-size: 11px;
+  }
+
+  .branch-phone {
+    font-size: 12px;
+  }
+
+  .branch-address {
+    font-size: 10px;
+  }
+
+  .branch-status-badge {
+    font-size: 9px;
+    padding: 1px 5px;
+  }
+}
+
+/* Thailand Map Wrapper */
+.thailand-map-wrapper {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: calc(100vh - 200px);
+}
+
+/* Thailand Map 3D Container */
+.thailand-map-3d {
+  width: 100%;
+  max-width: 800px;
+  height: auto;
+  position: relative;
+  filter: drop-shadow(0 10px 30px rgba(0, 0, 0, 0.3));
+}
+
+/* Thailand Map SVG */
+.thailand-map-svg {
+  width: 100%;
+  height: auto;
+  background: transparent;
+}
+
+/* Thailand Path */
+.thailand-path {
+  transform-origin: center;
+  transition: transform 0.3s ease;
+}
+
+.thailand-path:hover {
+  transform: scale(1.02);
 }
 
 /* Header */
 .branches-header {
-  background: linear-gradient(135deg, #0f1a4f 0%, #1a2d6f 100%);
-  padding: 60px 0;
-  color: #fff;
+  background: #ffffff;
+  padding: 30px 0;
+  color: #1e40af;
   text-align: center;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  border-bottom: 2px solid #3b82f6;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  z-index: 20;
 }
 
 .branches-header h1 {
-  font-size: 2.5em;
-  font-weight: 700;
-  margin: 0 0 10px 0;
-  letter-spacing: -0.5px;
+  font-size: 2.2rem;
+  font-weight: 800;
+  margin: 0;
+  letter-spacing: 1px;
+  text-transform: uppercase;
 }
 
 .branches-header p {
-  font-size: 1em;
-  opacity: 0.9;
-  margin: 0;
-  font-weight: 400;
+  font-size: 1.1rem;
+  opacity: 0.8;
+  margin: 5px 0 0;
 }
 
 /* Container */
 .branches-container {
   flex: 1;
-  padding: 50px 0;
-  background: #fff;
+  padding: 40px 0;
+  background: #f5f5f5;
+}
+
+/* Map Layout */
+.map-layout {
+  position: relative;
+  min-height: 800px;
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 40px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+}
+
+/* Thailand Map Container */
+.thailand-map-container {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 500px;
+  height: 700px;
+  z-index: 1;
+}
+
+.thailand-map {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.thailand-map-svg {
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.1));
+}
+
+/* Region Branches Panel */
+.region-branches-panel {
+  position: absolute;
+  background: #ffffff;
+  border: 2px solid #3b82f6;
+  border-radius: 12px;
+  padding: 20px;
+  min-width: 280px;
+  max-width: 320px;
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.15);
+  z-index: 10;
+}
+
+.region-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: #1e40af;
+  margin: 0 0 15px 0;
+  padding-bottom: 10px;
+  border-bottom: 2px solid #3b82f6;
+  text-align: center;
+}
+
+.branches-list-compact {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.branch-item-compact {
+  background: #f8f9fa;
+  border: 1px solid #e0e7ff;
+  border-radius: 8px;
+  padding: 12px;
+  transition: all 0.3s ease;
+}
+
+.branch-item-compact:hover {
+  background: #eff6ff;
+  border-color: #3b82f6;
+  transform: translateY(-2px);
+  box-shadow: 0 2px 8px rgba(59, 130, 246, 0.2);
+}
+
+.branch-name-compact {
+  font-size: 13px;
+  font-weight: 600;
+  color: #1e40af;
+  margin-bottom: 8px;
+}
+
+.branch-phone-compact {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: #3b82f6;
+  margin-bottom: 8px;
+}
+
+.branch-phone-compact a {
+  color: #3b82f6;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.branch-phone-compact a:hover {
+  text-decoration: underline;
+}
+
+.branch-qr-compact {
+  display: flex;
+  justify-content: center;
+  margin-top: 8px;
+}
+
+.qr-code-small {
+  width: 80px;
+  height: 80px;
+  border: 2px solid #3b82f6;
+  border-radius: 4px;
+  padding: 4px;
+  background: #ffffff;
+}
+
+/* Business Hours Section */
+.business-hours-section {
+  position: absolute;
+  bottom: 30px;
+  left: 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  z-index: 10;
+}
+
+.hours-info {
+  background: #ffffff;
+  border: 2px solid #3b82f6;
+  border-radius: 12px;
+  padding: 20px;
+  display: flex;
+  align-items: flex-start;
+  gap: 15px;
+  min-width: 250px;
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.15);
+}
+
+.hours-info svg {
+  color: #3b82f6;
+  flex-shrink: 0;
+}
+
+.hours-label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #1e40af;
+  margin-bottom: 8px;
+}
+
+.hours-time {
+  font-size: 18px;
+  font-weight: 700;
+  color: #3b82f6;
+  margin-bottom: 6px;
+}
+
+.hours-note {
+  font-size: 11px;
+  color: #64748b;
+  font-style: italic;
+}
+
+.qr-section {
+  background: #ffffff;
+  border: 2px solid #3b82f6;
+  border-radius: 12px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+  min-width: 200px;
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.15);
+}
+
+.qr-phone-icon {
+  color: #3b82f6;
+}
+
+.qr-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: #1e40af;
+  text-align: center;
+  margin-bottom: 4px;
+}
+
+.qr-subtitle {
+  font-size: 11px;
+  color: #64748b;
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+.qr-code-large {
+  width: 150px;
+  height: 150px;
+  border: 2px solid #3b82f6;
+  border-radius: 8px;
+  padding: 8px;
+  background: #ffffff;
 }
 
 /* Layout */
@@ -277,108 +1080,108 @@
 }
 
 /* Responsive Design */
+@media (max-width: 1400px) {
+  .thailand-map-container {
+    width: 400px;
+    height: 560px;
+  }
+
+  .region-branches-panel {
+    min-width: 240px;
+    max-width: 280px;
+    padding: 15px;
+  }
+}
+
 @media (max-width: 1024px) {
-  .branches-layout {
-    grid-template-columns: 1fr;
-    gap: 30px;
+  .map-layout {
+    min-height: 600px;
+    padding: 30px;
   }
 
-  .branches-sidebar {
-    order: -1;
-    margin-bottom: 5px;
+  .thailand-map-container {
+    position: relative;
+    width: 100%;
+    height: 400px;
+    top: auto;
+    left: auto;
+    transform: none;
+    margin: 0 auto 30px;
   }
 
-  .region-list {
+  .region-branches-panel {
+    position: relative;
+    top: auto;
+    left: auto;
+    right: auto;
+    bottom: auto;
+    margin: 15px auto;
+    max-width: 100%;
+  }
+
+  .business-hours-section {
+    position: relative;
+    bottom: auto;
+    left: auto;
+    margin: 30px auto 0;
     flex-direction: row;
+    justify-content: center;
     flex-wrap: wrap;
-    gap: 10px;
-  }
-
-  .region-btn {
-    flex: 1;
-    min-width: calc(25% - 8px);
-  }
-
-  .branches-grid {
-    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
   }
 }
 
 @media (max-width: 768px) {
   .branches-container {
-    padding: 30px 0;
+    padding: 20px 0;
   }
 
-  .branches-layout {
-    grid-template-columns: 1fr;
-    gap: 20px;
+  .map-layout {
+    min-height: auto;
+    padding: 20px;
   }
 
-  .branches-sidebar {
-    order: -1;
+  .thailand-map-container {
     position: relative;
-    top: 0;
+    width: 100%;
+    height: 300px;
+    top: auto;
+    left: auto;
+    transform: none;
+    margin: 0 auto 20px;
   }
 
-  .branches-sidebar h2 {
-    font-size: 0.9em;
-    margin-bottom: 10px;
+  .region-branches-panel {
+    position: relative;
+    top: auto;
+    left: auto;
+    right: auto;
+    bottom: auto;
+    margin: 15px auto;
+    max-width: 100%;
+    min-width: auto;
   }
 
-  .region-list {
-    flex-direction: row;
-    flex-wrap: wrap;
-    gap: 8px;
-  }
-
-  .region-btn {
-    flex: 1;
-    min-width: calc(33.333% - 6px);
-    padding: 10px 8px;
-    font-size: 0.9em;
-  }
-
-  .region-header {
-    flex-direction: row;
+  .business-hours-section {
+    position: relative;
+    bottom: auto;
+    left: auto;
+    margin: 20px auto 0;
+    flex-direction: column;
     align-items: center;
-    gap: 10px;
-    margin-bottom: 15px;
   }
 
-  .region-header h2 {
-    font-size: 1.3em;
-    margin: 0;
-  }
-
-  .branch-count {
-    font-size: 0.8em;
-    padding: 5px 10px;
-  }
-
-  .branches-grid {
-    grid-template-columns: 1fr;
-    gap: 15px;
-  }
-
-  .branch-card-header {
-    padding: 15px;
-  }
-
-  .branch-card-body {
-    padding: 0 15px;
-    gap: 10px;
-  }
-
-  .branch-card-footer {
-    padding: 0 15px 15px 15px;
+  .hours-info,
+  .qr-section {
+    width: 100%;
+    max-width: 300px;
   }
 
   .branches-header h1 {
-    font-size: 1.6em;
+    font-size: 1.4em;
   }
 
   .branches-header {
-    padding: 35px 0;
+    padding: 30px 0;
   }
 }
 
@@ -516,3 +1319,57 @@
     font-size: 0.8em;
   }
 }
+
+/* ============================================
+   Mobile View - เรียบง่าย แสดงแค่แผนที่
+   ============================================ */
+@media (max-width: 768px) {
+  .branches-page {
+    padding: 0;
+  }
+
+  .branches-header {
+    padding: 20px 15px;
+  }
+
+  .branches-header h1 {
+    font-size: 1.5rem;
+  }
+
+  .branches-header p {
+    font-size: 0.9rem;
+  }
+
+  .map-container-wrapper {
+    height: calc(100vh - 80px);
+    min-height: calc(100vh - 80px);
+  }
+
+  /* ซ่อน edit mode controls สำหรับ mobile */
+  .edit-mode-controls {
+    display: none;
+  }
+
+  /* ซ่อน region panels สำหรับ mobile */
+  .branches-info-panels {
+    display: none !important;
+  }
+
+  /* ซ่อน branch detail panel สำหรับ mobile */
+  .branch-detail-panel {
+    display: none !important;
+  }
+
+  /* ซ่อน line editing toolbar สำหรับ mobile */
+  .line-edit-toolbar {
+    display: none !important;
+  }
+
+  /* แผนที่เต็มหน้าจอ */
+  #chartdiv,
+  .chartdiv {
+    width: 100%;
+    height: 100%;
+  }
+}
+

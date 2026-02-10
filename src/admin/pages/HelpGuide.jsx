@@ -1,10 +1,10 @@
 /**
  * Help Guide Page
  * คู่มือการใช้งานระบบหลังบ้าน Happy MPM CMS
- * ละเอียดสำหรับผู้ใช้งานครั้งแรก
+ * อัปเดตเป็นเว็บสมัยใหม่ (2024–2025)
  */
 
-import React, { useState } from 'react';
+import React, { useState, useMemo } from 'react';
 import {
   BookOpen,
   LayoutDashboard,
@@ -25,12 +25,16 @@ import {
   CheckCircle,
   Play,
   Settings,
+  ArrowUp,
+  Menu,
 } from 'lucide-react';
 import './HelpGuide.css';
 
 const HelpGuide = () => {
   const [searchTerm, setSearchTerm] = useState('');
   const [expandedSections, setExpandedSections] = useState(['getting-started']);
+  const [tocOpen, setTocOpen] = useState(false);
+  const [showBackTop, setShowBackTop] = useState(false);
 
   const toggleSection = (sectionId) => {
     setExpandedSections(prev => 
@@ -47,6 +51,21 @@ const HelpGuide = () => {
   const collapseAll = () => {
     setExpandedSections([]);
   };
+
+  const scrollToSection = (id) => {
+    const el = document.getElementById(`guide-${id}`);
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    setTocOpen(false);
+  };
+
+  // Back to top visibility
+  React.useEffect(() => {
+    const onScroll = () => setShowBackTop(window.scrollY > 400);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  const scrollToTop = () => window.scrollTo({ top: 0, behavior: 'smooth' });
 
   const guides = [
     {
@@ -683,9 +702,12 @@ const HelpGuide = () => {
     }
   ];
 
-  const filteredGuides = guides.filter(guide => 
-    guide.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
-    guide.description.toLowerCase().includes(searchTerm.toLowerCase())
+  const filteredGuides = useMemo(() => 
+    guides.filter(guide => 
+      guide.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
+      guide.description.toLowerCase().includes(searchTerm.toLowerCase())
+    ),
+    [searchTerm]
   );
 
   const renderContent = (content) => {
@@ -804,88 +826,146 @@ const HelpGuide = () => {
 
   return (
     <div className="help-guide-page">
-      <div className="help-guide-header">
-        <div className="header-content">
-          <BookOpen size={32} />
-          <div>
-            <h1>📚 คู่มือการใช้งาน</h1>
-            <p>คู่มือฉบับสมบูรณ์สำหรับระบบหลังบ้าน Happy MPM CMS</p>
+      {/* Hero */}
+      <header className="help-guide-hero" role="banner">
+        <div className="hero-inner">
+          <div className="hero-badge">คู่มือระบบหลังบ้าน</div>
+          <h1 className="hero-title">
+            <BookOpen size={36} aria-hidden />
+            คู่มือการใช้งาน
+          </h1>
+          <p className="hero-desc">คู่มือฉบับสมบูรณ์สำหรับ Happy MPM CMS — เริ่มต้นได้ทันที</p>
+          <div className="hero-actions">
+            <label className="search-wrap" htmlFor="help-search">
+              <Search size={20} aria-hidden />
+              <input
+                id="help-search"
+                type="search"
+                placeholder="ค้นหาหัวข้อ..."
+                value={searchTerm}
+                onChange={(e) => setSearchTerm(e.target.value)}
+                className="search-input"
+                autoComplete="off"
+                aria-label="ค้นหาคู่มือ"
+              />
+            </label>
+            <div className="expand-buttons">
+              <button type="button" onClick={expandAll} className="btn-expand">เปิดทั้งหมด</button>
+              <button type="button" onClick={collapseAll} className="btn-collapse">ปิดทั้งหมด</button>
+            </div>
           </div>
         </div>
-        
-        <div className="header-actions">
-          <div className="search-box">
-            <Search size={18} />
-            <input
-              type="text"
-              placeholder="ค้นหาคู่มือ..."
-              value={searchTerm}
-              onChange={(e) => setSearchTerm(e.target.value)}
-            />
-          </div>
-          <div className="expand-buttons">
-            <button onClick={expandAll} className="btn-expand">เปิดทั้งหมด</button>
-            <button onClick={collapseAll} className="btn-collapse">ปิดทั้งหมด</button>
-          </div>
-        </div>
-      </div>
+      </header>
 
-      <div className="help-guide-content">
-        {filteredGuides.map((guide) => {
-          const Icon = guide.icon;
-          const isExpanded = expandedSections.includes(guide.id);
-          
-          return (
-            <div key={guide.id} className={`guide-section ${isExpanded ? 'expanded' : ''}`}>
-              <button 
-                className="guide-section-header"
-                onClick={() => toggleSection(guide.id)}
+      <div className="help-guide-body">
+        {/* Sticky TOC */}
+        <aside className={`help-guide-toc ${tocOpen ? 'toc-open' : ''}`} aria-label="สารบัญ">
+          <button
+            type="button"
+            className="toc-toggle"
+            onClick={() => setTocOpen(v => !v)}
+            aria-expanded={tocOpen}
+            aria-controls="toc-list"
+          >
+            <Menu size={20} />
+            <span>สารบัญ</span>
+          </button>
+          <nav id="toc-list" className="toc-nav">
+            {filteredGuides.map((guide) => (
+              <button
+                key={guide.id}
+                type="button"
+                className="toc-link"
+                onClick={() => scrollToSection(guide.id)}
               >
-                <div className="guide-title">
-                  <div className="guide-icon">
-                    <Icon size={24} />
-                  </div>
-                  <div>
-                    <h3>{guide.title}</h3>
-                    <p>{guide.description}</p>
-                  </div>
-                </div>
-                {isExpanded ? <ChevronDown size={20} /> : <ChevronRight size={20} />}
+                {guide.title}
               </button>
-              
-              {isExpanded && (
-                <div className="guide-section-content">
+            ))}
+          </nav>
+        </aside>
+
+        {/* Main content */}
+        <main className="help-guide-main" id="help-main">
+          {filteredGuides.map((guide) => {
+            const Icon = guide.icon;
+            const isExpanded = expandedSections.includes(guide.id);
+            return (
+              <section
+                key={guide.id}
+                id={`guide-${guide.id}`}
+                className={`guide-section ${isExpanded ? 'expanded' : ''}`}
+                aria-expanded={isExpanded}
+              >
+                <button
+                  type="button"
+                  className="guide-section-header"
+                  onClick={() => toggleSection(guide.id)}
+                  aria-controls={`guide-content-${guide.id}`}
+                  aria-expanded={isExpanded}
+                >
+                  <div className="guide-title">
+                    <span className="guide-icon" aria-hidden>
+                      <Icon size={24} />
+                    </span>
+                    <span className="guide-title-text">
+                      <strong>{guide.title}</strong>
+                      <span className="guide-desc">{guide.description}</span>
+                    </span>
+                  </div>
+                  <span className="guide-chevron" aria-hidden>
+                    {isExpanded ? <ChevronDown size={20} /> : <ChevronRight size={20} />}
+                  </span>
+                </button>
+                <div
+                  id={`guide-content-${guide.id}`}
+                  className="guide-section-content"
+                  role="region"
+                  aria-hidden={!isExpanded}
+                >
                   {renderContent(guide.content)}
                 </div>
-              )}
-            </div>
-          );
-        })}
+              </section>
+            );
+          })}
 
-        {filteredGuides.length === 0 && (
-          <div className="no-results">
-            <Search size={48} />
-            <p>ไม่พบคู่มือที่ค้นหา</p>
-          </div>
-        )}
+          {filteredGuides.length === 0 && (
+            <div className="no-results" role="status">
+              <Search size={48} aria-hidden />
+              <p>ไม่พบหัวข้อที่ค้นหา ลองคำอื่นดู</p>
+            </div>
+          )}
+        </main>
       </div>
 
-      <div className="help-guide-footer">
-        <div className="footer-content">
-          <h4>🆘 ต้องการความช่วยเหลือเพิ่มเติม?</h4>
-          <p>หากมีคำถามหรือพบปัญหาที่ไม่มีในคู่มือ กรุณาติดต่อ:</p>
+      {/* Footer CTA */}
+      <footer className="help-guide-footer" role="contentinfo">
+        <div className="footer-inner">
+          <h2 className="footer-title">ต้องการความช่วยเหลือเพิ่มเติม?</h2>
+          <p className="footer-desc">ติดต่อทีมสนับสนุนได้ที่</p>
           <div className="contact-options">
-            <div className="contact-item">
-              <Mail size={16} />
+            <a href="mailto:support@happympm.com" className="contact-item">
+              <Mail size={20} aria-hidden />
               <span>support@happympm.com</span>
-            </div>
-            <div className="contact-item">
-              <MessageCircle size={16} />
+            </a>
+            <span className="contact-item contact-line">
+              <MessageCircle size={20} aria-hidden />
               <span>Line: @happympm</span>
-            </div>
+            </span>
           </div>
         </div>
-      </div>
+      </footer>
+
+      {/* Back to top */}
+      {showBackTop && (
+        <button
+          type="button"
+          className="back-to-top"
+          onClick={scrollToTop}
+          aria-label="กลับขึ้นด้านบน"
+        >
+          <ArrowUp size={22} aria-hidden />
+        </button>
+      )}
     </div>
   );
 };

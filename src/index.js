@@ -1,5 +1,6 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
+import { HelmetProvider } from 'react-helmet-async';
 import './index.css';
 import { BrowserRouter } from 'react-router-dom';
 
@@ -68,9 +69,11 @@ const MainApp = () => {
 const root = ReactDOM.createRoot(document.getElementById('root'));
 root.render(
   <React.StrictMode>
-    <BrowserRouter>
-      <MainApp />
-    </BrowserRouter>
+    <HelmetProvider>
+      <BrowserRouter>
+        <MainApp />
+      </BrowserRouter>
+    </HelmetProvider>
   </React.StrictMode>
 );
 

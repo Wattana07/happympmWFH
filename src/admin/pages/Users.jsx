@@ -99,7 +99,15 @@ const Users = () => {
       setUsers(users.filter(u => u.id !== user.id));
     } catch (error) {
       console.error('Error deleting user:', error);
-      alert('เกิดข้อผิดพลาดในการลบผู้ใช้: ' + error.message);
+      // จัดการกรณีลบไม่ได้เพราะมีประวัติการใช้งาน (FK จาก activity_logs)
+      if (error?.code === '23503') {
+        alert(
+          'ไม่สามารถลบผู้ใช้นี้ได้ เพราะมีประวัติการใช้งานอยู่ในระบบ (Activity Logs)\\n' +
+          'หากต้องการลบจริง ๆ ต้องให้ Admin เคลียร์ Log หรือเปลี่ยน Policy ที่ฐานข้อมูลก่อน'
+        );
+      } else {
+        alert('เกิดข้อผิดพลาดในการลบผู้ใช้: ' + error.message);
+      }
     } finally {
       setSaving(false);
     }
@@ -152,6 +160,8 @@ const Users = () => {
     switch (role) {
       case 'admin': return 'badge-danger';
       case 'editor': return 'badge-info';
+      case 'marketing': return 'badge-marketing';
+      case 'branch_manager': return 'badge-branch';
       default: return 'badge-secondary';
     }
   };
@@ -159,7 +169,9 @@ const Users = () => {
   const getRoleLabel = (role) => {
     switch (role) {
       case 'admin': return 'ผู้ดูแลระบบ';
-      case 'editor': return 'ผู้แก้ไข';
+      case 'editor': return 'ผู้แก้ไข (คอนเทนต์ทั้งหมด)';
+      case 'marketing': return 'ทีมการตลาด';
+      case 'branch_manager': return 'ผู้ดูแลสาขา';
       default: return 'ผู้ชม';
     }
   };
@@ -282,9 +294,11 @@ const Users = () => {
                       onBlur={() => setEditingUser(null)}
                       disabled={saving}
                     >
-                      <option value="viewer">ผู้ชม</option>
-                      <option value="editor">ผู้แก้ไข</option>
-                      <option value="admin">ผู้ดูแลระบบ</option>
+                      <option value="viewer">ผู้ชม - ดูเนื้อหาอย่างเดียว</option>
+                      <option value="editor">ผู้แก้ไข - คอนเทนต์ทั้งหมด</option>
+                      <option value="marketing">ทีมการตลาด</option>
+                      <option value="branch_manager">ผู้ดูแลสาขา</option>
+                      <option value="admin">ผู้ดูแลระบบ (สิทธิ์เต็มระบบ)</option>
                     </select>
                   ) : (
                     <span className={`badge ${getRoleBadgeClass(user.role)}`}>
@@ -411,7 +425,9 @@ const Users = () => {
                   onChange={(e) => setNewUser({ ...newUser, role: e.target.value })}
                 >
                   <option value="viewer">ผู้ชม - ดูเนื้อหาอย่างเดียว</option>
-                  <option value="editor">ผู้แก้ไข - สร้างและแก้ไขเนื้อหา</option>
+                  <option value="editor">ผู้แก้ไข - คอนเทนต์ทั้งหมด</option>
+                  <option value="marketing">ทีมการตลาด</option>
+                  <option value="branch_manager">ผู้ดูแลสาขา</option>
                   <option value="admin">ผู้ดูแลระบบ - เข้าถึงทุกฟีเจอร์</option>
                 </select>
               </div>

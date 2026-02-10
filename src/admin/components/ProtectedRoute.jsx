@@ -15,7 +15,8 @@ const loginPath = isStandalone ? '/login' : '/admin/login';
 
 const ProtectedRoute = ({ 
   children, 
-  requiredRoles = ['admin', 'editor', 'viewer'] 
+  // ค่าเริ่มต้น: อนุญาตทุก role ที่มีอยู่ (ยกเว้น anonymous)
+  requiredRoles = ['admin', 'editor', 'marketing', 'branch_manager', 'viewer'] 
 }) => {
   const { isAuthenticated, loading, profile, hasRole } = useAuth();
   const location = useLocation();

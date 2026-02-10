@@ -170,8 +170,23 @@ main.hero,
   }
 }
 
-/* Responsive */
+/* Responsive - Desktop: full height video; Mobile: contained video (no full-screen) */
 @media (max-width: 768px) {
+  /* โมบาย: ไม่เต็มจอ — ใช้ aspect-ratio แทน 100vh เพื่อไม่ให้วิดีโอครอบทั้งหน้าจอ */
+  main.hero,
+  .hero {
+    height: auto !important;
+    min-height: 0 !important;
+    aspect-ratio: 16 / 9 !important;
+    max-height: 60vh !important;
+  }
+
+  .hero-video,
+  .hero-image {
+    object-fit: contain !important;
+    transform: none !important;
+  }
+
   .hero-title {
     font-size: 2.5rem;
   }
@@ -192,6 +207,11 @@ main.hero,
 }
 
 @media (max-width: 480px) {
+  main.hero,
+  .hero {
+    max-height: 50vh !important;
+  }
+
   .hero-title {
     font-size: 2rem;
   }

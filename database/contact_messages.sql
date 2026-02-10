@@ -57,7 +57,8 @@ USING (
 
 CREATE TABLE IF NOT EXISTS activity_logs (
   id BIGSERIAL PRIMARY KEY,
-  user_id UUID REFERENCES profiles(id),
+  -- ผูกกับ profiles แต่ถ้าลบผู้ใช้ ให้เก็บ Log ไว้และเซ็ต user_id = NULL
+  user_id UUID REFERENCES profiles(id) ON DELETE SET NULL,
   user_email VARCHAR(255),
   user_name VARCHAR(255),
   action VARCHAR(50) NOT NULL, -- create, update, delete, login, logout

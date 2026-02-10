@@ -7,6 +7,7 @@
 
 import React, { useState, useEffect, useMemo } from 'react';
 import { supabase } from '../../lib/supabase';
+import { getAllSectionTitles } from '../../lib/api/seo';
 
 // Import all section components
 import HeroSection from '../HeroSection/HeroSection';
@@ -44,6 +45,7 @@ const OrderedSections = ({
   setBusinessToolId,
 }) => {
   const [sectionOrder, setSectionOrder] = useState(null);
+  const [sectionTitles, setSectionTitles] = useState({});
   const [isLoading, setIsLoading] = useState(false); // Don't block page render
 
   // Load section order from CMS
@@ -97,6 +99,7 @@ const OrderedSections = ({
     };
 
     loadSectionOrder();
+    getAllSectionTitles().then(setSectionTitles).catch(() => {});
 
     // Subscribe to realtime updates
     const channel = supabase
@@ -192,12 +195,22 @@ const OrderedSections = ({
         );
       case 'products':
         return (
-          <ProductsSection key="products" language={language} t={t} />
+          <ProductsSection
+            key="products"
+            language={language}
+            t={t}
+            sectionTitle={sectionTitles.products}
+          />
         );
       case 'knowledge-base':
         return (
           <div key="knowledge-base" id="knowledge-base">
-            <KnowledgeBase language={language} t={t} setCurrentPage={setCurrentPage} />
+            <KnowledgeBase
+              language={language}
+              t={t}
+              setCurrentPage={setCurrentPage}
+              sectionTitle={sectionTitles['knowledge-base']}
+            />
           </div>
         );
       case 'business-opportunity':
@@ -208,6 +221,7 @@ const OrderedSections = ({
             t={t}
             setCurrentPage={setCurrentPage}
             setLanguage={setLanguage}
+            sectionTitle={sectionTitles['business-opportunity']}
           />
         );
       case 'promotions':
@@ -217,11 +231,12 @@ const OrderedSections = ({
             language={language}
             t={t}
             setCurrentPage={setCurrentPage}
+            sectionTitle={sectionTitles.promotions}
           />
         );
       case 'travel-rewards':
         return (
-          <TravelRewardsSection key="travel-rewards" language={language} t={t} />
+          <TravelRewardsSection key="travel-rewards" language={language} t={t} sectionTitle={sectionTitles['travel-rewards']} />
         );
       case 'news-articles':
         return (
@@ -231,6 +246,7 @@ const OrderedSections = ({
               t={t}
               setCurrentPage={setCurrentPage}
               setArticleId={setArticleId}
+              sectionTitle={sectionTitles['news-articles']}
             />
           </div>
         );
@@ -242,13 +258,19 @@ const OrderedSections = ({
               t={t}
               setCurrentPage={setCurrentPage}
               setBusinessToolId={setBusinessToolId}
+              sectionTitle={sectionTitles['business-tools']}
             />
           </div>
         );
       case 'contact-us':
         return (
           <div key="contact-us" id="contact-us">
-            <ContactUs language={language} t={t} setCurrentPage={setCurrentPage} />
+            <ContactUs
+              language={language}
+              t={t}
+              setCurrentPage={setCurrentPage}
+              sectionTitle={sectionTitles['contact-us']}
+            />
           </div>
         );
       case 'footer':

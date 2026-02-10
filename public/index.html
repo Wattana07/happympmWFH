@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="th">
   <head>
     <meta charset="utf-8" />
     <link rel="icon" href="%PUBLIC_URL%/favicon.ico" />
@@ -7,7 +7,7 @@
     <meta name="theme-color" content="#000000" />
     <meta
       name="description"
-      content="Web site created using create-react-app"
+      content="Happy MPM ธุรกิจเครือข่ายคุณภาพ ผลิตภัณฑ์เพื่อสุขภาพและความงาม ร่วมธุรกิจกับเรา"
     />
     <link rel="apple-touch-icon" href="%PUBLIC_URL%/logo192.png" />
     <!--
@@ -24,7 +24,7 @@
       work correctly both with client-side routing and a non-root public URL.
       Learn how to configure a non-root public URL by running `npm run build`.
     -->
-    <title>React App</title>
+    <title>Happy MPM | เราพัฒนาชีวิต บนธุรกิจที่ดีกว่า</title>
     <!-- IBM Plex Sans Thai Font - Load asynchronously to prevent blocking -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -40,6 +40,12 @@
     <link href="%PUBLIC_URL%/assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
     <!-- Template Main CSS File -->
     <link href="%PUBLIC_URL%/assets/css/main.css" rel="stylesheet">
+    <!-- Prefetch แผนที่จังหวัด (branches-new) -->
+    <link rel="prefetch" href="https://cdn.amcharts.com/lib/5/geodata/thailandLow.js" as="script" crossorigin />
+    <link rel="prefetch" href="https://cdn.amcharts.com/lib/5/geodata/laosLow.js" as="script" crossorigin />
+    <link rel="prefetch" href="https://cdn.amcharts.com/lib/5/geodata/cambodiaLow.js" as="script" crossorigin />
+    <!-- amCharts 3 - Thailand map -->
+    <link rel="stylesheet" href="https://www.amcharts.com/lib/3/plugins/export/export.css" type="text/css" media="all" />
   </head>
   <body>
     <noscript>You need to enable JavaScript to run this app.</noscript>
@@ -60,6 +66,15 @@
     <script src="%PUBLIC_URL%/assets/vendor/purecounter/purecounter_vanilla.js"></script>
     <!-- Template Main JS File -->
     <script src="%PUBLIC_URL%/assets/js/main.js"></script>
+    <!-- amCharts 3 libraries (for Thailand map on /branches) -->
+    <script src="https://www.amcharts.com/lib/3/ammap.js"></script>
+    <script src="https://www.amcharts.com/lib/3/maps/js/thailandLow.js"></script>
+    <script src="https://www.amcharts.com/lib/3/plugins/export/export.min.js"></script>
+    <script src="https://www.amcharts.com/lib/3/themes/light.js"></script>
+    <!-- amCharts 5 - World map (globe) -->
+    <script src="https://cdn.amcharts.com/lib/5/index.js"></script>
+    <script src="https://cdn.amcharts.com/lib/5/map.js"></script>
+    <script src="https://cdn.amcharts.com/lib/5/geodata/worldLow.js"></script>
     <!--
       This HTML file is a template.
       If you open it directly in the browser, you will see an empty page.

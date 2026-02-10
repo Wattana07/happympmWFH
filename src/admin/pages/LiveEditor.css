@@ -1015,34 +1015,212 @@
 /* ======================================
    RESPONSIVE
    ====================================== */
+
+/* จอ 19 นิ้ว (1280–1440px) – ลด panel และ header ไม่ให้ซ้อน */
+@media (max-width: 1440px) {
+  .live-editor-header {
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 10px 16px;
+  }
+
+  .header-left {
+    flex: 0 1 auto;
+    min-width: 0;
+  }
+
+  .header-center {
+    flex: 1 1 100%;
+    order: 3;
+    min-width: 0;
+    justify-content: flex-start;
+  }
+
+  .header-right {
+    flex: 0 1 auto;
+    min-width: 0;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .page-selector-btn {
+    min-width: 120px;
+    max-width: 160px;
+  }
+
+  .selected-section-badge {
+    max-width: 180px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .sections-panel {
+    width: 220px;
+  }
+
+  .sections-panel.closed {
+    width: 44px;
+  }
+
+  .properties-panel {
+    width: 380px;
+    min-width: 300px;
+    max-width: 38vw;
+  }
+
+  .properties-panel:has(.calendar-editor-wrapper) {
+    max-width: 40vw;
+  }
+
+  .preview-area {
+    padding: 12px;
+  }
+}
+
+@media (max-width: 1280px) {
+  .live-editor-header {
+    padding: 8px 12px;
+    min-height: 56px;
+  }
+
+  .header-center {
+    flex: 1 1 auto;
+    order: 0;
+  }
+
+  .editor-title {
+    font-size: 14px;
+  }
+
+  .btn-back span,
+  .btn-preview span {
+    display: none;
+  }
+
+  .sections-panel {
+    width: 200px;
+  }
+
+  .properties-panel {
+    width: 340px;
+    min-width: 280px;
+    max-width: 42vw;
+  }
+
+  .properties-panel .panel-header h3 {
+    font-size: 12px;
+  }
+
+  .properties-content {
+    padding: 10px;
+  }
+
+  .section-editor {
+    gap: 10px;
+  }
+}
+
 @media (max-width: 1100px) {
   .sections-panel {
     width: 200px;
   }
-  
+
   .properties-panel {
-    min-width: 350px !important;
-    max-width: 600px !important;
+    min-width: 300px !important;
+    max-width: 480px !important;
+    width: 380px !important;
   }
 }
 
 @media (max-width: 900px) {
+  .live-editor-header {
+    min-height: 52px;
+  }
+
+  .header-left,
+  .header-center,
+  .header-right {
+    gap: 6px;
+  }
+
+  .page-selector-btn {
+    min-width: 100px;
+    max-width: 140px;
+    font-size: 12px;
+  }
+
+  .selected-section-badge {
+    max-width: 140px;
+    font-size: 11px;
+    padding: 3px 8px;
+  }
+
   .sections-panel.open {
     position: absolute;
     left: 0;
-    top: 56px;
-    bottom: 30px;
+    top: 52px;
+    bottom: 28px;
     z-index: 100;
     box-shadow: 2px 0 8px rgba(26,75,140,0.2);
+    width: 260px;
+    max-width: 85vw;
   }
-  
+
+  .sections-panel.closed {
+    width: 40px;
+  }
+
   .properties-panel {
     position: absolute;
     right: 0;
-    top: 56px;
-    bottom: 30px;
+    top: 52px;
+    bottom: 28px;
     z-index: 100;
     box-shadow: -2px 0 8px rgba(26,75,140,0.2);
+    width: 100%;
+    max-width: 400px;
+    min-width: 280px !important;
+  }
+
+  .preview-area {
+    padding: 8px;
+  }
+
+  .live-editor-footer {
+    padding: 6px 10px;
+    font-size: 10px;
+  }
+}
+
+@media (max-width: 640px) {
+  .live-editor-header {
+    flex-direction: column;
+    align-items: stretch;
+    min-height: auto;
+    padding: 10px;
+    gap: 10px;
+  }
+
+  .header-left,
+  .header-center,
+  .header-right {
+    justify-content: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .header-center {
+    order: 0;
+  }
+
+  .properties-panel {
+    max-width: 100%;
+    min-width: 100% !important;
+  }
+
+  .url-modal {
+    width: 95%;
+    max-width: none;
   }
 }
 

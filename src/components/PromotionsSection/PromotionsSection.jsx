@@ -112,7 +112,10 @@ const cardColors = [
   'promotion-card-6',
 ];
 
-const PromotionsSection = ({ language = 'th', t, setCurrentPage }) => {
+const PromotionsSection = ({ language = 'th', t, setCurrentPage, sectionTitle }) => {
+  const sectionHeading = sectionTitle && (sectionTitle.title_th || sectionTitle.title_en)
+    ? (language === 'th' ? (sectionTitle.title_th || sectionTitle.title_en) : (sectionTitle.title_en || sectionTitle.title_th))
+    : (t?.promotions?.title || 'โปรโมชั่นพิเศษ');
   const [promotions, setPromotions] = useState(defaultPromotions);
   const [scrolled, setScrolled] = useState(false);
   const [activeDot, setActiveDot] = useState(0);
@@ -303,7 +306,7 @@ const PromotionsSection = ({ language = 'th', t, setCurrentPage }) => {
     <section className="promotions-section" id="promotions">
       <div className="container">
         <div className="promotions-header">
-          <h2 className="promotions-title">{t?.promotions?.title || 'โปรโมชั่นพิเศษ'}</h2>
+          <h2 className="promotions-title">{sectionHeading}</h2>
           <a href="#all-promotions" className="promotions-view-all">
             {t?.promotions?.viewAll || 'ดูทั้งหมด'}
           </a>

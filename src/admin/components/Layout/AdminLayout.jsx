@@ -30,6 +30,12 @@ import {
   Languages,
   BarChart3,
   Server,
+  Cloud,
+  Code,
+  MapPin,
+  Link2,
+  Award,
+  Search,
 } from 'lucide-react';
 import './AdminLayout.css';
 
@@ -38,7 +44,7 @@ const isStandalone = process.env.REACT_APP_MODE === 'admin';
 const publicSiteUrl = isStandalone ? 'http://localhost:3000' : '/';
 
 const AdminLayout = ({ children, basePath = '/admin' }) => {
-  const { profile, user, signOut, isAdmin } = useAuth();
+  const { profile, user, signOut, isAdmin, hasRole } = useAuth();
   
   // Get display name (prefer full_name, fallback to email)
   const displayName = profile?.full_name || user?.email?.split('@')[0] || 'ผู้ใช้';
@@ -47,7 +53,9 @@ const AdminLayout = ({ children, basePath = '/admin' }) => {
   const getRoleDisplay = (role) => {
     switch (role) {
       case 'admin': return 'ผู้ดูแลระบบ';
-      case 'editor': return 'ผู้แก้ไข';
+      case 'editor': return 'ผู้แก้ไข (คอนเทนต์ทั้งหมด)';
+      case 'marketing': return 'ทีมการตลาด';
+      case 'branch_manager': return 'ผู้ดูแลสาขา';
       default: return 'ผู้ชม';
     }
   };
@@ -77,76 +85,125 @@ const AdminLayout = ({ children, basePath = '/admin' }) => {
       label: 'แดชบอร์ด',
       icon: LayoutDashboard,
       exact: true,
+      // dashboard: ทุก role ที่ login เข้าได้
+      requiredRoles: ['admin', 'editor', 'marketing', 'branch_manager', 'viewer'],
     },
     {
       path: '/live-editor',
       label: 'Live Editor',
       icon: Monitor,
+      // แก้หน้าแรก: editor + marketing + admin
+      requiredRoles: ['admin', 'editor', 'marketing'],
     },
     {
       path: `${adminPath}/translations`,
       label: 'จัดการภาษา',
       icon: Languages,
+      // แก้ระบบภาษา: admin + editor
+      requiredRoles: ['admin', 'editor'],
     },
     {
       path: `${adminPath}/calendar-editor`,
       label: 'ปฏิทินกิจกรรม',
       icon: Calendar,
+      requiredRoles: ['admin', 'editor', 'marketing'],
+    },
+    {
+      path: `${adminPath}/branches`,
+      label: 'จัดการสาขา',
+      icon: MapPin,
+      // จัดการสาขา: admin + branch_manager
+      requiredRoles: ['admin', 'branch_manager'],
+    },
+    {
+      path: `${adminPath}/footer-links`,
+      label: 'ลิงก์ Footer',
+      icon: Link2,
+      requiredRoles: ['admin', 'editor', 'marketing'],
+    },
+    {
+      path: `${adminPath}/seo`,
+      label: 'จัดการ SEO',
+      icon: Search,
+      requiredRoles: ['admin', 'editor', 'marketing'],
     },
     {
       path: `${adminPath}/news`,
       label: 'จัดการข่าวสาร',
       icon: FileText,
+      requiredRoles: ['admin', 'editor', 'marketing'],
+    },
+    {
+      path: `${adminPath}/awards`,
+      label: 'จัดการรางวัล',
+      icon: Award,
+      requiredRoles: ['admin', 'editor', 'marketing'],
     },
     {
       path: `${adminPath}/inbox`,
       label: 'กล่องข้อความ',
       icon: Mail,
+      requiredRoles: ['admin', 'editor', 'marketing', 'branch_manager'],
     },
     {
       path: `${adminPath}/chat`,
       label: 'แชทลูกค้า',
       icon: MessageCircle,
+      requiredRoles: ['admin', 'editor', 'marketing'],
     },
     {
       path: `${adminPath}/media`,
       label: 'ไฟล์มีเดีย',
       icon: Image,
+      requiredRoles: ['admin', 'editor', 'marketing'],
     },
     {
       path: `${adminPath}/users`,
       label: 'ผู้ใช้งาน',
       icon: Users,
       adminOnly: true,
+      requiredRoles: ['admin'],
     },
     {
       path: `${adminPath}/analytics`,
       label: 'สถิติการเข้าชม',
       icon: BarChart3,
       adminOnly: true,
+      requiredRoles: ['admin'],
     },
     {
       path: `${adminPath}/status`,
       label: 'สถานะเว็บไซต์',
       icon: Server,
       adminOnly: true,
+      requiredRoles: ['admin'],
+    },
+    {
+      path: `${adminPath}/api-test`,
+      label: 'ทดสอบ API',
+      icon: Code,
+      adminOnly: true,
+      requiredRoles: ['admin'],
     },
     {
       path: `${adminPath}/activity`,
       label: 'ประวัติการใช้งาน',
       icon: Activity,
       adminOnly: true,
+      requiredRoles: ['admin'],
     },
     {
       path: `${adminPath}/backup`,
       label: 'สำรองข้อมูล',
       icon: Download,
       adminOnly: true,
+      requiredRoles: ['admin'],
     },
     {
       path: `${adminPath}/help`,
       label: 'คู่มือการใช้งาน',
       icon: BookOpen,
+      requiredRoles: ['admin', 'editor', 'marketing', 'branch_manager', 'viewer'],
     },
   ];
 
@@ -178,6 +235,11 @@ const AdminLayout = ({ children, basePath = '/admin' }) => {
           {menuItems.map((item) => {
             // Skip admin-only items for non-admins
             if (item.adminOnly && !isAdmin()) {
+              return null;
+            }
+
+            // ถ้ามีการกำหนด requiredRoles ให้ซ่อนเมนูถ้า role ปัจจุบันไม่มีสิทธิ์
+            if (item.requiredRoles && !hasRole(item.requiredRoles)) {
               return null;
             }
 

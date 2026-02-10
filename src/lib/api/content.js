@@ -237,7 +237,8 @@ export const deleteContent = async (id) => {
  * Get content history/versions (if implemented)
  */
 export const getContentHistory = async (sectionId, contentKey) => {
-  // TODO: Implement content versioning
+  // TODO: Implement content versioning when history table is available
+  console.warn('Content history not implemented yet');
   return [];
 };
 

@@ -238,61 +238,50 @@ export const trackPageView = async ({
 };
 
 /**
- * Get analytics statistics
- * @param {Object} params
- * @param {string} params.period - 'today', 'week', 'month', 'year', 'all'
- * @param {string} params.userType - 'public', 'admin', or null (all)
- * @returns {Promise<Object>} Statistics object
+ * Build date range for period (ใช้ร่วมกับ count และ RPC)
+ * @returns {{ startAt: string|null, endAt: string|null }}
+ */
+const buildDateRange = (period) => {
+  const now = new Date();
+  let startAt = null;
+  const endAt = now.toISOString();
+  switch (period) {
+    case 'today':
+      startAt = new Date(now.getFullYear(), now.getMonth(), now.getDate()).toISOString();
+      break;
+    case 'week': {
+      const week = new Date(now);
+      week.setDate(now.getDate() - 7);
+      startAt = week.toISOString();
+      break;
+    }
+    case 'month':
+      startAt = new Date(now.getFullYear(), now.getMonth(), 1).toISOString();
+      break;
+    case 'year':
+      startAt = new Date(now.getFullYear(), 0, 1).toISOString();
+      break;
+    case 'all':
+    default:
+      startAt = null;
+      break;
+  }
+  return { startAt, endAt };
+};
+
+/**
+ * Get analytics statistics (ดึงข้อมูลจริง – จำกัด 1000 แถวโดย PostgREST)
+ * ใช้สำหรับโค้ดที่ยังอ้าง getAnalyticsStats โดยตรง
  */
 export const getAnalyticsStats = async ({ period = 'all', userType = null }) => {
   try {
-    // Calculate date range based on period
-    let startDate = null;
-    const now = new Date();
-    
-    switch (period) {
-      case 'today':
-        startDate = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-        break;
-      case 'week':
-        startDate = new Date(now);
-        startDate.setDate(now.getDate() - 7);
-        break;
-      case 'month':
-        startDate = new Date(now.getFullYear(), now.getMonth(), 1);
-        break;
-      case 'year':
-        startDate = new Date(now.getFullYear(), 0, 1);
-        break;
-      case 'all':
-        startDate = null;
-        break;
-      default:
-        startDate = null;
-    }
-    
-    // Build query
-    let query = supabase
-      .from('page_views')
-      .select('*');
-    
-    // Apply date filter
-    if (startDate) {
-      query = query.gte('created_at', startDate.toISOString());
-    }
-    
-    // Apply user type filter
-    if (userType) {
-      query = query.eq('user_type', userType);
-    }
-    
+    const { startAt, endAt } = buildDateRange(period);
+    let query = supabase.from('page_views').select('*');
+    if (startAt) query = query.gte('created_at', startAt);
+    if (endAt) query = query.lte('created_at', endAt);
+    if (userType) query = query.eq('user_type', userType);
     const { data, error } = await query.order('created_at', { ascending: false });
-    
-    if (error) {
-      console.error('Error fetching analytics:', error);
-      throw error;
-    }
-    
+    if (error) throw error;
     return data || [];
   } catch (error) {
     console.error('Analytics API error:', error);
@@ -301,35 +290,22 @@ export const getAnalyticsStats = async ({ period = 'all', userType = null }) => 
 };
 
 /**
- * Get statistics by province
- * @param {Object} params
- * @param {string} params.period - 'today', 'week', 'month', 'year', 'all'
- * @param {string} params.userType - 'public', 'admin', or null (all)
- * @returns {Promise<Array>} Array of { province, count }
+ * Get statistics by province (ใช้ RPC – ไม่ติด limit 1000)
  */
 export const getStatsByProvince = async ({ period = 'all', userType = null }) => {
   try {
-    const data = await getAnalyticsStats({ period, userType });
-    
-    // Group by province
-    const provinceStats = {};
-    data.forEach(view => {
-      let province = view.province || 'ไม่ระบุ';
-      
-      // Normalize existing data (in case database has English names)
-      if (province !== 'ไม่ระบุ') {
-        province = normalizeProvince(province) || province;
-      }
-
-      provinceStats[province] = (provinceStats[province] || 0) + 1;
+    const { startAt, endAt } = buildDateRange(period);
+    const { data, error } = await supabase.rpc('get_province_stats', {
+      p_start_at: startAt,
+      p_end_at: endAt,
+      p_user_type: userType,
     });
-    
-    // Convert to array and sort
-    const result = Object.entries(provinceStats)
-      .map(([province, count]) => ({ province, count }))
-      .sort((a, b) => b.count - a.count);
-    
-    return result;
+    if (error) throw error;
+    const rows = data || [];
+    return rows.map((row) => ({
+      province: normalizeProvince(row.province_name) || row.province_name || 'ไม่ระบุ',
+      count: Number(row.view_count) || 0,
+    })).sort((a, b) => b.count - a.count);
   } catch (error) {
     console.error('Error getting province stats:', error);
     throw error;
@@ -337,43 +313,35 @@ export const getStatsByProvince = async ({ period = 'all', userType = null }) =>
 };
 
 /**
- * Get daily statistics (for chart)
- * @param {Object} params
- * @param {string} params.period - 'week', 'month', 'year'
- * @param {string} params.userType - 'public', 'admin', or null (all)
- * @returns {Promise<Array>} Array of { date, count }
+ * Get daily statistics (for chart) – ใช้ RPC ไม่ติด limit 1000
  */
 export const getDailyStats = async ({ period = 'month', userType = null }) => {
   try {
-    const data = await getAnalyticsStats({ period, userType });
-    
-    // Group by date
-    const dailyStats = {};
-    data.forEach(view => {
-      const date = new Date(view.created_at).toISOString().split('T')[0];
-      dailyStats[date] = (dailyStats[date] || 0) + 1;
+    const { startAt, endAt } = buildDateRange(period);
+    const { data, error } = await supabase.rpc('get_daily_stats', {
+      p_start_at: startAt,
+      p_end_at: endAt,
+      p_user_type: userType,
+    });
+    if (error) throw error;
+    const dailyMap = {};
+    (data || []).forEach((row) => {
+      const raw = row.day_date;
+      const dateStr = typeof raw === 'string' ? raw.split('T')[0] : (raw ? new Date(raw).toISOString().split('T')[0] : '');
+      if (dateStr) dailyMap[dateStr] = Number(row.view_count) || 0;
     });
 
-    // Fill missing dates
-    const result = [];
     const now = new Date();
-    let daysToGenerate = 7; // Default week
-
+    let daysToGenerate = 7;
     if (period === 'month') daysToGenerate = 30;
     if (period === 'year') daysToGenerate = 365;
-    
-    // Generate dates backwards from today
+    const result = [];
     for (let i = daysToGenerate - 1; i >= 0; i--) {
       const d = new Date(now);
       d.setDate(now.getDate() - i);
       const dateStr = d.toISOString().split('T')[0];
-      
-      result.push({
-        date: dateStr,
-        count: dailyStats[dateStr] || 0
-      });
+      result.push({ date: dateStr, count: dailyMap[dateStr] || 0 });
     }
-    
     return result;
   } catch (error) {
     console.error('Error getting daily stats:', error);
@@ -390,8 +358,16 @@ export const getDailyStats = async ({ period = 'month', userType = null }) => {
  */
 export const getTotalPageViews = async ({ period = 'all', userType = null }) => {
   try {
-    const data = await getAnalyticsStats({ period, userType });
-    return data.length;
+    const { startAt, endAt } = buildDateRange(period);
+    let query = supabase
+      .from('page_views')
+      .select('*', { count: 'exact', head: true });
+    if (startAt) query = query.gte('created_at', startAt);
+    if (endAt) query = query.lte('created_at', endAt);
+    if (userType) query = query.eq('user_type', userType);
+    const { count, error } = await query;
+    if (error) throw error;
+    return count ?? 0;
   } catch (error) {
     console.error('Error getting total page views:', error);
     throw error;
@@ -399,17 +375,18 @@ export const getTotalPageViews = async ({ period = 'all', userType = null }) => 
 };
 
 /**
- * Get unique visitors count (by session)
- * @param {Object} params
- * @param {string} params.period - 'today', 'week', 'month', 'year', 'all'
- * @param {string} params.userType - 'public', 'admin', or null (all)
- * @returns {Promise<number>} Unique visitors count
+ * Get unique visitors count (by session) – ใช้ RPC นับจริง ไม่ติด limit 1000
  */
 export const getUniqueVisitors = async ({ period = 'all', userType = null }) => {
   try {
-    const data = await getAnalyticsStats({ period, userType });
-    const uniqueSessions = new Set(data.map(view => view.session_id));
-    return uniqueSessions.size;
+    const { startAt, endAt } = buildDateRange(period);
+    const { data, error } = await supabase.rpc('get_unique_visitors_count', {
+      p_start_at: startAt,
+      p_end_at: endAt,
+      p_user_type: userType,
+    });
+    if (error) throw error;
+    return Number(data) ?? 0;
   } catch (error) {
     console.error('Error getting unique visitors:', error);
     throw error;

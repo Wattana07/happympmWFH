@@ -199,7 +199,8 @@ body {
 ===================================================== */
 .TravelRewards .back-button {
   position: fixed;
-  top: 20px;
+  /* Push down so it doesn't overlap the navbar */
+  top: calc(20px + 56px);
   left: 20px;
   z-index: 9999;
   display: flex;
@@ -250,7 +251,8 @@ body {
 
 @media (max-width: 768px) {
   .TravelRewards .back-button {
-    top: 15px;
+    /* Mobile navbar is often a bit shorter */
+    top: calc(15px + 52px);
     left: 15px;
     padding: 8px 12px;
     font-size: 12px;

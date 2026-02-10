@@ -1,3 +1,14 @@
 # https://www.robotstxt.org/robotstxt.html
 User-agent: *
-Disallow:
+Disallow: /admin
+Disallow: /login
+Disallow: /live-editor
+Disallow: /builder
+Disallow: /section-order
+Disallow: /article-editor
+Disallow: /social-activity-editor
+Disallow: /knowledge-base-editor
+Disallow: /business-tool-editor
+Allow: /
+
+Sitemap: https://happympm.com/sitemap.xml

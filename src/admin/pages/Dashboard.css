@@ -473,10 +473,19 @@
 }
 
 @media (max-width: 768px) {
+  .dashboard {
+    padding: 0;
+  }
+
   .dashboard-welcome {
     flex-direction: column;
     text-align: center;
     gap: 20px;
+    padding: 24px 20px;
+  }
+
+  .welcome-text h1 {
+    font-size: 20px;
   }
 
   .stats-grid {
@@ -496,6 +505,56 @@
   .page-meta {
     width: 100%;
     justify-content: space-between;
+  }
+
+  .user-info-card {
+    padding: 20px;
+  }
+
+  .user-details h3 {
+    font-size: 18px;
+  }
+}
+
+@media (max-width: 480px) {
+  .dashboard-welcome {
+    padding: 20px 16px;
+    border-radius: 12px;
+  }
+
+  .welcome-text h1 {
+    font-size: 18px;
+  }
+
+  .welcome-text p {
+    font-size: 14px;
+  }
+
+  .user-info-card {
+    padding: 16px;
+  }
+
+  .user-info-header {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .user-avatar-large {
+    width: 56px;
+    height: 56px;
+    font-size: 20px;
+  }
+
+  .user-details h3 {
+    font-size: 16px;
+  }
+
+  .stat-card {
+    padding: 16px;
+  }
+
+  .stat-value {
+    font-size: 24px;
   }
 }
 

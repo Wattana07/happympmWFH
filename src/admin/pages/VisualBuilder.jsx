@@ -8,8 +8,9 @@
  * - แก้ไข properties ของ elements
  */
 
-import React, { useState, useCallback } from 'react';
+import React, { useState, useCallback, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { updateContent, getSectionContent } from '../../lib/api/content';
 import {
   DndContext,
   DragOverlay,
@@ -575,6 +576,22 @@ const VisualBuilder = () => {
     })
   );
 
+  // Load content
+  useEffect(() => {
+    const loadContent = async () => {
+        try {
+            const content = await getSectionContent('visual-builder');
+            if (content['page-layout']) {
+                const savedElements = JSON.parse(content['page-layout'].th || '[]');
+                setElements(savedElements);
+            }
+        } catch (error) {
+            console.error('Load error:', error);
+        }
+    };
+    loadContent();
+  }, []);
+
   // Handle drag start
   const handleDragStart = (event) => {
     const { active } = event;
@@ -647,9 +664,16 @@ const VisualBuilder = () => {
   const handleSave = async () => {
     setIsSaving(true);
     try {
-      // TODO: Save to database
-      await new Promise(resolve => setTimeout(resolve, 1000));
+      await updateContent('visual-builder', 'page-layout', {
+        th: JSON.stringify(elements),
+        en: JSON.stringify(elements), 
+        type: 'json',
+      });
       setHasChanges(false);
+      alert('บันทึกเรียบร้อยแล้ว');
+    } catch (error) {
+      console.error('Save error:', error);
+      alert('เกิดข้อผิดพลาดในการบันทึก: ' + error.message);
     } finally {
       setIsSaving(false);
     }
@@ -818,4 +842,3 @@ const VisualBuilder = () => {
 };
 
 export default VisualBuilder;
-

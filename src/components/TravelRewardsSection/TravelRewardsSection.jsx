@@ -73,7 +73,10 @@ const cardColors = [
   'join-business-card-6',
 ];
 
-const TravelRewardsSection = ({ language = 'th', t }) => {
+const TravelRewardsSection = ({ language = 'th', t, sectionTitle }) => {
+  const sectionHeading = sectionTitle && (sectionTitle.title_th || sectionTitle.title_en)
+    ? (language === 'th' ? (sectionTitle.title_th || sectionTitle.title_en) : (sectionTitle.title_en || sectionTitle.title_th))
+    : (t?.joinBusiness?.title || 'รางวัลการเดินทาง');
   const [rewards, setRewards] = useState(defaultRewards);
   const [scrolled, setScrolled] = useState(false);
   const [activeDot, setActiveDot] = useState(0);
@@ -267,7 +270,7 @@ const TravelRewardsSection = ({ language = 'th', t }) => {
         <div className="join-business-header">
           <div className="join-business-title-wrapper">
             <h2 className="join-business-title">
-              {t?.joinBusiness?.title || 'รางวัลการเดินทาง'}
+              {sectionHeading}
             </h2>
             <p className="join-business-subtitle">
               {t?.joinBusiness?.subtitle || 'สร้างอนาคตความสำเร็จด้วยการสนับสนุนที่แข็งแกร่ง โปรโมชั่นที่คุ้มค่า และโอกาสเติบโตอย่างยั่งยืน'}

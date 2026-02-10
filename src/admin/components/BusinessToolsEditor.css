@@ -204,19 +204,24 @@
 /* Popup Body */
 .bt-popup-modal .popup-body {
   display: grid;
-  grid-template-columns: 200px 1fr;
+  grid-template-columns: minmax(240px, 260px) 1fr;
   gap: 24px;
   padding: 24px;
   max-height: calc(90vh - 180px);
   overflow-y: auto;
   background: #f5f8fc;
+  align-items: start;
 }
 
-/* Popup Left - Icon */
+/* Popup Left - Icon (ความกว้างพอให้ icon grid 4 คอลัมน์ไม่ล้น) */
 .bt-popup-modal .popup-left {
   display: flex;
   flex-direction: column;
   gap: 16px;
+  min-width: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  max-height: calc(90vh - 220px);
 }
 
 .popup-icon-preview {
@@ -259,6 +264,8 @@
   border-radius: 10px;
   padding: 12px;
   margin-top: 8px;
+  width: 100%;
+  box-sizing: border-box;
 }
 
 .icon-search {
@@ -273,6 +280,7 @@
 
 .icon-search input {
   flex: 1;
+  min-width: 0;
   border: none;
   background: none;
   font-size: 14px;
@@ -286,6 +294,8 @@
   gap: 6px;
   max-height: 200px;
   overflow-y: auto;
+  width: 100%;
+  box-sizing: border-box;
 }
 
 .icon-option {
@@ -318,6 +328,8 @@
   display: flex;
   flex-direction: column;
   gap: 16px;
+  min-width: 0;
+  overflow: hidden;
 }
 
 .fields-row {
